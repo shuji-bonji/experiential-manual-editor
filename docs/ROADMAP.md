@@ -1,0 +1,172 @@
+# ロードマップ（2026-12-11 JST 作成、同日改訂）
+
+Experiential Manual Editor と Experiential Manual Player を再開するときの、作業の順序をまとめた文書です。決まっていることの要約は [notes/handoff.md](./notes/handoff.md)、設計の本文は [design/player-and-editor.md](./design/player-and-editor.md) にあります。
+
+> [!NOTE]
+> 日付の目標は置いていません。2026-12-11 の時点では PDF シリーズの Issue を先に進めており、その後に再開する前提です。段階の順序と、各段階の終わりに何ができているかだけを決めています。
+
+> [!IMPORTANT]
+> **2026-12-11 の改訂**: ヘルプを細かい単位（1 つの操作を 1 つの Topic）で作り直すため、その前に「LLM が画面を通さずに `manual.json` を操作する仕組み」（#4 と、適用するだけの CLI）を作る順序に変えました。#12 の「LLM が入る経路の順序」は、先に CLI、WebMCP は後、とします。
+
+## いまの状態（2026-12-11）
+
+| 項目 | 状態 |
+|---|---|
+| 最後のコミット | `ec3282a`（2026-11-15 06:10 JST）。`main` は `origin/main` と同じ |
+| Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `manual-editor`、`0.1.0`、`private` |
+| Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
+| 操作の層 | `src/lib/ops.ts`（973 行）。`Manual` を受け取って `Manual` を返す関数で、Svelte の状態を読まない。引数は位置で渡す形。画面の外から呼ぶ入口は無い |
+| ヘルプ | `static/help/help.manual.json`（Topic 4 つ、画面 14、画像 15 枚）。2026-11-15 に生成したまま。手順は「画面の流れを作る」の 1 つだけ。題名は「manual-editor の使い方」 |
+| model への依存 | `^0.2.0`。model は 0.4.0 まで公開済み（0.3.0 で `Topic.prerequisites`、`Hotspot.description`・`callout`。0.4.0 で `natoStockNumber`）。これらを扱うコードは Editor にも Player にも無い |
+| 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。その後は実行していない |
+| 公開 | npm 未公開、GitHub Pages 未配備 |
+
+## 段階と順序
+
+```mermaid
+flowchart TB
+  A["段階 A　再開の準備<br/>確かめ直し・model 0.4.0・製品名の表記"]
+  B["段階 B　操作の層と、適用するだけの CLI<br/>#4"]
+  C["段階 C　細かい単位のヘルプ<br/>#6・#5・#2、#10 の最初の確認"]
+  D["段階 D　Player の提供と公開<br/>13.11 節の 1〜3、npm、Pages"]
+  E1["段階 E-1　変更の提案と差分<br/>#9"]
+  E2["段階 E-2　取り込みによる更新<br/>#10 の残り"]
+  E3["段階 E-3　解析と文の生成<br/>#11・#13"]
+  F["段階 F　多言語<br/>#7"]
+  A --> B --> C --> D
+  C --> E1 --> E2 --> E3
+  D --> F
+  E1 --> F
+```
+
+段階 C までは 1 本の線です。その後は、D（公開）と E（人と LLM の協働の残り）に分かれ、どちらを先にしても進められます。
+
+### 段階 A　再開の準備
+
+4 週間止まっていた間のずれを無くします。新しい機能は足しません。
+
+| 作業 | 内容 |
+|---|---|
+| 確かめ直し | Mac で `npm install`、`npm run check`、`npm test`、`npm run test:e2e` を実行し、2026-11-15 の記録と同じ件数で通ることを確かめる |
+| 手での確認 | handoff.md に残っている 2 点（Chrome での上書き保存、エクスポートした HTML をダブルクリックで開く） |
+| model 0.4.0 への追随 | 依存を `^0.4.0` に上げる。Player の `ProcedureView`・`FaultTree` の先頭に `Topic.prerequisites` を表示し、`Hotspot.description`・`callout` を P-1 の右の欄とステージに表示する。Editor の入力欄は段階 C に回す |
+| 製品名の表記 | `i18n.ts` の `app.name`・`app.title`、`vite.config.ts` の manifest、`package.json` の `name`・`description`、README（日英）と `packages/player/README`（日英）の「仮称」 |
+
+終わりの状態: CI が通り、`prerequisites` を持つ JSON を Player で欠けなく表示できる。
+
+### 段階 B　操作の層と、適用するだけの CLI（#4）
+
+LLM（Cowork、Claude Code など）が、Editor の画面を操作せずにマニュアルを書けるようにします。Chrome の操作でホットスポットを描く方法は採りません（座標がずれる、ファイル選択の画面を扱いにくい、編集中の内容がブラウザーの中の作業場所に残りリポジトリのファイルにならない、の 3 点のため）。
+
+| 順 | 作業 | 内容 |
+|---|---|---|
+| 1 | 置き場所と失敗の返し方を決める | #4 の「決めること」の 2 項目 |
+| 2 | 操作の層を `src/lib` の外へ出す | `ops.ts` と `ops.test.ts` を移し、画面はそこを呼ぶ |
+| 3 | 操作の一覧の定義 | 名前・名前付きの引数・戻り値。位置で渡す引数を、名前付きのオブジェクトに変える |
+| 4 | 入力の検査 | 存在しない `topicId`・`screenId` などを渡したとき、理由を返す |
+| 5 | 適用するだけの CLI | 操作の列を書いた JSON と画像のフォルダーを読み、`.emanual` を書き出し、`validateManual` と `issues.ts` の結果を返す。Experiential Manual CLI の最初のコマンドにする |
+
+操作の列の JSON は、#9 の「変更の提案」と同じ形にします。
+
+```json
+{
+  "source": "make-help",
+  "createdAt": "2026-12-11T05:00:00+09:00",
+  "operations": [
+    { "op": "addTopic", "args": { "kind": "screenFlow", "title": "ホットスポットを描く" } },
+    { "op": "addScreen", "args": { "topicId": "t-1", "assetId": "a-3" } }
+  ]
+}
+```
+
+段階 B では作らないもの: 差分を見て採否を選ぶ画面（#9）、WebMCP、MCP サーバー。ヘルプは毎回すべて作り直すので、人が直した文を残す仕組みはまだ要りません。
+
+終わりの状態: 操作の列の JSON を CLI に渡すと `.emanual` ができ、Editor で開ける。
+
+### 段階 C　細かい単位のヘルプ（#6・#5・#2、#10 の最初の確認）
+
+ヘルプを、1 つの操作を 1 つの Topic にした形で作り直します。段階 B の CLI を使って作ること自体が、#10（Playwright の操作からの取り込み）の最初の確認になります。
+
+| 順 | 作業 | 内容 |
+|---|---|---|
+| 1 | 画面の見直しを決める（#2） | 「ダッシュボードの設定」を公開の前に作るか決める。ヘルプは CLI で作り直せるので、後から画面を変えても撮り直しの手間は小さい |
+| 2 | model 0.3.0・0.4.0 の入力欄 | `prerequisites`（Topic のインスペクター）、`Hotspot.description`・`callout`（`Inspector`） |
+| 3 | Topic の一覧を決める | 下の表が案。20〜30 個になる見込み |
+| 4 | `scripts/make-help.mjs` を 2 つに分ける | 画面を撮って画像と `data-testid` の `boundingBox` を出す部分（#10 の元になる）と、Topic と文を書く部分（操作の列の JSON にする） |
+| 5 | ヘルプを作る | LLM が Topic の分け方と文を書き、CLI で `.emanual` にし、人が Editor で開いて確かめる |
+| 6 | #5 の整理 | 公開用の 1 冊目を Editor 自身のヘルプに確定する。e-shiwake と Arduino は同じ方法で後から作る |
+
+Topic の一覧の案です。
+
+| まとまり | Topic（1 つの操作を 1 つ） |
+|---|---|
+| はじめに | 画面の見かた、新しいマニュアルを作る、例を開く |
+| 画面の流れ | 画像を取り込む、画面を足す、ホットスポットを描く（矩形・円・多角形）、ホットスポットを動かす・変形する、遷移先をつなぐ、開始画面を決める、画像を差し替える、遷移の地図で確かめる |
+| 手順 | 手順を書く、段を下げる・上げる、結果と注意を書く、図を付ける、分岐を付ける |
+| 説明 | Block を足す、表を書く、図を置く |
+| 困ったとき | 問いと答えを書く、対処へつなぐ |
+| 共通 | 適用範囲を使う、素材を管理する、マスクで塗りつぶす、検査の結果を直す、体験で確かめる |
+| ファイル | 保存する、開く、展開したフォルダーから取り込む、HTML としてエクスポートする |
+| 説明・困ったとき（ヘルプ自身の） | 保存されるもの、困ったとき |
+
+> [!IMPORTANT]
+> `Manual.topics` は 1 段の並びです。Topic が 20〜30 個になると、Player の目次（P-0）に「まとまり」の見出しか検索が要ります。目次に階層を持たせるなら model への要望（s1000d-stack）になり、検索で済ませるなら Player だけの変更（後の版に回していた P-0 の検索）で済みます。順 3 で決めます。
+
+終わりの状態: Editor の主な操作がそれぞれ 1 つの Topic としてヘルプにあり、`npm run make:help` で作り直せる。
+
+### 段階 D　Player の提供と公開
+
+設計書 13.11 節の「これから作るもの」の 1〜3 と、handoff.md の「公開の準備」です。
+
+| 順 | 作業 | 内容 |
+|---|---|---|
+| 1 | `.emanual` を読む処理の移動 | `src/lib/zip.ts` と `checkBundle`（`bundle.ts`）を `packages/player` へ移し、Editor と CLI はそこから使う |
+| 2 | Player で `.emanual` を開く | `<experiential-manual src="guide.emanual">`。提供の形（ライブラリだけか、閲覧用の PWA も作るか）をここで決める |
+| 3 | npm への公開 | `packages/player` の `private: true` を外す。Trusted Publisher（tag の push で `publish.yml`）は s1000d-core と同じ形にする |
+| 4 | 配備 | `deploy.yml` で GitHub Pages に Editor を置く |
+| 5 | `.emanual` の関連付け | manifest の `file_handlers` と `launchQueue`。配備した PWA で確かめる |
+| 6 | 学習サイトへの埋め込み | s1000d-stack の `site/` に、公開した Player とヘルプを置く |
+| 7 | ヘルプを S1000D にする実演 | `help.manual.json` を Skill `experience-to-s1000d` に渡す（handoff.md の候補 6） |
+
+> [!NOTE]
+> 順 1 は、段階 B の CLI が `.emanual` を書き出すときにも要ります。段階 B で先に移してもかまいません。
+
+終わりの状態: 配備した Editor で作った `.emanual` を、npm から読み込んだ Player で表示できる。
+
+### 段階 E　人と LLM の協働の残り（#12）
+
+| 段階 | Issue | 先に決めること | 終わりの状態 |
+|---|---|---|---|
+| E-1 | #9 変更の提案と差分 | 採否の単位（操作 1 つずつか Topic ごとか）、競合の検出、一部だけ採用したときの ID の扱い | 操作の列の JSON を Editor で開き、差分を見て採否を選べる。人の編集の取り消しも同じ仕組みで動く |
+| E-2 | #10 の残り（既存のマニュアルの更新） | 入力の形（fixture か `trace.zip` か）、照合キー、置き場所 | 画面を撮り直したとき、画像と座標だけが変更の提案として届き、人が直した文は変わらない |
+| E-3 | #11 解析と文の生成、#13 llms.txt | #13 は「実現できるかの確認」なので、#11 の材料の 1 つとして先に調べる | Skill の規則で書いた文が、根拠にした材料の場所と一緒に、変更の提案として Editor に届く |
+
+WebMCP（ブラウザーの中の LLM が操作の層を呼ぶ）は、E-1 の後に検討します。操作の一覧の定義（段階 B の順 3）を、そのままツールの定義に使います。
+
+### 段階 F　多言語（#7）
+
+マニュアルを最初から複数の言語で持てるようにするには、`manual.json` の文の持ち方（model）を変える必要があります。Editor だけでは決められないため、次の順にします。
+
+1. model への要望を s1000d-stack に出す（1 冊に複数の言語を持つか、言語ごとに 1 冊にして対応を取るか）
+2. 訳文の反映は、段階 E-1 の変更の提案として受け取る（NMT・LLM の結果を人が差分で確かめる）
+3. Editor の画面の英語（`i18n.ts` の `en`）とヘルプの英語版は、公開の後に足す
+
+## 再開の前に決めること
+
+| 項目 | 候補 | かかわる段階 |
+|---|---|---|
+| 操作の層の置き場所 | `packages/ops`／`experiential-manual-model` に統合 | B |
+| 失敗の返し方 | 例外を投げる／`{ ok: false, reason }` を返す | B |
+| CLI の置き場所 | `packages/cli`／別のリポジトリ | B |
+| ヘルプの Topic の一覧 | 上の表の案／直す | C |
+| 目次のまとまり | model に階層を足す／Player の検索で済ませる | C |
+| ダッシュボードを公開の前に作るか | 作る／公開の後 | C |
+| Player の提供の形 | ライブラリだけ／閲覧用の PWA も | D |
+| リポジトリを分けるか | `packages/player` のまま／`experiential-manual-player` を別に作る | D |
+| 採否の単位 | 操作 1 つずつ／Topic ごと | E-1 |
+
+決まったこと: LLM が入る経路の順序は、先に CLI、WebMCP は後（2026-12-11）。
+
+## 後の版に回したもの（順序を決めていない）
+
+Markdown の貼り付けから Block への分解、構成ツリーのドラッグでの並べ替え、P-1 の `input` の入力欄の見本、マスクの多角形、手順の図で `Screen` を指すこと（model への要望）、Read Only と配布時の警告、3D・動画の表示。
