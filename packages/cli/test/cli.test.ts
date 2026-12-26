@@ -216,3 +216,26 @@ describe('見本（examples/kenbaiki）', () => {
     await rm(dir, { recursive: true, force: true });
   });
 });
+
+describe('ヘルプ（help/ops.json）', () => {
+  it('npm run help:build のとおりに、リポジトリのルートから実行できる。検査のエラーと警告が無い', async () => {
+    const root = new URL('../../../', import.meta.url).pathname;
+    const dir = await mkdtemp(join(tmpdir(), 'emanual-help-'));
+    const out: string[] = [];
+    const outFile = join(dir, 'help.emanual');
+    const code = await run(
+      ['apply', 'help/ops.json', '--id', 'experiential-manual-editor-help', '--title', 'Experiential Manual Editor の使い方', '--assets', 'help/shots', '--out', outFile, '--json'],
+      { cwd: root, out: (t) => out.push(t), err: (t) => out.push(t) }
+    );
+    expect(out.join('\n')).toContain('"written": true');
+    expect(code).toBe(0);
+    const result = JSON.parse(out[0]);
+    expect(result.validation).toEqual({ ok: true, errors: [], warnings: [] });
+    // 何も変えなかった操作があれば、操作が付ける id の数え方がずれている
+    expect(result.operations.filter((o: { changed: boolean }) => !o.changed)).toEqual([]);
+    const opened = await openBundle(new Uint8Array(await readFile(outFile)));
+    expect(opened.manual.topics.every((t) => t.kind === 'procedure' && (t.steps?.length ?? 0) > 0)).toBe(true);
+    expect(opened.manual.topics.map((t) => t.title)).toContain('ホットスポットを描く');
+    await rm(dir, { recursive: true, force: true });
+  });
+});
