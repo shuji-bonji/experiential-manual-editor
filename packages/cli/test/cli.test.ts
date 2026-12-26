@@ -196,3 +196,23 @@ describe('emanual（コマンド）', () => {
     expect(out[1]).toContain('    caption?: string');
   });
 });
+
+describe('見本（examples/kenbaiki）', () => {
+  it('README のコマンドのとおりに、リポジトリのルートから実行できる', async () => {
+    const root = new URL('../../../', import.meta.url).pathname;
+    const dir = await mkdtemp(join(tmpdir(), 'emanual-example-'));
+    const out: string[] = [];
+    const outFile = join(dir, 'kenbaiki.emanual');
+    const code = await run(
+      ['apply', 'packages/cli/examples/kenbaiki/ops.json', '--id', 'kenbaiki', '--title', '券売機', '--assets', 'packages/player/demo/img', '--out', outFile, '--json'],
+      { cwd: root, out: (t) => out.push(t), err: (t) => out.push(t) }
+    );
+    expect(out.join('\n')).toContain('"written": true');
+    expect(code).toBe(0);
+    expect(JSON.parse(out[0]).validation).toEqual({ ok: true, errors: [], warnings: [] });
+    const opened = await openBundle(new Uint8Array(await readFile(outFile)));
+    expect(opened.manual.topics.map((t) => t.title)).toEqual(['乗換案内からきっぷを買う', '前面扉を開ける（係員）']);
+    expect(Object.keys(opened.files).sort()).toEqual(['assets/door.png', 'assets/payment.png', 'assets/station.png', 'assets/top.png']);
+    await rm(dir, { recursive: true, force: true });
+  });
+});

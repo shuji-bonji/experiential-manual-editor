@@ -1,0 +1,30 @@
+{
+  "source": "packages/cli/examples/kenbaiki",
+  "createdAt": "2026-12-27T04:00:00+09:00",
+  "operations": [
+    { "op": "addAsset", "args": { "filename": "assets/top.png", "alt": "トップ画面" } },
+    { "op": "addAsset", "args": { "filename": "assets/station.png", "alt": "到着駅の選択画面" } },
+    { "op": "addAsset", "args": { "filename": "assets/payment.png", "alt": "支払い画面" } },
+    { "op": "addAsset", "args": { "filename": "assets/door.png", "alt": "前面扉の取っ手" } },
+
+    { "op": "addTopic", "args": { "kind": "screenFlow", "title": "乗換案内からきっぷを買う" } },
+    { "op": "addScreen", "args": { "topicId": "topic-1", "assetId": "asset-1", "caption": "STEP1" } },
+    { "op": "addScreen", "args": { "topicId": "topic-1", "assetId": "asset-2", "caption": "STEP2" } },
+    { "op": "addScreen", "args": { "topicId": "topic-1", "assetId": "asset-3", "caption": "STEP3" } },
+    { "op": "addHotspot", "args": { "topicId": "topic-1", "screenId": "screen-1", "shape": "rect", "coords": [653, 177, 1203, 364], "label": "乗換案内から購入" } },
+    { "op": "setTransition", "args": { "topicId": "topic-1", "screenId": "screen-1", "hotspotId": "hotspot-1", "to": "screen-2" } },
+    { "op": "addHotspot", "args": { "topicId": "topic-1", "screenId": "screen-2", "shape": "rect", "coords": [1068, 323, 1196, 391], "label": "次へ" } },
+    { "op": "setTransition", "args": { "topicId": "topic-1", "screenId": "screen-2", "hotspotId": "hotspot-2", "to": "screen-3" } },
+    { "op": "addHotspot", "args": { "topicId": "topic-1", "screenId": "screen-2", "shape": "circle", "coords": [67, 957, 58], "label": "取り消し" } },
+    { "op": "setTransition", "args": { "topicId": "topic-1", "screenId": "screen-2", "hotspotId": "hotspot-3", "to": "screen-1" } },
+    { "op": "addHotspot", "args": { "topicId": "topic-1", "screenId": "screen-3", "shape": "poly", "coords": [100, 800, 300, 800, 300, 950, 100, 950], "label": "IC カード", "action": "input" } },
+    { "op": "setTransition", "args": { "topicId": "topic-1", "screenId": "screen-3", "hotspotId": "hotspot-4", "to": "screen-1", "label": "発券して終了" } },
+
+    { "op": "addTopic", "args": { "kind": "procedure", "title": "前面扉を開ける（係員）" } },
+    { "op": "addStep", "args": { "topicId": "topic-2", "text": "保守鍵で前面扉の鍵を開ける。" } },
+    { "op": "addStepAsset", "args": { "topicId": "topic-2", "stepId": "step-1", "assetId": "asset-4" } },
+    { "op": "addAdmonition", "args": { "owner": { "kind": "step", "topicId": "topic-2", "stepId": "step-1" }, "level": "caution", "text": "扉は重いので、両手で支える。" } },
+    { "op": "addStep", "args": { "topicId": "topic-2", "text": "保守モードに入る。" } },
+    { "op": "addStep", "args": { "topicId": "topic-2", "text": "作業が終わったら扉を閉めて鍵をかける。" } }
+  ]
+}

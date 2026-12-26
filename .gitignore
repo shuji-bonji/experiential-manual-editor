@@ -10,3 +10,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 test-results/
 playwright-report/
+
+# CLI の見本（packages/cli/examples）を実行して、リポジトリの根元に書き出したファイル
+/*.emanual

@@ -5,13 +5,22 @@ Editor の画面を使わずに体験型マニュアルを作るための、コ�
 > [!NOTE]
 > npm には公開していません。このリポジトリを clone して使います。
 
-## 使い方
+## 見本をそのまま実行する
 
-リポジトリのルートで実行します。`npm run emanual` は、CLI をビルドしてから実行します。
+リポジトリに見本の操作の列（`packages/cli/examples/kenbaiki/ops.json`）があります。画像は `packages/player/demo/img` のものを使います。リポジトリのルートで、次をそのまま実行できます。
 
 ```bash
 npm install
+npm run emanual -- apply packages/cli/examples/kenbaiki/ops.json --id kenbaiki --title 券売機 --assets packages/player/demo/img --out kenbaiki.emanual
+```
 
+ルートに `kenbaiki.emanual` ができます（`.gitignore` に入れてあります）。`npm run dev` で Editor を開き、「ファイル」→「開く」でこのファイルを選ぶと、画面の流れ（画面 3 枚、ホットスポット 4 つ）と手順（3 つ）が入っています。
+
+## 使い方
+
+リポジトリのルートで実行します。`npm run emanual` は、CLI をビルドしてから実行します。下の `ops.json`・`./shots`・`more.json` は、自分で用意するファイルとフォルダーの名前の例です。
+
+```bash
 # 使える操作の名前・説明・引数を見る（--json を付けると JSON Schema 付きで出ます）
 npm run emanual -- operations
 
