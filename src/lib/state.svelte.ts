@@ -1,7 +1,7 @@
 /**
- * 画面全体で共有する状態。Manual（manual-model の型）を 1 つ持ち、編集は ops.ts の純粋な関数を通して行う。
+ * 画面全体で共有する状態。Manual（manual-model の型）を 1 つ持ち、編集は操作の層（packages/ops）の純粋な関数を通して行う。
  *
- * - manual は `$state.raw`。ops.ts が毎回新しい Manual を返すので、深い監視（Proxy）は要らない。
+ * - manual は `$state.raw`。操作の層が毎回新しい Manual を返すので、深い監視（Proxy）は要らない。
  *   Proxy にすると structuredClone が使えなくなるため、raw にしている。
  * - 編集中の 1 冊は作業場所（workspace.ts。ブラウザーの中のフォルダー）に置く。manual.json は編集のたびに、
  *   画像は取り込んだ時点で書くので、タブを閉じても続きから始められる（設計書 13 節）。
@@ -12,7 +12,7 @@
 import { SvelteMap } from 'svelte/reactivity';
 import { validateManual, type Manual, type TopicKind } from '@shuji-bonji/experiential-manual-model';
 import { base } from '$app/paths';
-import { OpError, addAsset, addScreen, addTopic, newManual, scaleHotspots, updateAssetSource, updateScreen, uniquePath, type Added } from './ops';
+import { OpError, addAsset, addScreen, addTopic, newManual, scaleHotspots, updateAssetSource, updateScreen, uniquePath, type Added } from '@shuji-bonji/experiential-manual-ops';
 import {
   canUseFilePicker,
   downloadBlob,
@@ -252,7 +252,7 @@ class EditorState {
   // ---- 編集 ---------------------------------------------------------------
 
   /**
-   * ops.ts の関数を適用する。Added（id つき）を返す関数なら id を返す。
+   * 操作の層（packages/ops）の関数を適用する。Added（id つき）を返す関数なら id を返す。
    * coalesce に同じ文字列を続けて渡すと、履歴を 1 件にまとめる（テキスト欄の入力用）。
    */
   apply(fn: (m: Manual) => Manual | Added, coalesce?: string): string | undefined {

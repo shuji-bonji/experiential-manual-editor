@@ -6,7 +6,7 @@
 <script lang="ts">
   import type { TopicKind } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { flattenSteps, moveScreen, moveTopic } from '$lib/ops';
+  import { flattenSteps, moveScreen, moveTopic } from '@shuji-bonji/experiential-manual-ops';
   import { locateIssue } from '$lib/issues';
   import { t } from '$lib/i18n';
 

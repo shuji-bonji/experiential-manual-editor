@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateManual, type Manual } from '@shuji-bonji/experiential-manual-model';
 import { buildFlowMap, ellipsize, type MapNode } from './flowmap';
-import { addHotspot, addScreen, addTopic, addAsset, newManual, setTransition } from './ops';
+import { addHotspot, addScreen, addTopic, addAsset, newManual, setTransition } from '@shuji-bonji/experiential-manual-ops';
 import { parseManualText } from './io';
 import { loadKenbaiki, loadLegacyText } from './fixtures';
 

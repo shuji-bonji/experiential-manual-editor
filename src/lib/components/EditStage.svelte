@@ -13,7 +13,7 @@
   import type { Hotspot, Topic } from '@shuji-bonji/experiential-manual-model';
   import { Stage } from '@shuji-bonji/experiential-manual-player/components';
   import { editor, type Tool } from '$lib/state.svelte';
-  import { addAdmonition, addHotspot, moveHotspot, removeAdmonition, removeHotspot, updateAdmonition, updateHotspot, updateScreen } from '$lib/ops';
+  import { addAdmonition, addHotspot, moveHotspot, removeAdmonition, removeHotspot, updateAdmonition, updateHotspot, updateScreen } from '@shuji-bonji/experiential-manual-ops';
   import { t } from '$lib/i18n';
 
   let { topic }: { topic: Topic } = $props();

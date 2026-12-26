@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
   import { editor } from '$lib/state.svelte';
-  import { assetUsage, removeAsset, updateAsset, updateAssetSource } from '$lib/ops';
+  import { assetUsage, removeAsset, updateAsset, updateAssetSource } from '@shuji-bonji/experiential-manual-ops';
   import { embeddedData, fileName, sha256Of } from '$lib/io';
   import { t } from '$lib/i18n';
   import MaskDialog from './MaskDialog.svelte';

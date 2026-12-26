@@ -1,7 +1,7 @@
 <!--
   E-3 説明の編集（description）: blocks を見出し（section）・段落（para）・箇条書き（list）・表（table）・図（figure）・注意（admonition）の
   6 種から選んで足す、簡単なブロック編集。player の P-3（BlockView）と同じ上から下への並びで、その場で書く。
-  - Block は id が無いことがあるので、木の中の位置（BlockPath）で指す（lib/ops.ts の addBlock ほか）。新しく足した Block には id を付ける。
+  - Block は id が無いことがあるので、木の中の位置（BlockPath）で指す（packages/ops の addBlock ほか）。新しく足した Block には id を付ける。
   - section の中にも足せる（1 段）。並べ替えは ↑↓、削除は ×。
   - figure は素材のプルダウンに加え、素材の引き出しのカード（application/x-manual-asset）や画像ファイルのドロップを受ける。
   - Markdown の貼り付けから blocks への分解は後の版（設計書 E-3）。
@@ -10,7 +10,7 @@
   import { tick } from 'svelte';
   import type { AdmonitionLevel, Block, BlockKind, Topic } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { addBlock, moveBlock, removeBlock, updateBlock, updateTopic, type BlockPath } from '$lib/ops';
+  import { addBlock, moveBlock, removeBlock, updateBlock, updateTopic, type BlockPath } from '@shuji-bonji/experiential-manual-ops';
   import { fileName } from '$lib/io';
   import { t } from '$lib/i18n';
   import ScopeRefs from './ScopeRefs.svelte';

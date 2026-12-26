@@ -5,7 +5,7 @@
 <script lang="ts">
   import { numberSteps, type Step, type Topic } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { addStepAsset, addStepBranch, removeStep, removeStepBranch, setStepAssets, updateStep, updateStepBranch } from '$lib/ops';
+  import { addStepAsset, addStepBranch, removeStep, removeStepBranch, setStepAssets, updateStep, updateStepBranch } from '@shuji-bonji/experiential-manual-ops';
   import { fileName } from '$lib/io';
   import { t } from '$lib/i18n';
   import ScopeRefs from './ScopeRefs.svelte';

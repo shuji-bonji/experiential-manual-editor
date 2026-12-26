@@ -1,7 +1,7 @@
 <!-- Topic・手順・画面に、適用範囲（Scope）を付け外しするチェック欄 -->
 <script lang="ts">
   import { editor } from '$lib/state.svelte';
-  import { getScopeRefs, setScopeRef, type ScopeTarget } from '$lib/ops';
+  import { getScopeRefs, setScopeRef, type ScopeTarget } from '@shuji-bonji/experiential-manual-ops';
   import { t } from '$lib/i18n';
 
   /** quiet: 適用範囲が 1 つも無いときは何も出さない（本文の中に置くとき）。compact: 1 行の小さな表示（Block ごとに置くとき） */

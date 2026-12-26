@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { editor } from '$lib/state.svelte';
-  import { assetUsage, removeUnusedAssets } from '$lib/ops';
+  import { assetUsage, removeUnusedAssets } from '@shuji-bonji/experiential-manual-ops';
   import { embeddedData, fileName } from '$lib/io';
   import { t } from '$lib/i18n';
 

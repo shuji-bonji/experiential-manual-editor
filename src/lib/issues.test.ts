@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateManual } from '@shuji-bonji/experiential-manual-model';
 import { describeLocation, glossIssue, locateIssue, toIssueRows } from './issues';
-import { addHotspot, addScreen, addTopic, addAsset, newManual, removeScreen, setTransition } from './ops';
+import { addHotspot, addScreen, addTopic, addAsset, newManual, removeScreen, setTransition } from '@shuji-bonji/experiential-manual-ops';
 import { loadKenbaiki } from './fixtures';
 
 describe('describeLocation: 場所を名前の列にする', () => {

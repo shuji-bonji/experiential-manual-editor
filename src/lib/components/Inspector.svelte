@@ -6,14 +6,14 @@
 <script lang="ts">
   import type { HotspotAction, TopicKind } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { moveScreen, removeHotspot, removeScreen, removeTopic, setStartScreen, setTransition, updateHotspot, updateTopic } from '$lib/ops';
+  import { moveScreen, removeHotspot, removeScreen, removeTopic, setStartScreen, setTransition, updateHotspot, updateTopic } from '@shuji-bonji/experiential-manual-ops';
   import { embeddedData } from '$lib/io';
   import { t } from '$lib/i18n';
   import ScopeRefs from './ScopeRefs.svelte';
   import ManualPanel from './ManualPanel.svelte';
   import AssetInspector from './AssetInspector.svelte';
   import StepInspector from './StepInspector.svelte';
-  import { flattenSteps } from '$lib/ops';
+  import { flattenSteps } from '@shuji-bonji/experiential-manual-ops';
 
   const kinds: TopicKind[] = ['screenFlow', 'procedure', 'description', 'troubleshooting'];
   const actions: HotspotAction[] = ['press', 'input', 'read'];

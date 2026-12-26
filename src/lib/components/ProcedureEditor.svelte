@@ -29,7 +29,7 @@
     updateAnswer,
     updateStep,
     updateTopic
-  } from '$lib/ops';
+  } from '@shuji-bonji/experiential-manual-ops';
   import { fileName } from '$lib/io';
   import { t } from '$lib/i18n';
   import ScopeRefs from './ScopeRefs.svelte';

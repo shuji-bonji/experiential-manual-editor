@@ -1,0 +1,30 @@
+{
+  "name": "@shuji-bonji/experiential-manual-ops",
+  "version": "0.0.0",
+  "private": true,
+  "description": "体験型の操作マニュアル（experiential-manual-model の Manual）を編集する操作の層。Editor の画面、CLI、LLM のツール呼び出しが同じ関数を使う",
+  "license": "MIT",
+  "author": "shuji-bonji",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@shuji-bonji/experiential-manual-model": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

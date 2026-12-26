@@ -57,7 +57,7 @@ import {
   updateScreen,
   updateStep,
   updateTopic
-} from './ops';
+} from '../src/index';
 import { loadKenbaiki } from './fixtures';
 
 const ok = (m: Manual) => validateManual(m);

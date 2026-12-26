@@ -1,0 +1,243 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`applyOperations > すべての操作を、名前付きの引数で 1 回以上適用できる 1`] = `
+{
+  "assets": [
+    {
+      "id": "asset-1",
+      "kind": "image",
+      "source": {
+        "mediaType": "image/png",
+        "path": "a.png",
+      },
+    },
+    {
+      "id": "asset-2",
+      "kind": "image",
+      "source": {
+        "mediaType": "image/png",
+        "path": "b.png",
+      },
+    },
+    {
+      "id": "asset-3",
+      "kind": "image",
+      "source": {
+        "height": 600,
+        "path": "assets/c.png",
+        "width": 800,
+      },
+    },
+  ],
+  "description": "説明",
+  "id": "m-1",
+  "language": "ja",
+  "scopes": [
+    {
+      "displayText": "MV-50 系",
+      "id": "scope-1",
+      "property": "model",
+      "values": [
+        "MV-50",
+        "MV-55",
+      ],
+    },
+  ],
+  "title": "券売機",
+  "topics": [
+    {
+      "id": "topic-1",
+      "kind": "screenFlow",
+      "screens": [
+        {
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "注意",
+            },
+          ],
+          "assetRef": "asset-1",
+          "caption": "A",
+          "hotspots": [
+            {
+              "action": "press",
+              "coords": [
+                10,
+                10,
+                50,
+                40,
+              ],
+              "id": "hotspot-1",
+              "label": "次へ",
+              "shape": "rect",
+              "transition": {
+                "to": "screen-2",
+              },
+            },
+          ],
+          "id": "screen-1",
+          "scopeRefs": [
+            "scope-1",
+          ],
+        },
+        {
+          "assetRef": "asset-2",
+          "caption": "B",
+          "hotspots": [
+            {
+              "action": "press",
+              "coords": [
+                250,
+                230,
+                60,
+              ],
+              "id": "hotspot-2",
+              "label": "完了",
+              "shape": "circle",
+              "transition": {
+                "to": "screen-3",
+              },
+            },
+          ],
+          "id": "screen-2",
+        },
+        {
+          "assetRef": "asset-3",
+          "caption": "完了",
+          "description": "終わりの画面",
+          "hotspots": [],
+          "id": "screen-3",
+        },
+      ],
+      "startScreenRef": "screen-1",
+      "title": "流れ",
+    },
+    {
+      "id": "topic-2",
+      "kind": "procedure",
+      "steps": [
+        {
+          "admonitions": [
+            {
+              "level": "warning",
+              "text": "感電に注意",
+            },
+          ],
+          "assetRefs": [
+            "asset-1",
+            "asset-2",
+          ],
+          "expected": "ランプが点く",
+          "id": "step-1",
+          "next": [
+            {
+              "to": "step-4",
+            },
+          ],
+          "scopeRefs": [
+            "scope-1",
+          ],
+          "targetRef": "hotspot-1",
+          "text": "電源を入れます",
+        },
+        {
+          "id": "step-2",
+          "text": "画面を確かめる",
+        },
+        {
+          "id": "step-4",
+          "text": "待つ",
+        },
+      ],
+      "title": "手順",
+    },
+    {
+      "id": "topic-3",
+      "kind": "troubleshooting",
+      "steps": [
+        {
+          "answers": [
+            {
+              "next": {
+                "to": "step-5",
+              },
+              "text": "はい",
+            },
+            {
+              "next": {
+                "condition": "夜間",
+                "to": "step-5",
+              },
+              "text": "いいえ（消えている）",
+            },
+          ],
+          "id": "step-3",
+          "question": "ランプは点いていますか",
+          "text": "確かめる",
+        },
+        {
+          "id": "step-5",
+          "text": "対処する",
+        },
+      ],
+      "title": "困ったとき",
+    },
+    {
+      "blocks": [
+        {
+          "children": [
+            {
+              "id": "block-2",
+              "kind": "para",
+              "text": "本文です。",
+            },
+          ],
+          "id": "block-1",
+          "kind": "section",
+          "scopeRefs": [
+            "scope-1",
+          ],
+          "title": "はじめに",
+        },
+        {
+          "id": "block-3",
+          "items": [
+            "一",
+            "二",
+          ],
+          "kind": "list",
+          "ordered": true,
+        },
+        {
+          "id": "block-4",
+          "kind": "table",
+          "rows": [
+            [
+              "項目",
+              "値",
+            ],
+            [
+              "幅",
+              "800",
+            ],
+          ],
+        },
+        {
+          "id": "block-6",
+          "kind": "admonition",
+          "level": "caution",
+          "text": "熱くなります",
+        },
+      ],
+      "id": "topic-4",
+      "kind": "description",
+      "summary": "要約",
+      "title": "概要",
+    },
+  ],
+  "version": {
+    "date": "2026-12-27",
+    "number": "1.1",
+  },
+}
+`;

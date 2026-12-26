@@ -73,7 +73,7 @@ SvelteKit 2 and Svelte 5 (runes), TypeScript, `@sveltejs/adapter-static`, `@vite
 
 | Path | Role |
 |---|---|
-| `src/lib/ops.ts` | Pure editing functions (`addTopic`, `addHotspot`, `setTransition`, ...) |
+| `packages/ops/` | The operation layer: pure editing functions (`addTopic`, `addHotspot`, `setTransition`, ...), the list of operations with named arguments, and `applyOperation` |
 | `src/lib/io.ts` | Parse and serialize JSON, access to the user's files |
 | `src/lib/zip.ts` | Reads and writes zip (stored when writing; stored and deflate when reading) |
 | `src/lib/export-html.ts` | Export as a single HTML file (embeds the player and the manual) |

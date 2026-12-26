@@ -6,7 +6,7 @@
 <script lang="ts">
   import { editor } from '$lib/state.svelte';
   import { toIssueRows, type IssueRow } from '$lib/issues';
-  import { dropBrokenTransitions } from '$lib/ops';
+  import { dropBrokenTransitions } from '@shuji-bonji/experiential-manual-ops';
   import { t } from '$lib/i18n';
 
   type Filter = 'all' | 'errors' | 'warnings';

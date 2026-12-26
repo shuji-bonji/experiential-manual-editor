@@ -12,7 +12,7 @@ import {
   setScopeRef,
   setTransition,
   updateHotspot
-} from './ops';
+} from '@shuji-bonji/experiential-manual-ops';
 import { locateIssue } from './issues';
 import { loadKenbaiki, loadLegacyText } from './fixtures';
 

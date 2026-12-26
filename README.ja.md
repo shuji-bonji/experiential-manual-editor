@@ -73,7 +73,7 @@ SvelteKit 2 と Svelte 5（runes）、TypeScript、`@sveltejs/adapter-static`、
 
 | 場所 | 役割 |
 |---|---|
-| `src/lib/ops.ts` | 編集の純粋な関数（`addTopic`、`addHotspot`、`setTransition` など） |
+| `packages/ops/` | 操作の層。編集の純粋な関数（`addTopic`、`addHotspot`、`setTransition` など）、名前付きの引数を持つ操作の一覧、`applyOperation` |
 | `src/lib/io.ts` | JSON の読み込み・書き出し、利用者のファイルの入出力 |
 | `src/lib/zip.ts` | zip の読み書き（書くときは無圧縮、読むときは無圧縮と deflate） |
 | `src/lib/export-html.ts` | 単一の HTML のエクスポート（閲覧部品とマニュアルの中身を 1 つの HTML に埋め込む） |
