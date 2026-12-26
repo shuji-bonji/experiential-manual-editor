@@ -1,5 +1,5 @@
 <!--
-  ヘルプ: editor 自身の使い方を、体験型マニュアル（static/help/help.manual.json。scripts/make-help.mjs が editor の画面から生成）として
+  ヘルプ: editor 自身の使い方を、体験型マニュアル（static/help/help.manual.json。npm run make:help が editor の画面から作る。手順は help/README.ja.md）として
   player の外枠（Frame、P-0）で見せる。「例として開く」で同じ JSON を editor に読み込み、作り方の見本として中身を見られる。
   同梱の小さな例（券売機。仮の画像）もここから開く（上の帯には「いま開いている 1 冊の操作」だけを置く。ダッシュボードは後の版）。
 -->

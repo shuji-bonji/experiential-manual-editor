@@ -1,49 +1,67 @@
-# Editor のヘルプ（作り直しの途中）
+# Editor のヘルプの作り方
 
-Experiential Manual Editor のヘルプを、1 つの操作を 1 つの Topic にした形で作り直しています。このフォルダーには、作り直したヘルプの材料が入っています。
+Experiential Manual Editor の「ヘルプ」に出るマニュアルは、このリポジトリのスクリプトで作っています。1 つの操作を 1 つの Topic にした、34 個の Topic があります。
 
-> [!NOTE]
-> Editor の「ヘルプ」に出るのは、まだ前のヘルプ（`static/help`）です。34 個の Topic がそろった時点で、ここで作ったものに置き換えます。いま入っているのは「画面の流れを作る」の 7 個です。
+## ヘルプを見る
 
-## 作ったヘルプを見る
+リポジトリのルートで `npm run dev` を実行し、出たアドレスをブラウザーで開いて、上の帯の「ヘルプ」を押します。
 
-リポジトリのルートで、次を実行します。
+ヘルプを Editor で編集できる形で開くには、ヘルプの右上の「このヘルプを例として開く」を押します。
+
+## 文を直す
+
+Topic と文は `scripts/help/topics.mjs` に書いてあります。直した後に、リポジトリのルートで次を実行します。
 
 ```bash
-npm install
 npm run help:build
-npm run dev
+npm run help:install
 ```
 
-1. `npm run help:build` で、ルートに `help.emanual` ができます（`.gitignore` に入れてあります）。
-2. `npm run dev` が出したアドレスをブラウザーで開きます。
-3. 「ファイル」→「開く…」で `help.emanual` を選びます。
-4. 右上の「体験」を押すと、読み手が見る形になります。図は、押すと大きくなります。
+`npm run help:build` は、検査の結果（エラーと警告の件数）を出します。`npm run help:install` で、Editor の「ヘルプ」に出る内容が変わります。
 
-## 入っているもの
+## 図を撮り直す
 
-| 場所 | 内容 | 作り方 |
-|---|---|---|
-| `help/shots/*.png` | 図。Editor で券売機の例を開いて撮った画像です | `npm run help:shots` |
-| `help/shots/shots.json` | 図ごとの、ファイル名・幅・高さ・撮った範囲・赤い枠を付けた要素の位置 | `npm run help:shots` |
-| `help/ops.json` | 操作の列の JSON。`emanual apply` に渡します | `npm run help:ops` |
+Editor の画面を変えたときは、次を実行します。Chromium（Playwright）が要ります。
 
-Topic と文は `scripts/help/topics.mjs` に書いてあります。文を直すときは、このファイルを直して `npm run help:build` を実行します。
+```bash
+npm run make:help
+```
 
-## 作り直す順
+Editor をビルドし、図を撮り、操作の列を作り、`.emanual` にして、`static/help` に展開するところまでを行います。
+
+> [!NOTE]
+> 「ヘルプ」を開いた図には、ビルドした時点のヘルプが写ります。ヘルプの最初の Topic を変えたときは、`npm run make:help` を 2 回実行します。
+
+## 作る順
 
 ```mermaid
 flowchart LR
-  editor["Editor の画面"] -- "npm run help:shots" --> shots["help/shots<br/>図と shots.json"]
+  editor["Editor の画面"] -- "npm run help:shots" --> shots["static/help/assets の画像<br/>help/shots.json"]
   topics["scripts/help/topics.mjs<br/>Topic と文"] -- "npm run help:ops" --> ops["help/ops.json<br/>操作の列"]
   shots --> ops
   ops -- "emanual apply" --> emanual["help.emanual"]
-  shots --> emanual
+  emanual -- "npm run help:install" --> installed["static/help/help.manual.json"]
 ```
 
-- Editor の画面を変えたときは、`npm run help:shots` で図を撮り直します。Chromium（Playwright）が要ります。
-- 文だけを直したときは、`npm run help:build` だけで足ります。
+| 場所 | 内容 | 作るコマンド |
+|---|---|---|
+| `static/help/assets/` | 図。Editor で券売機の例を開いて撮った画像です | `npm run help:shots` |
+| `help/shots.json` | 図ごとの、ファイル名・幅・高さ・撮った範囲・要素の位置 | `npm run help:shots` |
+| `help/ops.json` | 操作の列の JSON。`emanual apply` に渡します | `npm run help:ops` |
+| `help.emanual` | マニュアルのファイル。Git には入れていません | `npm run help:build` |
+| `static/help/help.manual.json` | Editor の「ヘルプ」が読むマニュアル | `npm run help:install` |
 
-## 図を足すとき
+## Topic を足すとき
 
-`scripts/help/shots.mjs` に、撮る前の操作と `shot('名前', '代替テキスト', { area, until, marks })` を足します。`area` は切り出す範囲にする要素、`until` は範囲の下の端にする要素、`marks` は赤い枠を付ける要素です。`topics.mjs` の手順の `figures` に、その名前を書きます。
+`scripts/help/topics.mjs` の先頭に、4 種類の Topic（手順、困ったとき、説明、画面の流れ）の書き方があります。
+
+図を足すときは、`scripts/help/shots.mjs` に、撮る前の操作と `shot('名前', '代替テキスト', { area, until, marks, spots })` を足します。
+
+| 引数 | 内容 |
+|---|---|
+| `area` | 切り出す範囲にする要素。省くと、画面の全体を JPEG で撮ります |
+| `until` | 範囲の下の端にする要素 |
+| `marks` | 赤い枠を付ける要素。手順の図で、押すボタンや書く欄を示します |
+| `spots` | 位置だけを記録する要素。画面の流れの Topic で、ホットスポットの座標にします |
+
+Topic の数を変えたときは、`src/lib/help.test.ts` と `packages/cli/test/cli.test.ts` の「34」も合わせます。

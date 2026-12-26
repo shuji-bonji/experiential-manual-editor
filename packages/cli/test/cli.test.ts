@@ -224,7 +224,7 @@ describe('ヘルプ（help/ops.json）', () => {
     const out: string[] = [];
     const outFile = join(dir, 'help.emanual');
     const code = await run(
-      ['apply', 'help/ops.json', '--id', 'experiential-manual-editor-help', '--title', 'Experiential Manual Editor の使い方', '--assets', 'help/shots', '--out', outFile, '--json'],
+      ['apply', 'help/ops.json', '--id', 'experiential-manual-editor-help', '--title', 'Experiential Manual Editor の使い方', '--assets', 'static/help/assets', '--out', outFile, '--json'],
       { cwd: root, out: (t) => out.push(t), err: (t) => out.push(t) }
     );
     expect(out.join('\n')).toContain('"written": true');
@@ -234,7 +234,7 @@ describe('ヘルプ（help/ops.json）', () => {
     // 何も変えなかった操作があれば、操作が付ける id の数え方がずれている
     expect(result.operations.filter((o: { changed: boolean }) => !o.changed)).toEqual([]);
     const opened = await openBundle(new Uint8Array(await readFile(outFile)));
-    expect(opened.manual.topics.every((t) => t.kind === 'procedure' && (t.steps?.length ?? 0) > 0)).toBe(true);
+    expect(opened.manual.topics).toHaveLength(34);
     expect(opened.manual.topics.map((t) => t.title)).toContain('ホットスポットを描く');
     await rm(dir, { recursive: true, force: true });
   });

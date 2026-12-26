@@ -211,19 +211,21 @@ test('ヘルプは editor 自身の体験型マニュアルで、押して進め
   const dialog = page.getByTestId('help-dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('.em-stage')).toBeVisible();
-  // 最初の画面の「例を開く」のホットスポットを押すと、次の画面へ進む
+  // 最初の Topic（画面の見かた）の「ファイル」のホットスポットを押すと、次の画面へ進む
   const before = await dialog.locator('.em-stage').getAttribute('data-screen');
-  await dialog.locator('[data-hotspot]').first().click();
+  await dialog.locator('[data-hotspot]').nth(3).click();
   await expect(dialog.locator('.em-stage')).not.toHaveAttribute('data-screen', before ?? '');
   // 目次から手順・説明・困ったときを開ける
-  await dialog.getByRole('button', { name: /画面の流れを作る/ }).click();
-  await expect(dialog).toContainText('Topic を追加');
-  await dialog.getByRole('button', { name: /困ったとき/ }).first().click();
+  await dialog.getByRole('button', { name: /ホットスポットを描く/ }).click();
+  await expect(dialog).toContainText('作図の道具');
+  await dialog.getByRole('button', { name: /保存されるもの/ }).click();
+  await expect(dialog).toContainText('前回の続き');
+  await dialog.getByRole('button', { name: /困ったとき$/ }).last().click();
   await expect(dialog).toContainText('画像なし');
   // 「例として開く」で editor に読み込める
   await page.getByTestId('help-open-example').click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByTestId('tree-topic')).toHaveCount(4);
+  await expect(page.getByTestId('tree-topic')).toHaveCount(34);
   await expect(page.getByTestId('filename')).toContainText('help.emanual');
 });
 

@@ -100,7 +100,7 @@ npm run emanual -- apply more.json --base kenbaiki.emanual --out kenbaiki-2.eman
 ## まだ無いもの
 
 - 差分を見て採否を選ぶ画面（Issue #9）、MCP サーバー、WebMCP
-- 画面を撮って画像と座標を出す処理（Issue #10。`scripts/make-help.mjs` を分ける作業は ROADMAP の段階 C）
+- Playwright の操作から、画面・ホットスポット・遷移を取り込む処理（Issue #10）。Editor のヘルプは、`scripts/help/` のスクリプトが図と位置を出し、この CLI で `.emanual` にしています（`help/README.ja.md`）
 
 ## 開発
 

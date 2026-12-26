@@ -19,7 +19,7 @@ Experiential Manual Editor と Experiential Manual Player を再開するとき�
 | Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `manual-editor`、`0.1.0`、`private` |
 | Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
 | 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 50 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
-| ヘルプ | `static/help/help.manual.json`（Topic 4 つ、画面 14、画像 15 枚）。2026-11-15 に生成したまま。手順は「画面の流れを作る」の 1 つだけ。題名は「manual-editor の使い方」 |
+| ヘルプ | `static/help/help.manual.json`（Topic 34 個、図 61 枚）。2026-12-27 に作り直した。題名は「Experiential Manual Editor の使い方」 |
 | model への依存 | `^0.2.0`。model は 0.4.0 まで公開済み（0.3.0 で `Topic.prerequisites`、`Hotspot.description`・`callout`。0.4.0 で `natoStockNumber`）。これらを扱うコードは Editor にも Player にも無い |
 | 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。2026-12-27 に Linux で実行し、svelte-check 0 件、Vitest 124 件（操作の一覧と CLI の 28 件を足した数）、E2E 11 本 |
 | 公開 | npm 未公開、GitHub Pages 未配備 |
@@ -144,10 +144,12 @@ Topic の一覧の案です。
 
 | 順 | 状態 |
 |---|---|
-| 4 | 新しいスクリプトを `scripts/help/` に作った。`shots.mjs`（図を撮り、位置を `help/shots/shots.json` に出す）と、`topics.mjs`・`make-ops.mjs`（Topic と文を、操作の列の JSON `help/ops.json` にする）。前の `scripts/make-help.mjs` は、`static/help` を置き換えるまで残す |
-| 5 | 「画面の流れを作る」の 7 個ができた（`npm run help:build` で `help.emanual`）。残りは 27 個。見かたは `help/README.ja.md` |
+| 4 | 済み。`scripts/help/` の `shots.mjs`（図を撮り、位置を `help/shots.json` に出す）、`topics.mjs`・`make-ops.mjs`（Topic と文を、操作の列の JSON `help/ops.json` にする）、`install.mjs`（`.emanual` を `static/help` に展開する）。前の `scripts/make-help.mjs` は消した |
+| 5 | 済み。34 個の Topic（手順 28、画面の流れ 3、説明 2、困ったとき 1）。操作 591 個、図 61 枚。Editor の「ヘルプ」に出る `static/help` を置き換えた。作り方は `help/README.ja.md` |
 
-終わりの状態: Editor の主な操作がそれぞれ 1 つの Topic としてヘルプにあり、`npm run help:shots` と `npm run help:build` で作り直せる。
+残っていること: 順 2（model 0.3.0・0.4.0 の入力欄と、その Topic 2 つ）、順 6（#5 の整理）、目次のまとまり（model への要望）。
+
+終わりの状態: Editor の主な操作がそれぞれ 1 つの Topic としてヘルプにあり、`npm run make:help` で作り直せる。
 
 ### 段階 D　Player の提供と公開
 

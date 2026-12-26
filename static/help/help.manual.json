@@ -1,1523 +1,3036 @@
 {
-  "id": "manual-editor-help",
-  "title": "manual-editor の使い方",
-  "language": "ja",
+  "id": "experiential-manual-editor-help",
+  "title": "Experiential Manual Editor の使い方",
   "version": {
-    "number": "0.1.0",
-    "date": "2026-11-15"
+    "number": "1.0"
   },
-  "description": "体験型マニュアルの作成ツール manual-editor のヘルプです。このヘルプ自体が manual-editor で開ける体験型マニュアル（experiential-manual-model の JSON）で、画面と押せる場所の座標は scripts/make-help.mjs が editor の画面から生成しています。",
-  "scopes": [],
-  "assets": [
-    {
-      "id": "img-start",
-      "kind": "image",
-      "source": {
-        "path": "assets/01-start.png",
-        "mediaType": "image/png",
-        "hash": "sha256:16092f8300133061ca345e899b2d1f10743dd2a3af8daad89fc3125bf0747281",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "起動した直後"
-    },
-    {
-      "id": "img-filemenu",
-      "kind": "image",
-      "source": {
-        "path": "assets/02-filemenu.png",
-        "mediaType": "image/png",
-        "hash": "sha256:389971f6576dfc3454ced84a8ce387506aa2eef33913416a79e34875631671c8",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "「ファイル」のメニュー"
-    },
-    {
-      "id": "img-help",
-      "kind": "image",
-      "source": {
-        "path": "assets/03-help.png",
-        "mediaType": "image/png",
-        "hash": "sha256:e78e7ee6555ad6a4984b98abba55a9ba1e006cd47306af0d11cfbd2479d49399",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "ヘルプ"
-    },
-    {
-      "id": "img-example",
-      "kind": "image",
-      "source": {
-        "path": "assets/04-example.png",
-        "mediaType": "image/png",
-        "hash": "sha256:b65a005bf94ecd1194e4d474aad6515b53a5e5897d8c3115d513b672f6e2b76b",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "例を開いたところ（説明の Topic）"
-    },
-    {
-      "id": "img-screenflow",
-      "kind": "image",
-      "source": {
-        "path": "assets/05-screenflow.png",
-        "mediaType": "image/png",
-        "hash": "sha256:f2c9c909676f67f2bbbb0de29987b574c0c594034ebcab8d1bf20183f38477f7",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "画面の流れの Topic（ステージ）"
-    },
-    {
-      "id": "img-hotspot",
-      "kind": "image",
-      "source": {
-        "path": "assets/06-hotspot.png",
-        "mediaType": "image/png",
-        "hash": "sha256:bd3fb391b11719de668e48e969808a98fe6bd3aec7e386cb8468d7aec270ccc9",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "ホットスポットを選んだところ"
-    },
-    {
-      "id": "img-play",
-      "kind": "image",
-      "source": {
-        "path": "assets/07-play.png",
-        "mediaType": "image/png",
-        "hash": "sha256:b9f3e3dfa4123ae3e4497cfed8305f40bcfb085b280ac1e3576d376adb1d03ae",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "体験（利用者が見る形）"
-    },
-    {
-      "id": "img-map",
-      "kind": "image",
-      "source": {
-        "path": "assets/08-map.png",
-        "mediaType": "image/png",
-        "hash": "sha256:4ce2127372078c54981f34aa78f0b57a9fda05b69dd2c37d89f5ea4f81d88d89",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "遷移の地図"
-    },
-    {
-      "id": "img-check",
-      "kind": "image",
-      "source": {
-        "path": "assets/09-check.png",
-        "mediaType": "image/png",
-        "hash": "sha256:b7d6915f2384d953121d9e7ee58e101a08ddac29bf98b9534c947d714cb751e8",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "検査"
-    },
-    {
-      "id": "img-assets",
-      "kind": "image",
-      "source": {
-        "path": "assets/10-assets.png",
-        "mediaType": "image/png",
-        "hash": "sha256:8d6e69fb750736c1a8de313a94dcb23cc71ce103eab3f55b6c1fa370dcad39b0",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "素材"
-    },
-    {
-      "id": "img-asset",
-      "kind": "image",
-      "source": {
-        "path": "assets/11-asset.png",
-        "mediaType": "image/png",
-        "hash": "sha256:83e77b5bda36f252681e109494765bd90032bff5158d2f0e9ec9ae835d0565b3",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "素材を選んだところ"
-    },
-    {
-      "id": "img-root",
-      "kind": "image",
-      "source": {
-        "path": "assets/12-root.png",
-        "mediaType": "image/png",
-        "hash": "sha256:bc488e27fafaec63a60310e311f70398b1322e7c4f32783b8c7ffef3ead5db22",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "マニュアルの情報と適用範囲"
-    },
-    {
-      "id": "img-procedure",
-      "kind": "image",
-      "source": {
-        "path": "assets/13-procedure.png",
-        "mediaType": "image/png",
-        "hash": "sha256:fa4c6391c495f5af20c6a0a75ca96fa0a4a7b628ba1b3a024aac6dfa46b8c641",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "手順の Topic"
-    },
-    {
-      "id": "img-troubleshooting",
-      "kind": "image",
-      "source": {
-        "path": "assets/14-troubleshooting.png",
-        "mediaType": "image/png",
-        "hash": "sha256:5a549a26391ae7407e8249aac15c8235f37d4549bca20e4a35e6bb0fa1f174fc",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "困ったときの Topic"
-    },
-    {
-      "id": "img-bigmap",
-      "kind": "image",
-      "source": {
-        "path": "assets/15-bigmap.png",
-        "mediaType": "image/png",
-        "hash": "sha256:afe5b91bf24ec0431ce972974433f50ab47d0c7ee7afee5fbd622f15b34a2fad",
-        "width": 2240,
-        "height": 1440
-      },
-      "alt": "23 画面の Topic の遷移の地図"
-    }
-  ],
+  "language": "ja",
   "topics": [
     {
-      "id": "topic-screens",
+      "id": "topic-1",
       "kind": "screenFlow",
       "title": "画面の見かた",
-      "summary": "起動から保存までの画面を、押しながらたどります。",
-      "startScreenRef": "scr-start",
       "screens": [
         {
-          "id": "scr-start",
-          "caption": "起動した直後",
-          "assetRef": "img-start",
+          "id": "screen-1",
+          "assetRef": "asset-1",
           "hotspots": [
             {
-              "id": "hs-start-1",
-              "label": "ヘルプ（このマニュアル。例もここから開く）",
+              "id": "hotspot-1",
               "shape": "rect",
               "coords": [
-                2106,
+                0,
+                88,
+                510,
+                1365
+              ],
+              "action": "read",
+              "label": "構成ツリー。マニュアルの中の Topic と、その中の画面や手順が並びます。押すと、その中身が中央に出ます"
+            },
+            {
+              "id": "hotspot-2",
+              "shape": "rect",
+              "coords": [
+                510,
+                88,
+                1640,
+                1365
+              ],
+              "action": "read",
+              "label": "ステージ。選んだ Topic の中身を編集する場所です。Topic の種類によって、出るものが変わります"
+            },
+            {
+              "id": "hotspot-3",
+              "shape": "rect",
+              "coords": [
+                1640,
+                88,
+                2240,
+                1365
+              ],
+              "action": "read",
+              "label": "インスペクター。選んだ Topic・画面・ホットスポット・手順の、詳しい項目を編集します"
+            },
+            {
+              "id": "hotspot-4",
+              "shape": "rect",
+              "coords": [
+                23,
+                20,
+                178,
+                69
+              ],
+              "action": "press",
+              "label": "「ファイル」。新規作成、開く、保存のメニューを開きます",
+              "transition": {
+                "to": "screen-2"
+              }
+            },
+            {
+              "id": "hotspot-5",
+              "shape": "rect",
+              "coords": [
+                216,
+                18,
+                268,
+                68
+              ],
+              "action": "read",
+              "label": "「元に戻す」。直前の編集を取り消します。右隣は「やり直し」です"
+            },
+            {
+              "id": "hotspot-6",
+              "shape": "rect",
+              "coords": [
+                1819,
                 14,
-                2222,
+                1924,
                 72
               ],
+              "action": "press",
+              "label": "「体験」。読み手が見る形に切り替えます",
               "transition": {
-                "to": "scr-help"
-              },
-              "capture": {
-                "selector": "[data-testid=\"help\"]"
+                "to": "screen-4"
               }
             },
             {
-              "id": "hs-start-2",
-              "label": "Topic を追加（種類は左のプルダウンで選ぶ）",
+              "id": "hotspot-7",
               "shape": "rect",
               "coords": [
-                301,
-                285,
+                1950,
+                18,
+                2084,
+                68
+              ],
+              "action": "read",
+              "label": "検査の結果。問題が無ければ「問題なし」、あれば件数が出ます。押すと、下の「検査」が開きます"
+            },
+            {
+              "id": "hotspot-8",
+              "shape": "rect",
+              "coords": [
+                2108,
+                18,
+                2218,
+                68
+              ],
+              "action": "press",
+              "label": "「ヘルプ」。このマニュアルを開きます",
+              "transition": {
+                "to": "screen-5"
+              }
+            },
+            {
+              "id": "hotspot-9",
+              "shape": "rect",
+              "coords": [
+                23,
+                1374,
+                184,
+                1433
+              ],
+              "action": "press",
+              "label": "「素材」。マニュアルが使う画像の一覧を開きます",
+              "transition": {
+                "to": "screen-3"
+              }
+            },
+            {
+              "id": "hotspot-10",
+              "shape": "rect",
+              "coords": [
+                192,
+                1375,
+                376,
+                1432
+              ],
+              "action": "read",
+              "label": "「遷移の地図」。画面の流れを 1 枚の図で見ます"
+            },
+            {
+              "id": "hotspot-11",
+              "shape": "rect",
+              "coords": [
+                383,
+                1375,
                 490,
-                342
+                1432
               ],
               "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"add-topic\"]"
-              }
-            },
+              "label": "「検査」。エラーと警告の一覧を開きます"
+            }
+          ],
+          "caption": "編集の画面",
+          "description": "上の帯、左の構成ツリー、中央のステージ、右のインスペクター、下の引き出しの 5 つに分かれています。構成ツリーで選んだものが中央に出て、その詳しい項目が右に出ます。"
+        },
+        {
+          "id": "screen-2",
+          "assetRef": "asset-2",
+          "hotspots": [
             {
-              "id": "hs-start-3",
-              "label": "マニュアルの題名・版・適用範囲を編集する",
+              "id": "hotspot-12",
               "shape": "rect",
               "coords": [
-                19,
-                149,
-                484,
-                214
+                32,
+                87,
+                403,
+                152
               ],
-              "transition": {
-                "to": "scr-root"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-root\"]"
-              }
+              "action": "read",
+              "label": "「新規作成」。空のマニュアルを作ります"
             },
             {
-              "id": "hs-start-4",
-              "label": "ファイル（新規作成・開く・保存のメニュー）",
+              "id": "hotspot-13",
               "shape": "rect",
               "coords": [
-                19,
-                16,
-                180,
-                73
+                32,
+                152,
+                403,
+                218
               ],
+              "action": "read",
+              "label": "「開く…」。保存したマニュアルのファイルを開きます"
+            },
+            {
+              "id": "hotspot-14",
+              "shape": "rect",
+              "coords": [
+                32,
+                235,
+                403,
+                301
+              ],
+              "action": "read",
+              "label": "「保存」。マニュアルをファイルに保存します"
+            },
+            {
+              "id": "hotspot-15",
+              "shape": "rect",
+              "coords": [
+                32,
+                301,
+                403,
+                367
+              ],
+              "action": "read",
+              "label": "「名前を付けて保存…」。保存先を選び直して保存します"
+            },
+            {
+              "id": "hotspot-16",
+              "shape": "rect",
+              "coords": [
+                32,
+                384,
+                403,
+                492
+              ],
+              "action": "read",
+              "label": "「HTML としてエクスポート…」。ブラウザーで開くだけで見られる 1 つの HTML を書き出します"
+            },
+            {
+              "id": "hotspot-17",
+              "shape": "rect",
+              "coords": [
+                32,
+                492,
+                403,
+                599
+              ],
+              "action": "read",
+              "label": "「展開したフォルダーから取り込む…」。マニュアルのファイルを展開して直したフォルダーを読み込みます"
+            },
+            {
+              "id": "hotspot-18",
+              "shape": "rect",
+              "coords": [
+                23,
+                20,
+                178,
+                69
+              ],
+              "action": "press",
+              "label": "メニューを閉じます",
               "transition": {
-                "to": "scr-filemenu"
-              },
-              "capture": {
-                "selector": "[data-testid=\"file-menu\"]"
+                "to": "screen-1"
               }
             }
           ],
-          "description": "上の帯に「ファイル」のメニュー、左に構成ツリー、中央にステージ、右にインスペクター、下に引き出し（素材・遷移の地図・検査）があります。まずは「ヘルプ」の中の例を開くか、「Topic を追加」で作り始めます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:09.685Z"
-          }
-        },
-        {
-          "id": "scr-filemenu",
           "caption": "「ファイル」のメニュー",
-          "assetRef": "img-filemenu",
+          "description": "1 冊のマニュアルは、1 つのファイル（名前の末尾は .emanual）に保存します。画像も同じファイルに入ります。"
+        },
+        {
+          "id": "screen-3",
+          "assetRef": "asset-3",
           "hotspots": [
             {
-              "id": "hs-filemenu-1",
-              "label": "新規作成（空のマニュアルを作る）",
+              "id": "hotspot-19",
               "shape": "rect",
               "coords": [
-                28,
-                83,
-                407,
-                156
+                23,
+                798,
+                184,
+                857
               ],
               "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"new\"]"
-              }
+              "label": "「素材」。画像の一覧です。横の数は、素材の数です"
             },
             {
-              "id": "hs-filemenu-2",
-              "label": "開く（保存したマニュアルのファイルを選ぶ）",
+              "id": "hotspot-20",
               "shape": "rect",
               "coords": [
-                28,
-                148,
-                407,
-                222
+                191,
+                799,
+                375,
+                856
               ],
               "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"open\"]"
-              }
+              "label": "「遷移の地図」。画面と遷移を図で見ます"
             },
             {
-              "id": "hs-filemenu-3",
-              "label": "保存（開いたファイルに上書き、または保存先を選ぶ。選べないブラウザーではダウンロード）",
+              "id": "hotspot-21",
               "shape": "rect",
               "coords": [
-                28,
-                231,
-                407,
-                305
+                383,
+                799,
+                490,
+                856
               ],
               "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"save\"]"
-              }
+              "label": "「検査」。エラーと警告の一覧です"
             },
             {
-              "id": "hs-filemenu-4",
-              "label": "名前を付けて保存（保存先を選び直す）",
+              "id": "hotspot-22",
               "shape": "rect",
               "coords": [
-                28,
-                297,
-                407,
-                371
+                2168,
+                804,
+                2218,
+                851
               ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"save-as\"]"
-              }
-            },
-            {
-              "id": "hs-filemenu-5",
-              "label": "HTML としてエクスポート（1 つの HTML に書き出す。受け取った人はブラウザーで開くだけで見られる）",
-              "shape": "rect",
-              "coords": [
-                28,
-                380,
-                407,
-                496
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"export-html\"]"
-              }
-            },
-            {
-              "id": "hs-filemenu-6",
-              "label": "展開したフォルダーから取り込む（マニュアルのファイルを展開して直したフォルダーを読み込む。フォルダーには書き戻さない）",
-              "shape": "rect",
-              "coords": [
-                28,
-                488,
-                407,
-                603
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"import-folder\"]"
-              }
-            },
-            {
-              "id": "hs-filemenu-7",
-              "label": "メニューを閉じる",
-              "shape": "rect",
-              "coords": [
-                19,
-                16,
-                180,
-                73
-              ],
+              "action": "press",
+              "label": "引き出しを閉じます",
               "transition": {
-                "to": "scr-start"
-              },
-              "capture": {
-                "selector": "[data-testid=\"file-menu\"]"
+                "to": "screen-1"
               }
             }
           ],
-          "description": "1 冊のマニュアルは、1 つのファイル（名前の末尾は .emanual）に保存します。画像も一緒に入ります。編集中の内容はブラウザーの中の作業場所に置かれ、利用者のファイルは「保存」を選ぶまで変わりません。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:10.369Z"
-          }
+          "caption": "下の引き出し",
+          "description": "下の引き出しには、「素材」「遷移の地図」「検査」の 3 つがあります。名前を押すと開き、もう一度押すか「×」を押すと閉じます。"
         },
         {
-          "id": "scr-help",
+          "id": "screen-4",
+          "assetRef": "asset-4",
+          "hotspots": [
+            {
+              "id": "hotspot-23",
+              "shape": "rect",
+              "coords": [
+                1083,
+                341,
+                1540,
+                500
+              ],
+              "action": "read",
+              "label": "ホットスポット。押すと、遷移先の画面へ移ります"
+            },
+            {
+              "id": "hotspot-24",
+              "shape": "rect",
+              "coords": [
+                1714,
+                14,
+                1819,
+                72
+              ],
+              "action": "press",
+              "label": "「編集」。編集の画面に戻ります",
+              "transition": {
+                "to": "screen-1"
+              }
+            }
+          ],
+          "caption": "体験",
+          "description": "読み手が見る形です。編集した内容を、その場で試せます。"
+        },
+        {
+          "id": "screen-5",
+          "assetRef": "asset-5",
+          "hotspots": [
+            {
+              "id": "hotspot-25",
+              "shape": "rect",
+              "coords": [
+                1874,
+                75,
+                2111,
+                124
+              ],
+              "action": "read",
+              "label": "「券売機の例を開く」。同梱の小さな例を Editor に読み込みます"
+            },
+            {
+              "id": "hotspot-26",
+              "shape": "rect",
+              "coords": [
+                1519,
+                75,
+                1862,
+                124
+              ],
+              "action": "read",
+              "label": "「このヘルプを例として開く」。このヘルプ自体を Editor に読み込み、作り方の見本として中身を見られます"
+            },
+            {
+              "id": "hotspot-27",
+              "shape": "rect",
+              "coords": [
+                2123,
+                75,
+                2171,
+                124
+              ],
+              "action": "press",
+              "label": "ヘルプを閉じます",
+              "transition": {
+                "to": "screen-1"
+              }
+            }
+          ],
           "caption": "ヘルプ",
-          "assetRef": "img-help",
-          "hotspots": [
-            {
-              "id": "hs-help-1",
-              "label": "券売機の例を開く（同梱の小さな例）",
-              "shape": "rect",
-              "coords": [
-                1872,
-                71,
-                2115,
-                128
-              ],
-              "transition": {
-                "to": "scr-example"
-              },
-              "capture": {
-                "selector": "[data-testid=\"open-example\"]"
-              }
-            },
-            {
-              "id": "hs-help-2",
-              "label": "このヘルプを例として開く",
-              "shape": "rect",
-              "coords": [
-                1524,
-                71,
-                1868,
-                128
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"help-open-example\"]"
-              }
-            }
-          ],
-          "description": "このマニュアルです。目次から「画面の見かた」「画面の流れを作る」「保存されるもの」「困ったとき」を開けます。右上の「例:」から、このヘルプ自体や同梱の券売機の例を editor に読み込めます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:11.071Z"
-          }
-        },
-        {
-          "id": "scr-example",
-          "caption": "例を開いたところ（説明の Topic）",
-          "assetRef": "img-example",
-          "hotspots": [
-            {
-              "id": "hs-example-1",
-              "label": "画面の流れの Topic を開く",
-              "shape": "rect",
-              "coords": [
-                61,
-                317,
-                484,
-                382
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(2)"
-              }
-            },
-            {
-              "id": "hs-example-2",
-              "label": "手順の Topic を開く",
-              "shape": "rect",
-              "coords": [
-                61,
-                601,
-                484,
-                666
-              ],
-              "transition": {
-                "to": "scr-procedure"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(3)"
-              }
-            },
-            {
-              "id": "hs-example-3",
-              "label": "困ったときの Topic を開く",
-              "shape": "rect",
-              "coords": [
-                61,
-                999,
-                484,
-                1064
-              ],
-              "transition": {
-                "to": "scr-troubleshooting"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(4)"
-              }
-            },
-            {
-              "id": "hs-example-4",
-              "label": "素材の引き出しを開く",
-              "shape": "rect",
-              "coords": [
-                19,
-                1370,
-                188,
-                1437
-              ],
-              "transition": {
-                "to": "scr-assets"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-assets\"]"
-              }
-            }
-          ],
-          "description": "構成ツリーに 4 つの Topic が並びます。印は種類を表します（▣ 画面の流れ、≡ 手順、¶ 説明、? 困ったとき）。選んだ Topic の中身が中央に出ます。説明の Topic は、見出し・段落・箇条書き・表・図・注意のブロックをその場で書きます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:11.786Z"
-          }
-        },
-        {
-          "id": "scr-screenflow",
-          "caption": "画面の流れの Topic（ステージ）",
-          "assetRef": "img-screenflow",
-          "hotspots": [
-            {
-              "id": "hs-screenflow-1",
-              "label": "作図ツール（↖ 選択、□ 矩形、○ 円、⬠ 多角形、✋ 手のひら）",
-              "shape": "rect",
-              "coords": [
-                596,
-                106,
-                667,
-                177
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"tool-rect\"]"
-              }
-            },
-            {
-              "id": "hs-screenflow-2",
-              "label": "ホットスポットを押して選ぶ",
-              "shape": "rect",
-              "coords": [
-                1079,
-                417,
-                1557,
-                589
-              ],
-              "transition": {
-                "to": "scr-hotspot"
-              },
-              "capture": {
-                "selector": "[data-testid=\"edit-stage\"] [data-hotspot]"
-              }
-            },
-            {
-              "id": "hs-screenflow-3",
-              "label": "体験に切り替える",
-              "shape": "rect",
-              "coords": [
-                1818,
-                10,
-                1931,
-                76
-              ],
-              "transition": {
-                "to": "scr-play"
-              },
-              "capture": {
-                "selector": "[data-testid=\"mode-play\"]"
-              }
-            },
-            {
-              "id": "hs-screenflow-4",
-              "label": "構成ツリーの画面を選ぶ（● は開始画面）",
-              "shape": "rect",
-              "coords": [
-                63,
-                374,
-                484,
-                439
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"tree-screen\"]"
-              }
-            },
-            {
-              "id": "hs-screenflow-5",
-              "label": "遷移の地図を開く",
-              "shape": "rect",
-              "coords": [
-                188,
-                1371,
-                379,
-                1436
-              ],
-              "transition": {
-                "to": "scr-map"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-map\"]"
-              }
-            },
-            {
-              "id": "hs-screenflow-6",
-              "label": "検査を開く",
-              "shape": "rect",
-              "coords": [
-                379,
-                1371,
-                494,
-                1436
-              ],
-              "transition": {
-                "to": "scr-check"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-check\"]"
-              }
-            }
-          ],
-          "description": "中央のステージに画面の画像が出て、ホットスポット（押せる場所）が薄い枠で重なります。上の作図ツールで矩形・円・多角形を描き、右のインスペクターでラベルと遷移先を付けます。「体験」に切り替えると、利用者が見るとおりに押して進めます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:12.542Z"
-          }
-        },
-        {
-          "id": "scr-hotspot",
-          "caption": "ホットスポットを選んだところ",
-          "assetRef": "img-hotspot",
-          "hotspots": [
-            {
-              "id": "hs-hotspot-1",
-              "label": "ラベル（押せる場所の名前）",
-              "shape": "rect",
-              "coords": [
-                1661,
-                202,
-                2222,
-                274
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"hotspot-label\"]"
-              }
-            },
-            {
-              "id": "hs-hotspot-2",
-              "label": "遷移先（押したときに移る画面・手順）",
-              "shape": "rect",
-              "coords": [
-                1661,
-                512,
-                2222,
-                578
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"hotspot-transition\"]"
-              }
-            },
-            {
-              "id": "hs-hotspot-3",
-              "label": "体験に切り替える",
-              "shape": "rect",
-              "coords": [
-                1818,
-                10,
-                1931,
-                76
-              ],
-              "transition": {
-                "to": "scr-play"
-              },
-              "capture": {
-                "selector": "[data-testid=\"mode-play\"]"
-              }
-            },
-            {
-              "id": "hs-hotspot-4",
-              "label": "選択ツールに戻る",
-              "shape": "rect",
-              "coords": [
-                529,
-                106,
-                600,
-                177
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tool-select\"]"
-              }
-            }
-          ],
-          "description": "右のインスペクターにラベル・形・座標・操作（押す／入力／読む）・遷移先・適用範囲が出ます。遷移先には、この Topic の画面のほか、他の Topic の画面や手順も選べます。行き先の画面がまだ無いときは「新しい画面を追加して遷移先にする」で、撮った順に画面を足していけます。",
-          "admonitions": [
-            {
-              "level": "note",
-              "text": "ホットスポットは矢印キーで 1 px（Shift で 10 px）動かせます。Delete で消せます（元に戻すで復帰）。"
-            }
-          ],
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:13.202Z"
-          }
-        },
-        {
-          "id": "scr-play",
-          "caption": "体験（利用者が見る形）",
-          "assetRef": "img-play",
-          "hotspots": [
-            {
-              "id": "hs-play-1",
-              "label": "編集に戻る（いま見ている画面が選ばれる）",
-              "shape": "rect",
-              "coords": [
-                1713,
-                10,
-                1826,
-                76
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"mode-edit\"]"
-              }
-            },
-            {
-              "id": "hs-play-2",
-              "label": "ホットスポット（押すと遷移先へ）",
-              "shape": "rect",
-              "coords": [
-                1079,
-                337,
-                1544,
-                504
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"play\"] [data-hotspot]"
-              }
-            }
-          ],
-          "description": "編集中の画面を、そのまま利用者が見る形で試せます。ホットスポットを押すと遷移先へ進み、「戻る」「最初から」で履歴をたどれます。「編集」に戻すと、いま見ている画面が選ばれた状態になるので、「この遷移先の画面を直したい」が 1 回の切り替えでできます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:13.746Z"
-          }
-        },
-        {
-          "id": "scr-map",
-          "caption": "遷移の地図",
-          "assetRef": "img-map",
-          "hotspots": [
-            {
-              "id": "hs-map-1",
-              "label": "ノード（押すとその画面を選ぶ）",
-              "shape": "rect",
-              "coords": [
-                82,
-                943,
-                432,
-                1053
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"map-node\"]"
-              }
-            },
-            {
-              "id": "hs-map-2",
-              "label": "検査を開く",
-              "shape": "rect",
-              "coords": [
-                378,
-                651,
-                493,
-                716
-              ],
-              "transition": {
-                "to": "scr-check"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-check\"]"
-              }
-            },
-            {
-              "id": "hs-map-3",
-              "label": "素材を開く",
-              "shape": "rect",
-              "coords": [
-                19,
-                650,
-                188,
-                717
-              ],
-              "transition": {
-                "to": "scr-assets"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-assets\"]"
-              }
-            }
-          ],
-          "description": "Topic の画面をノード、遷移を辺にした図です。緑の点が開始画面、点線の弧は戻る遷移、ノードの上の名札は多くの画面から同じ画面へ戻る遷移です。開始画面から到達できない画面と、遷移先の無い遷移は赤く出ます。ノードを押すとその画面を選びます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:14.371Z"
-          }
-        },
-        {
-          "id": "scr-check",
-          "caption": "検査",
-          "assetRef": "img-check",
-          "hotspots": [
-            {
-              "id": "hs-check-1",
-              "label": "素材を開く",
-              "shape": "rect",
-              "coords": [
-                19,
-                794,
-                188,
-                861
-              ],
-              "transition": {
-                "to": "scr-assets"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-assets\"]"
-              }
-            },
-            {
-              "id": "hs-check-2",
-              "label": "遷移の地図に戻る",
-              "shape": "rect",
-              "coords": [
-                188,
-                795,
-                379,
-                860
-              ],
-              "transition": {
-                "to": "scr-map"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-map\"]"
-              }
-            }
-          ],
-          "description": "manual-model の validateManual の結果です。エラー（参照切れ・必須の欠け）と警告（到達できない画面・使われていない素材）を Topic ごとに並べ、行を押すと該当の場所へ移ります。保存のたびに実行し、エラーがあっても保存は止めず、通知で知らせます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:14.867Z"
-          }
-        },
-        {
-          "id": "scr-assets",
-          "caption": "素材",
-          "assetRef": "img-assets",
-          "hotspots": [
-            {
-              "id": "hs-assets-1",
-              "label": "画像を追加（ファイルを選ぶ）",
-              "shape": "rect",
-              "coords": [
-                19,
-                880,
-                185,
-                938
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"assets-add\"]"
-              }
-            },
-            {
-              "id": "hs-assets-2",
-              "label": "素材を選ぶ",
-              "shape": "rect",
-              "coords": [
-                21,
-                1041,
-                449,
-                1386
-              ],
-              "transition": {
-                "to": "scr-asset"
-              },
-              "capture": {
-                "selector": "[data-testid=\"asset-card\"] .thumb"
-              }
-            },
-            {
-              "id": "hs-assets-3",
-              "label": "遷移の地図を開く",
-              "shape": "rect",
-              "coords": [
-                187,
-                795,
-                379,
-                860
-              ],
-              "transition": {
-                "to": "scr-map"
-              },
-              "capture": {
-                "selector": "[data-testid=\"drawer-map\"]"
-              }
-            }
-          ],
-          "description": "画像の一覧です。使っている画面・手順の数と、使われていないもの・画像の無いものが分かります。追加は「画像を追加」、フォルダー、この引き出しやステージへのドロップ、スクリーンショットの貼り付け（Ctrl/⌘+V）のどれでもできます。カードを押すと右に素材の欄が出ます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:15.479Z"
-          }
-        },
-        {
-          "id": "scr-asset",
-          "caption": "素材を選んだところ",
-          "assetRef": "img-asset",
-          "hotspots": [
-            {
-              "id": "hs-asset-1",
-              "label": "マスク（矩形で囲んだ場所を塗りつぶす）",
-              "shape": "rect",
-              "coords": [
-                1907,
-                561,
-                2201,
-                619
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"asset-mask\"]"
-              }
-            },
-            {
-              "id": "hs-asset-2",
-              "label": "この素材を削除（参照は残り、検査に出る）",
-              "shape": "rect",
-              "coords": [
-                1661,
-                713,
-                2222,
-                770
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"asset-remove\"]"
-              }
-            },
-            {
-              "id": "hs-asset-3",
-              "label": "マニュアルの情報へ",
-              "shape": "rect",
-              "coords": [
-                19,
-                149,
-                484,
-                251
-              ],
-              "transition": {
-                "to": "scr-root"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-root\"]"
-              }
-            }
-          ],
-          "description": "代替テキスト・出典、ファイル名と大きさ、使っている場所が出ます。「画像を差し替える」で別の画像に、「マスク（塗りつぶし）」で画面の一部（個人情報など）を黒く塗って置き換えます。塗りつぶした画像に置き換えると元の画像は残りません。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:16.090Z"
-          }
-        },
-        {
-          "id": "scr-root",
-          "caption": "マニュアルの情報と適用範囲",
-          "assetRef": "img-root",
-          "hotspots": [
-            {
-              "id": "hs-root-1",
-              "label": "題名",
-              "shape": "rect",
-              "coords": [
-                1661,
-                99,
-                2222,
-                171
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"manual-title\"]"
-              }
-            },
-            {
-              "id": "hs-root-2",
-              "label": "画面の流れの Topic へ戻る",
-              "shape": "rect",
-              "coords": [
-                61,
-                317,
-                393,
-                382
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(2)"
-              }
-            }
-          ],
-          "description": "構成ツリーの先頭の「マニュアル」を選ぶと、題名・言語・版・説明と、適用範囲（Scope）を編集できます。適用範囲は「この機種だけ」「この設置場所だけ」の内容を示すもので、Topic・画面・手順・ブロックに付けると、体験で範囲を選んだときに絞り込まれます。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:16.693Z"
-          }
-        },
-        {
-          "id": "scr-procedure",
-          "caption": "手順の Topic",
-          "assetRef": "img-procedure",
-          "hotspots": [
-            {
-              "id": "hs-procedure-1",
-              "label": "手順の文（Enter で次の手順、Tab で一段深く）",
-              "shape": "rect",
-              "coords": [
-                639,
-                726,
-                1549,
-                799
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"step-text\"]"
-              }
-            },
-            {
-              "id": "hs-procedure-2",
-              "label": "分岐（条件と行き先）を足す",
-              "shape": "rect",
-              "coords": [
-                1661,
-                681,
-                1809,
-                739
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"add-branch\"]"
-              }
-            },
-            {
-              "id": "hs-procedure-3",
-              "label": "困ったときの Topic へ",
-              "shape": "rect",
-              "coords": [
-                61,
-                999,
-                484,
-                1064
-              ],
-              "transition": {
-                "to": "scr-troubleshooting"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(4)"
-              }
-            },
-            {
-              "id": "hs-procedure-4",
-              "label": "画面の流れの Topic へ戻る",
-              "shape": "rect",
-              "coords": [
-                61,
-                317,
-                484,
-                382
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(2)"
-              }
-            }
-          ],
-          "description": "手順は番号付きの一覧で、文がそのまま入力欄です。Enter で次の手順、Tab で一段深く、Shift+Tab で一段浅く、空の手順で Backspace すると消えます。結果（→）と注意（⚠）は行の中に書き、図は下の「素材」のカードを手順にドラッグして付けます。右のインスペクターで操作対象・分岐・適用範囲を指定します。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:17.410Z"
-          }
-        },
-        {
-          "id": "scr-troubleshooting",
-          "caption": "困ったときの Topic",
-          "assetRef": "img-troubleshooting",
-          "hotspots": [
-            {
-              "id": "hs-troubleshooting-1",
-              "label": "問い",
-              "shape": "rect",
-              "coords": [
-                680,
-                686,
-                1549,
-                760
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"step-question\"]"
-              }
-            },
-            {
-              "id": "hs-troubleshooting-2",
-              "label": "答えを足す（文と行き先）",
-              "shape": "rect",
-              "coords": [
-                675,
-                1049,
-                797,
-                1107
-              ],
-              "action": "read",
-              "capture": {
-                "selector": "[data-testid=\"add-answer\"]"
-              }
-            },
-            {
-              "id": "hs-troubleshooting-3",
-              "label": "画面の流れの Topic へ戻る",
-              "shape": "rect",
-              "coords": [
-                61,
-                317,
-                484,
-                382
-              ],
-              "transition": {
-                "to": "scr-screenflow"
-              },
-              "capture": {
-                "selector": "[data-testid=\"tree-topic\"]:nth-of-type(2)"
-              }
-            }
-          ],
-          "description": "問い（Q.）と答えの木です。答えごとに行き先（次の問い、対処の手順、画面）を選びます。問いの無い手順は「対処」で、体験ではそこで問答が終わります。",
-          "capture": {
-            "url": "http://127.0.0.1:4174/",
-            "viewport": {
-              "width": 1120,
-              "height": 720
-            },
-            "capturedAt": "2026-11-14T19:43:18.020Z"
-          }
+          "description": "このマニュアルです。左の目次から Topic を選びます。"
         }
-      ]
+      ],
+      "summary": "Editor の画面のどこに何があるかを、押しながら確かめます。",
+      "startScreenRef": "screen-1"
     },
     {
-      "id": "topic-make",
+      "id": "topic-2",
+      "kind": "description",
+      "title": "Topic の 4 つの種類",
+      "blocks": [
+        {
+          "kind": "para",
+          "id": "block-1",
+          "text": "Topic は、マニュアルの中の 1 つの話題です。読み手は、目次から Topic を選んで読みます。Topic を足すときに、次の 4 つから種類を選びます。"
+        },
+        {
+          "kind": "table",
+          "id": "block-2",
+          "rows": [
+            [
+              "種類",
+              "構成ツリーの印",
+              "向いている内容",
+              "読み手の見え方"
+            ],
+            [
+              "画面の流れ",
+              "▣",
+              "機械やアプリの画面を、押しながら覚えてもらう操作",
+              "画面の画像が出て、押せる場所を押すと次の画面へ移ります"
+            ],
+            [
+              "手順",
+              "≡",
+              "順番に行う作業。点検、交換、設定など",
+              "番号の付いた手順が並び、図、結果、注意書きが付きます"
+            ],
+            [
+              "説明",
+              "¶",
+              "機械のしくみ、各部の名前、仕様など",
+              "見出し、段落、箇条書き、表、図の文書として出ます"
+            ],
+            [
+              "困ったとき",
+              "?",
+              "症状から原因と対処を探す内容",
+              "問いに答えていくと、対処にたどり着きます"
+            ]
+          ]
+        },
+        {
+          "kind": "figure",
+          "id": "block-3",
+          "title": "構成ツリーの下のプルダウンで種類を選び、「Topic を追加」を押します",
+          "assetRef": "asset-6"
+        },
+        {
+          "kind": "para",
+          "id": "block-4",
+          "text": "1 冊のマニュアルに、違う種類の Topic を混ぜて入れられます。画面の流れのホットスポットから手順へ移る、というように、Topic の間をつなぐこともできます。"
+        }
+      ],
+      "summary": "マニュアルは Topic の並びです。Topic には 4 つの種類があり、書きたい内容に合わせて選びます。"
+    },
+    {
+      "id": "topic-3",
+      "kind": "screenFlow",
+      "title": "ひと通り作ってみる",
+      "screens": [
+        {
+          "id": "screen-6",
+          "assetRef": "asset-7",
+          "hotspots": [
+            {
+              "id": "hotspot-28",
+              "shape": "rect",
+              "coords": [
+                304,
+                289,
+                486,
+                338
+              ],
+              "action": "press",
+              "label": "「Topic を追加」を押します",
+              "transition": {
+                "to": "screen-7"
+              }
+            }
+          ],
+          "caption": "1. Topic を足す",
+          "description": "「ファイル」の「新規作成」で、空のマニュアルを作ったところです。構成ツリーの下のプルダウンで「画面の流れ」を選び、「Topic を追加」を押します。"
+        },
+        {
+          "id": "screen-7",
+          "assetRef": "asset-8",
+          "hotspots": [
+            {
+              "id": "hotspot-29",
+              "shape": "rect",
+              "coords": [
+                76,
+                293,
+                414,
+                342
+              ],
+              "action": "press",
+              "label": "「画面を追加（画像を選ぶ）」を押します",
+              "transition": {
+                "to": "screen-8"
+              }
+            }
+          ],
+          "caption": "2. 画像を選ぶ",
+          "description": "構成ツリーに Topic ができました。「画面を追加（画像を選ぶ）」を押し、画面の画像のファイルを 3 枚選びます。"
+        },
+        {
+          "id": "screen-8",
+          "assetRef": "asset-9",
+          "hotspots": [
+            {
+              "id": "hotspot-30",
+              "shape": "rect",
+              "coords": [
+                600,
+                110,
+                663,
+                173
+              ],
+              "action": "press",
+              "label": "「矩形」（□）を押します",
+              "transition": {
+                "to": "screen-9"
+              }
+            }
+          ],
+          "caption": "3. 矩形の道具を選ぶ",
+          "description": "画像 1 枚につき、画面が 1 つできました。最初の画面を選び、作図の道具の「矩形」（□）を押します。"
+        },
+        {
+          "id": "screen-9",
+          "assetRef": "asset-10",
+          "hotspots": [
+            {
+              "id": "hotspot-31",
+              "shape": "rect",
+              "coords": [
+                1665,
+                206,
+                2218,
+                270
+              ],
+              "action": "read",
+              "label": "「ラベル」。押せる場所の名前を書きます"
+            },
+            {
+              "id": "hotspot-32",
+              "shape": "rect",
+              "coords": [
+                1665,
+                516,
+                2218,
+                574
+              ],
+              "action": "press",
+              "label": "「遷移先の画面」で「STEP2」を選びます",
+              "transition": {
+                "to": "screen-10"
+              }
+            }
+          ],
+          "caption": "4. 押せる場所を描く",
+          "description": "画像の上の「乗換案内から購入」のボタンを、ドラッグして囲んだところです。右のインスペクターの「ラベル」に、ボタンの名前を書きます。次に「遷移先の画面」を選びます。"
+        },
+        {
+          "id": "screen-10",
+          "assetRef": "asset-11",
+          "hotspots": [
+            {
+              "id": "hotspot-33",
+              "shape": "rect",
+              "coords": [
+                1788,
+                14,
+                1893,
+                72
+              ],
+              "action": "press",
+              "label": "「体験」を押します",
+              "transition": {
+                "to": "screen-11"
+              }
+            }
+          ],
+          "caption": "5. 体験に切り替える",
+          "description": "遷移先に「STEP2」を選びました。右上の「体験」を押して、読み手が見る形で確かめます。"
+        },
+        {
+          "id": "screen-11",
+          "assetRef": "asset-12",
+          "hotspots": [
+            {
+              "id": "hotspot-34",
+              "shape": "rect",
+              "coords": [
+                1083,
+                341,
+                1540,
+                500
+              ],
+              "action": "press",
+              "label": "「乗換案内から購入」を押します",
+              "transition": {
+                "to": "screen-12"
+              }
+            }
+          ],
+          "caption": "6. 押して確かめる",
+          "description": "読み手が見る形です。描いたホットスポットを押します。"
+        },
+        {
+          "id": "screen-12",
+          "assetRef": "asset-13",
+          "hotspots": [
+            {
+              "id": "hotspot-35",
+              "shape": "rect",
+              "coords": [
+                1683,
+                14,
+                1788,
+                72
+              ],
+              "action": "press",
+              "label": "「編集」に戻り、「ファイル」を押します",
+              "transition": {
+                "to": "screen-13"
+              }
+            }
+          ],
+          "caption": "7. 編集に戻る",
+          "description": "STEP2 の画面へ移りました。同じ方法で、残りの画面にもホットスポットを描いてつなぎます。できたら「編集」に戻り、「ファイル」のメニューを開きます。"
+        },
+        {
+          "id": "screen-13",
+          "assetRef": "asset-14",
+          "hotspots": [
+            {
+              "id": "hotspot-36",
+              "shape": "rect",
+              "coords": [
+                32,
+                235,
+                403,
+                301
+              ],
+              "action": "press",
+              "label": "「保存」を押します。ここで終わりです。押すと最初の画面に戻ります",
+              "transition": {
+                "to": "screen-6"
+              }
+            }
+          ],
+          "caption": "8. 保存する",
+          "description": "「保存」を押すと、マニュアルが 1 つのファイル（名前の末尾は .emanual）に保存されます。画像も同じファイルに入ります。"
+        }
+      ],
+      "summary": "空のマニュアルから、券売機の画面 3 枚の「画面の流れ」を作って保存するまでを、押しながらたどります。",
+      "startScreenRef": "screen-6"
+    },
+    {
+      "id": "topic-4",
       "kind": "procedure",
-      "title": "画面の流れを作る",
-      "summary": "スクリーンショットを並べ、押せる場所を描き、遷移先をつないで、体験で確かめるまで。",
+      "title": "新しいマニュアルを作る",
       "steps": [
         {
-          "id": "st-topic",
-          "text": "「Topic を追加」の左のプルダウンで「画面の流れ」を選び、「Topic を追加」を押す",
-          "expected": "構成ツリーに新しい Topic が入り、右のインスペクターに題名の欄が出る",
+          "id": "step-1",
+          "text": "上の帯の「ファイル」を押し、「新規作成」を押します。",
+          "expected": "Topic の無い、空のマニュアルができます。",
           "assetRefs": [
-            "img-start"
-          ]
-        },
-        {
-          "id": "st-images",
-          "text": "画面の画像を足す",
-          "expected": "画像 1 枚につき画面が 1 つできる。最初の 1 枚が開始画面（●）になる",
-          "assetRefs": [
-            "img-screenflow"
-          ],
-          "children": [
-            {
-              "id": "st-images-1",
-              "text": "構成ツリーの「画面を追加（画像を選ぶ）」でファイルを選ぶ（複数可）"
-            },
-            {
-              "id": "st-images-2",
-              "text": "または、画像ファイルをステージにドロップする"
-            },
-            {
-              "id": "st-images-3",
-              "text": "または、スクリーンショットを撮ってそのまま Ctrl/⌘+V で貼り付ける"
-            }
-          ],
-          "admonitions": [
-            {
-              "level": "note",
-              "text": "画像は、ブラウザーの中の作業場所の assets/ にコピーされます。JSON には source.path（assets/ からの相対パス）と幅・高さが入ります。"
-            }
-          ]
-        },
-        {
-          "id": "st-draw",
-          "text": "作図ツールの □ を選び、画像の上の押せる場所をドラッグで囲む",
-          "expected": "ホットスポットができ、インスペクターの「ラベル」にフォーカスが移る",
-          "assetRefs": [
-            "img-hotspot"
-          ],
-          "children": [
-            {
-              "id": "st-draw-1",
-              "text": "ラベルに、押せる場所の名前を書く（例: 180 円）"
-            },
-            {
-              "id": "st-draw-2",
-              "text": "遷移先のプルダウンで、押したときに移る画面を選ぶ。まだ無ければ「新しい画面を追加して遷移先にする」を選ぶ"
-            },
-            {
-              "id": "st-draw-3",
-              "text": "説明だけで遷移しない場所は、操作を「読む」にする"
-            }
+            "asset-15",
+            "asset-16"
           ],
           "admonitions": [
             {
               "level": "caution",
-              "text": "画像の大きさが違う画像に差し替えると、座標を縮尺で変換するかを聞かれます。「キャンセル」にすると座標はそのままです。"
+              "text": "Editor が開いておけるマニュアルは 1 冊です。前のマニュアルに保存していない変更があるときは、先に「保存」を押してください。"
             }
           ]
         },
         {
-          "id": "st-play",
-          "text": "「体験」に切り替え、ホットスポットを押して進む",
-          "expected": "遷移先の画面に移る。「編集」に戻すとその画面が選ばれている",
-          "assetRefs": [
-            "img-play"
-          ]
+          "id": "step-2",
+          "text": "構成ツリーの先頭の「マニュアル」を押します。",
+          "expected": "右のインスペクターに「マニュアルの情報」が出ます。"
         },
         {
-          "id": "st-map",
-          "text": "下の「遷移の地図」で全体を見て、赤いノード（到達できない画面）と赤い辺（遷移先が無い）を直す",
+          "id": "step-3",
+          "text": "「題名」「言語（BCP 47）」「版」「版の日付」「説明」を書きます。",
+          "expected": "題名は、上の帯と、読み手が見る画面の先頭に出ます。",
           "assetRefs": [
-            "img-map"
+            "asset-17"
           ],
-          "next": [
-            {
-              "to": "st-draw",
-              "condition": "赤い箇所があるとき（ノードを押して、その画面のホットスポットを直す）"
-            },
-            {
-              "to": "st-save"
-            }
-          ]
-        },
-        {
-          "id": "st-save",
-          "text": "「ファイル」のメニューの「保存」で、マニュアルのファイル（.emanual）に書き出す",
-          "expected": "検査にエラーがあれば通知が出る（保存は止まらない）",
           "admonitions": [
             {
               "level": "note",
-              "text": "ファイルには、マニュアルの中身と、マニュアルが使っている画像が入ります。このファイルを「開く」で選ぶと、画像ごと元に戻ります。"
+              "text": "言語には、日本語なら「ja」、英語なら「en」のように書きます。"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "text": "構成ツリーの下の「Topic を追加」で、最初の Topic を足します。",
+          "expected": "足し方は、「Topic を足す・並べ替える・削除する」にあります。"
+        }
+      ],
+      "summary": "空のマニュアルを作り、題名、言語、版を書きます。"
+    },
+    {
+      "id": "topic-5",
+      "kind": "procedure",
+      "title": "券売機の例を開く",
+      "steps": [
+        {
+          "id": "step-5",
+          "text": "上の帯の「ヘルプ」を押します。",
+          "expected": "このヘルプが開きます。"
+        },
+        {
+          "id": "step-6",
+          "text": "ヘルプの右上の「券売機の例を開く」を押します。",
+          "expected": "ヘルプが閉じ、券売機のマニュアルの例が Editor に開きます。",
+          "assetRefs": [
+            "asset-18"
+          ],
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "いま開いているマニュアルは、例に置き換わります。保存していない変更があるときは、先に「保存」を押してください。"
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "text": "構成ツリーで Topic を押して、中身を見ます。",
+          "expected": "例には、4 つの種類の Topic が 1 つずつ入っています。",
+          "assetRefs": [
+            "asset-19"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "画面の画像は、架空の券売機を描いたものです。例は、自由に書き換えて試せます。"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "text": "右上の「体験」を押して、読み手が見る形で試します。"
+        }
+      ],
+      "summary": "同梱の小さな例を開き、出来上がったマニュアルの中身を見ます。"
+    },
+    {
+      "id": "topic-6",
+      "kind": "procedure",
+      "title": "画像から画面を足す",
+      "steps": [
+        {
+          "id": "step-9",
+          "text": "構成ツリーで、画面を足したい「画面の流れ」の Topic を押して選びます。",
+          "expected": "Topic の下に、画面の一覧と「画面を追加（画像を選ぶ）」のボタンが出ます。"
+        },
+        {
+          "id": "step-10",
+          "text": "「画面を追加（画像を選ぶ）」を押し、画面の画像のファイルを選びます。",
+          "expected": "画像 1 枚につき、画面が 1 つできます。画面には「STEP1」のような短い名前が付きます。",
+          "assetRefs": [
+            "asset-20",
+            "asset-21"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "画像は一度に何枚でも選べます。選んだ画像は、下の「素材」にも入ります。"
+            },
+            {
+              "level": "note",
+              "text": "Topic の最初の 1 枚が開始画面になり、構成ツリーに緑の ● が付きます。"
+            }
+          ],
+          "children": [
+            {
+              "id": "step-11",
+              "text": "ファイルを選ぶ代わりに、画像のファイルを中央のステージにドロップしても足せます。"
+            },
+            {
+              "id": "step-12",
+              "text": "スクリーンショットをコピーしてあるときは、Ctrl+V（Mac は ⌘+V）で貼り付けても足せます。"
+            }
+          ]
+        },
+        {
+          "id": "step-13",
+          "text": "ステージの下の「短い名前（STEP1 など）」と「説明」を書きます。",
+          "expected": "短い名前は構成ツリーと遷移の地図に出ます。説明は、読み手がその画面を見ているときに出ます。"
+        },
+        {
+          "id": "step-14",
+          "text": "画像がまだ無いときは、「画面を追加（画像は後で）」を押します。",
+          "expected": "画像の無い画面ができます。画像は、後からインスペクターの「画像を選ぶ」で付けられます。"
+        }
+      ],
+      "summary": "画面の画像を選ぶと、画面が 1 つできます。ファイルの選択、ドロップ、貼り付けのどれでも足せます。"
+    },
+    {
+      "id": "topic-7",
+      "kind": "procedure",
+      "title": "ホットスポットを描く",
+      "steps": [
+        {
+          "id": "step-15",
+          "text": "構成ツリーで、ホットスポットを描く画面を押して選びます。",
+          "expected": "中央のステージに、その画面の画像が出ます。"
+        },
+        {
+          "id": "step-16",
+          "text": "ステージの上の作図の道具から、描く形を選びます。",
+          "assetRefs": [
+            "asset-22"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "道具は左から、選ぶ（↖）、矩形（□）、円（○）、多角形（⬠）、手のひら（✋）です。手のひらは、画像の拡大縮小と移動に使います。"
+            }
+          ]
+        },
+        {
+          "id": "step-17",
+          "text": "画像の上で、押せる場所を描きます。",
+          "expected": "ホットスポットができ、道具が「選ぶ」に戻ります。右のインスペクターに、描いたホットスポットの欄が出ます。",
+          "assetRefs": [
+            "asset-23"
+          ],
+          "children": [
+            {
+              "id": "step-18",
+              "text": "矩形は、角から対角までドラッグします。"
+            },
+            {
+              "id": "step-19",
+              "text": "円は、中心にする点を押し、円の縁にする点までドラッグします。"
+            },
+            {
+              "id": "step-20",
+              "text": "多角形は、点を順に押して置き、最初の点を押すか Enter キーを押して閉じます。途中でやめるときは Esc キーを押します。"
+            }
+          ]
+        },
+        {
+          "id": "step-21",
+          "text": "インスペクターの「ラベル」に、押せる場所の名前を書きます。",
+          "expected": "ラベルは、読み手がその場所にポインターを合わせたときと、遷移の地図の矢印に出ます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "描いた直後のラベルは「操作1」のような仮の名前です。画面のボタンの文字（例: 次へ）に書き換えます。"
+            }
+          ]
+        },
+        {
+          "id": "step-22",
+          "text": "「操作の種類」で、「押す」「入力」「読む」のどれかを選びます。",
+          "expected": "「読む」にしたホットスポットは、押しても画面が変わらず、ラベルを読んでもらう場所になります。",
+          "assetRefs": [
+            "asset-24"
+          ]
+        }
+      ],
+      "summary": "画面の画像の上に、読み手が押す場所を、矩形・円・多角形で描きます。"
+    },
+    {
+      "id": "topic-8",
+      "kind": "procedure",
+      "title": "ホットスポットを動かす・変形する",
+      "steps": [
+        {
+          "id": "step-23",
+          "text": "作図の道具で「選ぶ」（↖）を選び、ステージの上のホットスポットを押します。",
+          "expected": "選んだホットスポットの枠が赤い点線になり、角と辺に四角いハンドルが出ます。",
+          "assetRefs": [
+            "asset-25"
+          ]
+        },
+        {
+          "id": "step-24",
+          "text": "位置を動かすときは、ホットスポットの中をドラッグします。",
+          "children": [
+            {
+              "id": "step-25",
+              "text": "細かく動かすときは、矢印キーを押します。1 回で 1 画素、Shift キーを押しながらだと 10 画素動きます。"
+            }
+          ]
+        },
+        {
+          "id": "step-26",
+          "text": "大きさを変えるときは、ハンドルをドラッグします。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "数値で直すこともできます。インスペクターの「座標」の欄に、元の画像の画素で書きます。多角形の点を 1 つずつ直すときも、この欄を使います。"
+            }
+          ]
+        },
+        {
+          "id": "step-27",
+          "text": "削除するときは、ホットスポットを選んで Delete キーを押すか、インスペクターの「このホットスポットを削除」を押します。",
+          "assetRefs": [
+            "asset-26"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "間違えて動かしたり削除したりしたときは、上の帯の「元に戻す」（↶）で戻せます。"
             }
           ]
         }
-      ]
+      ],
+      "summary": "描いたホットスポットの位置と大きさを直し、要らないものを削除します。"
     },
     {
-      "id": "topic-files",
+      "id": "topic-9",
+      "kind": "procedure",
+      "title": "遷移先をつなぐ",
+      "steps": [
+        {
+          "id": "step-28",
+          "text": "ステージの上で、遷移先を付けるホットスポットを押して選びます。",
+          "expected": "右のインスペクターに、そのホットスポットの欄が出ます。"
+        },
+        {
+          "id": "step-29",
+          "text": "「遷移先の画面」で、押したときに移る画面を選びます。",
+          "expected": "体験に切り替えてそのホットスポットを押すと、選んだ画面へ移ります。",
+          "assetRefs": [
+            "asset-27"
+          ],
+          "children": [
+            {
+              "id": "step-30",
+              "text": "同じ Topic の画面のほかに、ほかの Topic の画面と、手順の Topic の手順も選べます。"
+            },
+            {
+              "id": "step-31",
+              "text": "行き先の画面がまだ無いときは、「＋ 新しい画面を追加して遷移先にする」を選びます。画像の無い画面ができ、遷移先になります。"
+            },
+            {
+              "id": "step-32",
+              "text": "遷移先を外すときは、「（遷移しない）」を選びます。"
+            }
+          ]
+        },
+        {
+          "id": "step-33",
+          "text": "条件があるときだけ移る遷移には、「遷移の条件（文）」に条件を書きます。",
+          "expected": "体験で、遷移するときに「条件: 」に続けてその文が出ます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "例: 「IC カードの残高が足りないとき」。"
+            }
+          ]
+        },
+        {
+          "id": "step-34",
+          "text": "遷移の地図の矢印に、ラベルとは別の文字を出したいときは、「遷移の見出し（任意）」に書きます。"
+        }
+      ],
+      "summary": "ホットスポットを押したときに、どの画面へ移るかを決めます。"
+    },
+    {
+      "id": "topic-10",
+      "kind": "procedure",
+      "title": "開始画面を決め、画面を並べ替える",
+      "steps": [
+        {
+          "id": "step-35",
+          "text": "構成ツリーで、画面を押して選びます。",
+          "expected": "右のインスペクターに「画面」の欄が出ます。",
+          "assetRefs": [
+            "asset-28"
+          ]
+        },
+        {
+          "id": "step-36",
+          "text": "その画面を最初に表示するときは、インスペクターの「開始画面にする」を押します。",
+          "expected": "構成ツリーの緑の ● が、その画面に移ります。読み手は、この画面から始めます。",
+          "assetRefs": [
+            "asset-29"
+          ]
+        },
+        {
+          "id": "step-37",
+          "text": "画面の順を入れ替えるときは、「↑」か「↓」を押します。",
+          "expected": "構成ツリーの中で、画面が 1 つ上か下へ動きます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "「↑」「↓」は、構成ツリーの選んだ画面の行にもあります。順を入れ替えても、遷移先は変わりません。"
+            }
+          ]
+        },
+        {
+          "id": "step-38",
+          "text": "画面を削除するときは、「この画面を削除」を押し、確かめの問いに「OK」で答えます。",
+          "assetRefs": [
+            "asset-30"
+          ],
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "削除した画面を遷移先にしていたホットスポットは、遷移先が見つからない状態になり、下の「検査」に出ます。遷移先を選び直してください。"
+            },
+            {
+              "level": "note",
+              "text": "開始画面を削除したときは、残った最初の画面が開始画面になります。"
+            }
+          ]
+        }
+      ],
+      "summary": "最初に表示する画面を決め、画面の順を入れ替え、要らない画面を削除します。"
+    },
+    {
+      "id": "topic-11",
+      "kind": "procedure",
+      "title": "画像を差し替える",
+      "steps": [
+        {
+          "id": "step-39",
+          "text": "構成ツリーで、画像を替える画面を押して選びます。"
+        },
+        {
+          "id": "step-40",
+          "text": "インスペクターの「画像を差し替える」を押し、新しい画像のファイルを選びます。",
+          "expected": "ステージの画像が、新しい画像に替わります。",
+          "assetRefs": [
+            "asset-31"
+          ]
+        },
+        {
+          "id": "step-41",
+          "text": "新しい画像の大きさが前の画像と違うときは、座標を同じ縮尺で変換するかを尋ねられます。",
+          "children": [
+            {
+              "id": "step-42",
+              "text": "画面の全体を、別の大きさで撮り直した画像のときは、「OK」を押します。ホットスポットが、画像と同じ割合で拡大または縮小されます。"
+            },
+            {
+              "id": "step-43",
+              "text": "画像の一部を切り取った、または余白を足した画像のときは、「キャンセル」を押します。座標はそのままになります。"
+            }
+          ]
+        },
+        {
+          "id": "step-44",
+          "text": "ステージで、ホットスポットが画像のボタンに重なっているかを確かめます。",
+          "expected": "ずれているホットスポットは、「ホットスポットを動かす・変形する」の方法で直します。"
+        }
+      ],
+      "summary": "画面の画像を新しいものに替えます。ホットスポットと遷移先は、そのまま残ります。"
+    },
+    {
+      "id": "topic-12",
+      "kind": "procedure",
+      "title": "遷移の地図で確かめる",
+      "steps": [
+        {
+          "id": "step-45",
+          "text": "画面の下の「遷移の地図」を押します。",
+          "expected": "画面が四角、遷移が矢印の図が出ます。緑の点の付いた四角が開始画面です。点線の弧は、前の画面へ戻る遷移です。",
+          "assetRefs": [
+            "asset-32"
+          ]
+        },
+        {
+          "id": "step-46",
+          "text": "図の右上に、「到達不可」「遷移先なし」「参照切れ」の数が出ていないかを確かめます。",
+          "assetRefs": [
+            "asset-33"
+          ],
+          "children": [
+            {
+              "id": "step-47",
+              "text": "「到達不可」は、開始画面からたどり着けない画面の数です。その画面は、赤い点線の四角で出ます。"
+            },
+            {
+              "id": "step-48",
+              "text": "「遷移先なし」は、遷移先を付けていないホットスポットの数です。その画面の四角の角に、数が出ます。"
+            },
+            {
+              "id": "step-49",
+              "text": "「参照切れ」は、削除した画面を遷移先にしたままのホットスポットの数です。"
+            }
+          ],
+          "next": [
+            {
+              "to": "step-50",
+              "condition": "数が出ているとき"
+            },
+            {
+              "to": "step-51",
+              "condition": "数が出ていないとき"
+            }
+          ]
+        },
+        {
+          "id": "step-50",
+          "text": "図の四角を押して、その画面を選びます。ステージでホットスポットを選び、インスペクターの「遷移先の画面」を選び直します。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "「到達不可」の画面は、ほかの画面のホットスポットの遷移先に、その画面を選ぶと直ります。"
+            },
+            {
+              "level": "note",
+              "text": "流れの最後の画面のように、押しても移らない場所は、「操作の種類」を「読む」にします。"
+            }
+          ],
+          "next": [
+            {
+              "to": "step-46"
+            }
+          ]
+        },
+        {
+          "id": "step-51",
+          "text": "図が横に長くて読みにくいときは、「幅に合わせる」を押します。「−」「＋」で縮小と拡大ができます。"
+        }
+      ],
+      "summary": "画面と遷移を 1 枚の図で見て、たどり着けない画面と、遷移先の無いホットスポットを直します。"
+    },
+    {
+      "id": "topic-13",
+      "kind": "procedure",
+      "title": "手順を書く",
+      "steps": [
+        {
+          "id": "step-52",
+          "text": "構成ツリーで、「手順」の Topic を押して選びます。",
+          "expected": "中央に、番号の付いた手順の一覧が出ます。手順がまだ無いときは、「手順を追加」のボタンが出ます。"
+        },
+        {
+          "id": "step-53",
+          "text": "手順の行を押し、手順の文を書きます。",
+          "assetRefs": [
+            "asset-34"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "1 つの手順には、1 つの操作を書きます。操作が 2 つあるときは、手順を 2 つに分けます。"
+            }
+          ]
+        },
+        {
+          "id": "step-54",
+          "text": "Enter キーを押します。",
+          "expected": "すぐ下に次の手順ができ、続けて文を書けます。"
+        },
+        {
+          "id": "step-55",
+          "text": "前後の手順へ移るときは、↑ キーか ↓ キーを押します。"
+        },
+        {
+          "id": "step-56",
+          "text": "手順を消すときは、文を空にして Backspace キーを押すか、行の右の「×」を押します。",
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "子の手順を持つ手順を消すと、子の手順も消えます。間違えて消したときは、上の帯の「元に戻す」（↶）で戻せます。"
+            }
+          ]
+        }
+      ],
+      "summary": "手順の Topic に、手順の文をキーボードだけで続けて書きます。"
+    },
+    {
+      "id": "topic-14",
+      "kind": "procedure",
+      "title": "段を下げる・上げる・並べ替える",
+      "steps": [
+        {
+          "id": "step-57",
+          "text": "手順の行を押して選びます。",
+          "expected": "行の右に、「↑」「↓」「一段深く」「一段浅く」「×」のボタンが出ます。",
+          "assetRefs": [
+            "asset-35"
+          ]
+        },
+        {
+          "id": "step-58",
+          "text": "直前の手順の子にするときは、Tab キーを押すか、「一段深く」を押します。",
+          "expected": "番号が「1.1」のようになり、直前の手順の中の細かい手順になります。"
+        },
+        {
+          "id": "step-59",
+          "text": "元の段に戻すときは、Shift キーを押しながら Tab キーを押すか、「一段浅く」を押します。"
+        },
+        {
+          "id": "step-60",
+          "text": "順を入れ替えるときは、Alt キーを押しながら ↑ キーか ↓ キーを押すか、「↑」「↓」を押します。",
+          "expected": "同じ段の中で、手順が 1 つ上か下へ動きます。子の手順は、一緒に動きます。"
+        }
+      ],
+      "summary": "手順を、ほかの手順の子にしたり、順を入れ替えたりします。"
+    },
+    {
+      "id": "topic-15",
+      "kind": "procedure",
+      "title": "期待される結果と注意を書く",
+      "steps": [
+        {
+          "id": "step-61",
+          "text": "手順の文の下の「→」の欄に、その手順を行った後の結果を書きます。",
+          "expected": "読み手には、手順の文の下に「→」に続けて出ます。読み手は、正しく操作できたかを確かめられます。",
+          "assetRefs": [
+            "asset-36"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "例: 「カチッと音がして鍵が外れる。」"
+            }
+          ]
+        },
+        {
+          "id": "step-62",
+          "text": "気を付けることがあるときは、「注意書きを追加」を押します。",
+          "expected": "注意書きの行ができます。"
+        },
+        {
+          "id": "step-63",
+          "text": "左のプルダウンで注意書きの種類を選び、右の欄に文を書きます。",
+          "children": [
+            {
+              "id": "step-64",
+              "text": "「警告」は、人がけがをするおそれがあるときに使います。"
+            },
+            {
+              "id": "step-65",
+              "text": "「注意」は、機械や物が壊れるおそれがあるときに使います。"
+            },
+            {
+              "id": "step-66",
+              "text": "「備考」は、知っておくと役に立つ補足に使います。"
+            }
+          ]
+        },
+        {
+          "id": "step-67",
+          "text": "注意書きを消すときは、その行の右の「×」を押します。"
+        }
+      ],
+      "summary": "手順ごとに、行った後にどうなるかと、気を付けることを書きます。"
+    },
+    {
+      "id": "topic-16",
+      "kind": "procedure",
+      "title": "手順に図を付ける",
+      "steps": [
+        {
+          "id": "step-68",
+          "text": "図にする画像が素材に無いときは、先に下の「素材」で画像を足します。",
+          "expected": "足し方は、「素材を管理する」にあります。"
+        },
+        {
+          "id": "step-69",
+          "text": "図を付ける手順の行を押して選びます。",
+          "expected": "右のインスペクターに「手順」の欄が出ます。"
+        },
+        {
+          "id": "step-70",
+          "text": "インスペクターの「図」の「＋ 図を足す（素材から選ぶ）」で、素材を選びます。",
+          "expected": "手順の文の下に、図が小さく出ます。1 つの手順に、図をいくつでも付けられます。",
+          "assetRefs": [
+            "asset-37"
+          ],
+          "children": [
+            {
+              "id": "step-71",
+              "text": "下の「素材」を開き、素材のカードを手順の行までドラッグしても付けられます。"
+            }
+          ]
+        },
+        {
+          "id": "step-72",
+          "text": "図を外すときは、図の右上の「×」を押します。",
+          "expected": "手順から図が外れます。素材は残ります。"
+        }
+      ],
+      "summary": "素材の画像を、手順の図として付けます。"
+    },
+    {
+      "id": "topic-17",
+      "kind": "procedure",
+      "title": "分岐を付ける",
+      "steps": [
+        {
+          "id": "step-73",
+          "text": "分岐を付ける手順の行を押して選びます。"
+        },
+        {
+          "id": "step-74",
+          "text": "インスペクターの「分岐（この手順の後の行き先）」の「＋ 行き先」を押します。",
+          "expected": "条件と行き先の欄が 1 組できます。",
+          "assetRefs": [
+            "asset-38",
+            "asset-39"
+          ]
+        },
+        {
+          "id": "step-75",
+          "text": "「条件」に、その行き先へ進む条件を書き、「行き先」で進む先の手順を選びます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "例: 条件「汚れがひどいとき」、行き先「手順 5」。"
+            }
+          ]
+        },
+        {
+          "id": "step-76",
+          "text": "行き先が 2 つ以上あるときは、「＋ 行き先」をもう一度押して足します。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "条件を書かない行き先は、「それ以外」として最後に出ます。"
+            },
+            {
+              "level": "note",
+              "text": "分岐を付けていない手順の後は、次の手順へ進みます。"
+            }
+          ]
+        }
+      ],
+      "summary": "条件によって、次に進む手順を変えます。"
+    },
+    {
+      "id": "topic-18",
+      "kind": "procedure",
+      "title": "見出し・段落・箇条書きを書く",
+      "steps": [
+        {
+          "id": "step-77",
+          "text": "構成ツリーで、「説明」の Topic を押して選びます。",
+          "expected": "中央に本文が出ます。本文の下に「ブロックを追加:」のボタンが並びます。",
+          "assetRefs": [
+            "asset-40"
+          ]
+        },
+        {
+          "id": "step-78",
+          "text": "「ブロックを追加:」の「見出し」を押し、見出しの文を書きます。",
+          "expected": "見出しのブロックができます。見出しの中に、段落や箇条書きを入れられます。"
+        },
+        {
+          "id": "step-79",
+          "text": "見出しの中の「この見出しの中に追加:」の「段落」を押し、文を書きます。",
+          "assetRefs": [
+            "asset-41"
+          ]
+        },
+        {
+          "id": "step-80",
+          "text": "箇条書きにするときは、「箇条書き」を押し、1 行に 1 項目ずつ書きます。",
+          "children": [
+            {
+              "id": "step-81",
+              "text": "「番号付き」にチェックを入れると、番号の付いた箇条書きになります。"
+            }
+          ]
+        },
+        {
+          "id": "step-82",
+          "text": "ブロックの順を入れ替えるときは、ブロックの右上の「↑」「↓」を押します。消すときは「×」を押します。",
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "見出しを消すと、その中の段落や箇条書きも消えます。"
+            }
+          ]
+        }
+      ],
+      "summary": "説明の Topic の本文を、見出し、段落、箇条書きで組み立てます。"
+    },
+    {
+      "id": "topic-19",
+      "kind": "procedure",
+      "title": "表を書く",
+      "steps": [
+        {
+          "id": "step-83",
+          "text": "「ブロックを追加:」か、見出しの中の「この見出しの中に追加:」の「表」を押します。",
+          "expected": "表のブロックができます。"
+        },
+        {
+          "id": "step-84",
+          "text": "セルを押して、文を書きます。",
+          "expected": "先頭の行が、表の見出しになります。",
+          "assetRefs": [
+            "asset-42"
+          ]
+        },
+        {
+          "id": "step-85",
+          "text": "行を足すときは「＋ 行」、列を足すときは「＋ 列」を押します。"
+        },
+        {
+          "id": "step-86",
+          "text": "行を消すときは、その行の右の「×」を押します。列を消すときは、その列の下の「×」を押します。"
+        }
+      ],
+      "summary": "説明の本文に表を置き、行と列を足したり消したりします。"
+    },
+    {
+      "id": "topic-20",
+      "kind": "procedure",
+      "title": "図と注意を置く",
+      "steps": [
+        {
+          "id": "step-87",
+          "text": "図を置くときは、「図」を押します。",
+          "expected": "図のブロックができます。"
+        },
+        {
+          "id": "step-88",
+          "text": "「図の素材」で、図にする素材を選びます。",
+          "expected": "ブロックに画像が出ます。",
+          "assetRefs": [
+            "asset-43"
+          ],
+          "children": [
+            {
+              "id": "step-89",
+              "text": "下の「素材」のカードか、画像のファイルを、図のブロックにドロップしても選べます。"
+            }
+          ]
+        },
+        {
+          "id": "step-90",
+          "text": "「図の題（任意）」に、図の題を書きます。",
+          "expected": "読み手には、図の下に題が出ます。"
+        },
+        {
+          "id": "step-91",
+          "text": "注意書きを置くときは、「注意」を押し、種類を選んで文を書きます。",
+          "expected": "種類は「警告」「注意」「備考」の 3 つです。使い分けは、「期待される結果と注意を書く」にあります。"
+        }
+      ],
+      "summary": "説明の本文の中に、図と注意書きを置きます。"
+    },
+    {
+      "id": "topic-21",
+      "kind": "procedure",
+      "title": "問いと答えを書く",
+      "steps": [
+        {
+          "id": "step-92",
+          "text": "構成ツリーで、「困ったとき」の Topic を押して選びます。",
+          "expected": "中央に、問いと対処の一覧が出ます。まだ無いときは、「問いを追加」のボタンが出ます。"
+        },
+        {
+          "id": "step-93",
+          "text": "「Q.」の欄に、読み手に尋ねる問いを書きます。",
+          "assetRefs": [
+            "asset-44"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "問いは、「はい」「いいえ」のように、読み手が迷わず答えられる形で書きます。例: 「用紙はありますか。」"
+            }
+          ]
+        },
+        {
+          "id": "step-94",
+          "text": "「＋ 答え」を押し、答えの文を書きます。",
+          "expected": "答えの行ができます。答えの数だけ、繰り返します。",
+          "assetRefs": [
+            "asset-45"
+          ]
+        },
+        {
+          "id": "step-95",
+          "text": "答えの順を入れ替えるときは、答えの右の「↑」を押します。消すときは「×」を押します。"
+        },
+        {
+          "id": "step-96",
+          "text": "次の問いを足すときは、一覧の下の「問いを追加」を押します。"
+        }
+      ],
+      "summary": "困ったときの Topic に、読み手に尋ねる問いと、その答えの選択肢を書きます。"
+    },
+    {
+      "id": "topic-22",
+      "kind": "procedure",
+      "title": "対処を書き、行き先をつなぐ",
+      "steps": [
+        {
+          "id": "step-97",
+          "text": "「問いを追加」を押し、「Q.」の欄は空のまま、その下の欄に対処の内容を書きます。",
+          "expected": "問いの無い手順は「対処」になります。読み手がここに着くと、問答が終わります。",
+          "assetRefs": [
+            "asset-46"
+          ]
+        },
+        {
+          "id": "step-98",
+          "text": "問いに戻り、答えの右のプルダウンで、その答えを選んだときの行き先を選びます。",
+          "expected": "行き先には、次の問いか、対処を選びます。",
+          "assetRefs": [
+            "asset-45"
+          ]
+        },
+        {
+          "id": "step-99",
+          "text": "対処にも、結果、注意書き、図を付けられます。",
+          "expected": "付け方は、「期待される結果と注意を書く」と「手順に図を付ける」にあります。"
+        },
+        {
+          "id": "step-100",
+          "text": "右上の「体験」を押して、すべての答えから対処にたどり着けるかを確かめます。"
+        }
+      ],
+      "summary": "答えごとに、次の問いか対処へ進ませます。"
+    },
+    {
+      "id": "topic-23",
+      "kind": "procedure",
+      "title": "Topic を足す・並べ替える・削除する",
+      "steps": [
+        {
+          "id": "step-101",
+          "text": "構成ツリーの下のプルダウンで、足す Topic の種類を選びます。",
+          "expected": "種類の選び方は、「Topic の 4 つの種類」にあります。",
+          "assetRefs": [
+            "asset-6"
+          ]
+        },
+        {
+          "id": "step-102",
+          "text": "「Topic を追加」を押します。",
+          "expected": "構成ツリーの末尾に Topic ができ、右のインスペクターに Topic の欄が出ます。"
+        },
+        {
+          "id": "step-103",
+          "text": "インスペクターの「題名」と「概要」を書きます。",
+          "expected": "題名は読み手の目次に、概要は Topic の先頭に出ます。",
+          "assetRefs": [
+            "asset-47"
+          ]
+        },
+        {
+          "id": "step-104",
+          "text": "順を入れ替えるときは、構成ツリーで Topic を選び、その行の「↑」か「↓」を押します。",
+          "expected": "構成ツリーの順が、読み手の目次の順になります。",
+          "assetRefs": [
+            "asset-48"
+          ]
+        },
+        {
+          "id": "step-105",
+          "text": "削除するときは、インスペクターの「削除」を押し、確かめの問いに「OK」で答えます。",
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "Topic を削除すると、その中の画面、手順、本文も消えます。間違えて削除したときは、上の帯の「元に戻す」（↶）で戻せます。"
+            }
+          ]
+        }
+      ],
+      "summary": "マニュアルに Topic を足し、目次での順を入れ替え、要らない Topic を削除します。"
+    },
+    {
+      "id": "topic-24",
+      "kind": "procedure",
+      "title": "適用範囲を使う",
+      "steps": [
+        {
+          "id": "step-106",
+          "text": "構成ツリーの先頭の「マニュアル」を押します。",
+          "expected": "右のインスペクターの下のほうに、「適用範囲（Scope）」が出ます。"
+        },
+        {
+          "id": "step-107",
+          "text": "「適用範囲を追加」を押し、「表示する文」「属性名」「値」を書きます。",
+          "assetRefs": [
+            "asset-49"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "例: 表示する文「MV-50」、属性名「model」、値「MV-50」。値が 2 つ以上あるときは、コンマで区切ります。"
+            }
+          ]
+        },
+        {
+          "id": "step-108",
+          "text": "その範囲だけに当てはまる Topic、画面、手順、ブロックを選び、「適用範囲」のチェックを入れます。",
+          "expected": "チェックを入れたものは、その適用範囲の内容になります。チェックを入れないものは、すべての範囲に当てはまります。",
+          "assetRefs": [
+            "asset-50"
+          ]
+        },
+        {
+          "id": "step-109",
+          "text": "読み手が適用範囲を選ぶと、当てはまらない内容は出なくなります。"
+        },
+        {
+          "id": "step-110",
+          "text": "適用範囲を消すときは、「マニュアル」のインスペクターで、その適用範囲の「削除」を押します。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "消した適用範囲は、チェックを入れていた Topic や手順からも外れます。"
+            }
+          ]
+        }
+      ],
+      "summary": "「この機種だけ」「この設置場所だけ」に当てはまる内容に、印を付けます。"
+    },
+    {
+      "id": "topic-25",
+      "kind": "procedure",
+      "title": "素材を管理する",
+      "steps": [
+        {
+          "id": "step-111",
+          "text": "画面の下の「素材」を押します。",
+          "expected": "画像の一覧が出ます。カードには、使っている画面や手順の数が出ます。",
+          "assetRefs": [
+            "asset-51"
+          ]
+        },
+        {
+          "id": "step-112",
+          "text": "画像を足すときは、「画像を追加」を押してファイルを選びます。",
+          "children": [
+            {
+              "id": "step-113",
+              "text": "画像のファイルを、素材の一覧にドロップしても足せます。"
+            },
+            {
+              "id": "step-114",
+              "text": "スクリーンショットをコピーしてあるときは、Ctrl+V（Mac は ⌘+V）で貼り付けても足せます。画面の流れの Topic を編集しているときは、貼り付けた画像は新しい画面になります。"
+            }
+          ]
+        },
+        {
+          "id": "step-115",
+          "text": "素材のカードを押し、右のインスペクターで「代替テキスト」と「出典・提供」を書きます。",
+          "expected": "代替テキストは、画像を見られない読み手のための、画像の説明です。",
+          "assetRefs": [
+            "asset-52"
+          ]
+        },
+        {
+          "id": "step-116",
+          "text": "カードに「画像なし」と出ている素材には、「画像をまとめて割り当てる」を押し、画像のファイルを選びます。",
+          "expected": "ファイル名が素材と同じ画像が、割り当てられます。"
+        },
+        {
+          "id": "step-117",
+          "text": "素材を削除するときは、カードを押し、インスペクターの「この素材を削除」を押します。",
+          "assetRefs": [
+            "asset-53"
+          ],
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "画面や手順が使っている素材を削除すると、その画面や手順は画像が見つからない状態になり、下の「検査」に出ます。"
+            },
+            {
+              "level": "note",
+              "text": "どこからも使われていない素材があるときは、「使われていない素材を整理」でまとめて削除できます。"
+            }
+          ]
+        }
+      ],
+      "summary": "マニュアルが使う画像を、足し、割り当て、削除します。"
+    },
+    {
+      "id": "topic-26",
+      "kind": "procedure",
+      "title": "マスクで塗りつぶす",
+      "steps": [
+        {
+          "id": "step-118",
+          "text": "画面の下の「素材」を押し、塗りつぶす画像のカードを押します。"
+        },
+        {
+          "id": "step-119",
+          "text": "インスペクターの「マスク（塗りつぶし）」を押します。",
+          "expected": "マスクの画面が開き、画像が大きく出ます。",
+          "assetRefs": [
+            "asset-54"
+          ]
+        },
+        {
+          "id": "step-120",
+          "text": "隠したい場所を、ドラッグして囲みます。",
+          "expected": "囲んだ場所が黒くなります。何か所でも囲めます。",
+          "assetRefs": [
+            "asset-55"
+          ],
+          "children": [
+            {
+              "id": "step-121",
+              "text": "囲み直すときは、「1 つ戻す」か「すべて消す」を押します。"
+            }
+          ]
+        },
+        {
+          "id": "step-122",
+          "text": "「適用」を押します。",
+          "expected": "素材の画像が、塗りつぶした画像に置き換わります。",
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "置き換えると、元の画像は残りません。元の画像が要るときは、先に画像のファイルを別の場所に残しておいてください。"
+            }
+          ]
+        }
+      ],
+      "summary": "画像の中の見せたくない場所を、黒く塗りつぶします。"
+    },
+    {
+      "id": "topic-27",
+      "kind": "procedure",
+      "title": "検査の結果を直す",
+      "steps": [
+        {
+          "id": "step-123",
+          "text": "上の帯の「問題 1 件」のような表示か、画面の下の「検査」を押します。",
+          "expected": "エラーと警告が、Topic ごとに並びます。問題が無いときは「問題はありません」と出ます。",
+          "assetRefs": [
+            "asset-56"
+          ]
+        },
+        {
+          "id": "step-124",
+          "text": "直したい行を押します。",
+          "expected": "その Topic、画面、手順が選ばれます。",
+          "children": [
+            {
+              "id": "step-125",
+              "text": "画面の流れの問題は、「地図で見る」を押すと、遷移の地図でその画面が分かります。"
+            }
+          ]
+        },
+        {
+          "id": "step-126",
+          "text": "行の文に従って直します。",
+          "children": [
+            {
+              "id": "step-127",
+              "text": "「開始画面から到達できません」は、ほかの画面のホットスポットの遷移先に、その画面を選びます。"
+            },
+            {
+              "id": "step-128",
+              "text": "「遷移先の画面・手順が見つかりません」は、ホットスポットの遷移先を選び直します。まとめて外すときは、「参照が切れた遷移をすべて外す」を押します。"
+            },
+            {
+              "id": "step-129",
+              "text": "「どこからも使われていません」は、その素材を画面や手順で使うか、削除します。"
+            }
+          ]
+        },
+        {
+          "id": "step-130",
+          "text": "上の帯の表示が「問題なし」になったことを確かめます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "エラーが残っていても、保存はできます。保存したときに、エラーの件数が知らされます。"
+            }
+          ]
+        }
+      ],
+      "summary": "検査に出たエラーと警告の場所へ移り、直します。"
+    },
+    {
+      "id": "topic-28",
+      "kind": "screenFlow",
+      "title": "体験で確かめる",
+      "screens": [
+        {
+          "id": "screen-14",
+          "assetRef": "asset-1",
+          "hotspots": [
+            {
+              "id": "hotspot-37",
+              "shape": "rect",
+              "coords": [
+                1819,
+                14,
+                1924,
+                72
+              ],
+              "action": "press",
+              "label": "「体験」を押します",
+              "transition": {
+                "to": "screen-15"
+              }
+            }
+          ],
+          "caption": "編集の画面",
+          "description": "確かめたい Topic を構成ツリーで選び、右上の「体験」を押します。"
+        },
+        {
+          "id": "screen-15",
+          "assetRef": "asset-4",
+          "hotspots": [
+            {
+              "id": "hotspot-38",
+              "shape": "rect",
+              "coords": [
+                1083,
+                341,
+                1540,
+                500
+              ],
+              "action": "press",
+              "label": "ホットスポットを押します",
+              "transition": {
+                "to": "screen-16"
+              }
+            },
+            {
+              "id": "hotspot-39",
+              "shape": "rect",
+              "coords": [
+                1714,
+                14,
+                1819,
+                72
+              ],
+              "action": "press",
+              "label": "「編集」に戻ります",
+              "transition": {
+                "to": "screen-14"
+              }
+            }
+          ],
+          "caption": "体験の最初の画面",
+          "description": "読み手が見る形です。画面の流れの Topic は、開始画面から始まります。画像の上のホットスポットを押すと、遷移先へ移ります。"
+        },
+        {
+          "id": "screen-16",
+          "assetRef": "asset-57",
+          "hotspots": [
+            {
+              "id": "hotspot-40",
+              "shape": "rect",
+              "coords": [
+                550,
+                1259,
+                694,
+                1326
+              ],
+              "action": "press",
+              "label": "「戻る」。1 つ前の画面に戻ります",
+              "transition": {
+                "to": "screen-15"
+              }
+            },
+            {
+              "id": "hotspot-41",
+              "shape": "rect",
+              "coords": [
+                724,
+                1259,
+                892,
+                1326
+              ],
+              "action": "press",
+              "label": "「最初から」。開始画面に戻ります",
+              "transition": {
+                "to": "screen-15"
+              }
+            },
+            {
+              "id": "hotspot-42",
+              "shape": "rect",
+              "coords": [
+                1714,
+                14,
+                1819,
+                72
+              ],
+              "action": "press",
+              "label": "「編集」に戻ります",
+              "transition": {
+                "to": "screen-14"
+              }
+            }
+          ],
+          "caption": "次の画面",
+          "description": "遷移先の画面へ移りました。画像の下に、画面の説明と、押せる場所の一覧が出ます。「ヒントを表示」にチェックを入れると、ホットスポットの場所が画像の上に出ます。ここで「編集」に戻ると、いま見ている画面が選ばれた状態になります。"
+        }
+      ],
+      "summary": "編集している内容を、読み手が見る形に切り替えて試します。",
+      "startScreenRef": "screen-14"
+    },
+    {
+      "id": "topic-29",
+      "kind": "procedure",
+      "title": "保存する",
+      "steps": [
+        {
+          "id": "step-131",
+          "text": "上の帯の「ファイル」を押し、「保存」を押します。",
+          "assetRefs": [
+            "asset-58"
+          ],
+          "children": [
+            {
+              "id": "step-132",
+              "text": "初めて保存するときは、保存する場所と名前を選びます。"
+            },
+            {
+              "id": "step-133",
+              "text": "2 回目からは、同じファイルに上書きします。"
+            },
+            {
+              "id": "step-134",
+              "text": "保存する場所を選べないブラウザーでは、ファイルがダウンロードされます。"
+            }
+          ]
+        },
+        {
+          "id": "step-135",
+          "text": "「保存しました」の知らせを確かめます。",
+          "expected": "ファイルには、マニュアルの内容と、使っている画像が入ります。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "検査にエラーがあるときは、保存の後にエラーの件数が知らされます。保存はできています。"
+            },
+            {
+              "level": "caution",
+              "text": "画像の無い素材があるときは、その画像はファイルに入りません。下の「素材」で画像を割り当ててから、保存し直してください。"
+            }
+          ]
+        },
+        {
+          "id": "step-136",
+          "text": "別の名前や場所に保存するときは、「ファイル」の「名前を付けて保存…」を押します。"
+        }
+      ],
+      "summary": "マニュアルを、1 つのファイル（名前の末尾は .emanual）に保存します。"
+    },
+    {
+      "id": "topic-30",
+      "kind": "procedure",
+      "title": "保存したマニュアルを開く",
+      "steps": [
+        {
+          "id": "step-137",
+          "text": "上の帯の「ファイル」を押し、「開く…」を押します。",
+          "assetRefs": [
+            "asset-59"
+          ],
+          "admonitions": [
+            {
+              "level": "caution",
+              "text": "いま開いているマニュアルは、開いたファイルに置き換わります。保存していない変更があるときは、先に「保存」を押してください。"
+            }
+          ]
+        },
+        {
+          "id": "step-138",
+          "text": "マニュアルのファイル（名前の末尾が .emanual）を選びます。",
+          "expected": "マニュアルが開き、構成ツリーに Topic が並びます。"
+        },
+        {
+          "id": "step-139",
+          "text": "開けなかったときは、出た知らせの文を読みます。",
+          "children": [
+            {
+              "id": "step-140",
+              "text": "「マニュアルのファイル（.emanual）ではない」と出たときは、選んだファイルが違います。"
+            },
+            {
+              "id": "step-141",
+              "text": "「manual.json と assets/ 以外のものが入っている」と出たときは、ファイルを展開し、「展開したフォルダーから取り込む」で読み込みます。"
+            }
+          ]
+        }
+      ],
+      "summary": "保存したマニュアルのファイル（.emanual）を開きます。"
+    },
+    {
+      "id": "topic-31",
+      "kind": "procedure",
+      "title": "展開したフォルダーから取り込む",
+      "steps": [
+        {
+          "id": "step-142",
+          "text": "マニュアルのファイルの名前の末尾を、.emanual から .zip に変えて展開します。",
+          "expected": "manual.json と、画像の入った assets フォルダーができます。"
+        },
+        {
+          "id": "step-143",
+          "text": "manual.json や画像を、手元の道具で直します。"
+        },
+        {
+          "id": "step-144",
+          "text": "Editor の「ファイル」を押し、「展開したフォルダーから取り込む…」を押して、そのフォルダーを選びます。",
+          "expected": "フォルダーの内容が、マニュアルとして開きます。",
+          "assetRefs": [
+            "asset-60"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "読み込むだけで、フォルダーには書き戻しません。"
+            },
+            {
+              "level": "note",
+              "text": "画像が assets フォルダーの外にあっても読み込みます。保存するときに、assets の中にそろえます。"
+            }
+          ]
+        },
+        {
+          "id": "step-145",
+          "text": "画像が見つからない素材があると知らされたときは、下の「素材」の「画像をまとめて割り当てる」で画像を選びます。"
+        },
+        {
+          "id": "step-146",
+          "text": "「ファイル」の「保存」を押します。",
+          "expected": "1 つのマニュアルのファイル（.emanual）になります。"
+        }
+      ],
+      "summary": "マニュアルのファイルを展開して手で直したフォルダーを、読み込みます。"
+    },
+    {
+      "id": "topic-32",
+      "kind": "procedure",
+      "title": "HTML としてエクスポートする",
+      "steps": [
+        {
+          "id": "step-147",
+          "text": "上の帯の「ファイル」を押し、「HTML としてエクスポート…」を押します。",
+          "assetRefs": [
+            "asset-61"
+          ]
+        },
+        {
+          "id": "step-148",
+          "text": "保存する場所と名前を選びます。",
+          "expected": "1 つの HTML のファイルができます。マニュアルの内容、画像、表示するための部品が、すべて入っています。"
+        },
+        {
+          "id": "step-149",
+          "text": "できた HTML を、見てもらう人に渡します。",
+          "expected": "受け取った人は、ブラウザーで開くだけで見られます。Editor は要りません。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "HTML は、見るためのものです。編集してもらうときは、マニュアルのファイル（.emanual）を渡します。"
+            },
+            {
+              "level": "caution",
+              "text": "画像の無い素材があるときは、その画像は HTML に入りません。"
+            }
+          ]
+        }
+      ],
+      "summary": "ブラウザーで開くだけで見られる、1 つの HTML を書き出します。"
+    },
+    {
+      "id": "topic-33",
       "kind": "description",
       "title": "保存されるもの",
-      "summary": "保存するファイルの中身、画像の持ち方、前回の続き、検査。",
       "blocks": [
         {
           "kind": "section",
-          "id": "b-json",
-          "title": "JSON の形",
+          "id": "block-5",
+          "title": "ファイルの中身",
           "children": [
             {
               "kind": "para",
-              "id": "b-json-1",
-              "text": "「保存」で書き出すのは、マニュアルのファイル（名前の末尾は .emanual）です。中身は、manual.json と画像のフォルダー assets/ を 1 つにまとめた zip で、拡張子を .zip に変えると展開できます。manual.json は experiential-manual-model の Manual です。1 冊のマニュアルに Topic（画面の流れ・手順・説明・困ったとき）が並び、画像は assets に、適用範囲は scopes に入ります。"
+              "id": "block-6",
+              "text": "「保存」で書き出すのは、名前の末尾が .emanual の 1 つのファイルです。中身は zip で、名前の末尾を .zip に変えると展開できます。"
             },
-            {
-              "kind": "para",
-              "id": "b-json-2",
-              "text": "2021 年の作品の JSON（purchaseTypes）も開けます。「展開したフォルダーから取り込む」で読むと新しい形に変換され、保存するとマニュアルのファイルになります。"
-            },
-            {
-              "kind": "figure",
-              "id": "b-json-3",
-              "assetRef": "img-bigmap",
-              "title": "2021 年の作品（79 画面・212 ボタン）を開き、遷移の地図を見たところ"
-            }
-          ]
-        },
-        {
-          "kind": "section",
-          "id": "b-img",
-          "title": "画像の持ち方",
-          "children": [
-            {
-              "kind": "list",
-              "id": "b-img-1",
-              "items": [
-                "取り込んだ画像は assets/ に入ります。manual.json の source.path に assets/ からの相対パス、width / height に大きさが入ります",
-                "保存するファイルに入るのは、マニュアルが使っている画像だけです。素材の一覧から外した画像は入りません",
-                "人に見せるだけなら、「HTML としてエクスポート」で 1 つの HTML にします。閲覧部品と画像が入っていて、ブラウザーで開くだけで見られます。編集してもらうときは、マニュアルのファイル（.emanual）を渡します",
-                "「開く」は、中身が manual.json と assets/ だけのファイルを受け付けます。ほかのものが入っていると、理由を出して開きません",
-                "展開して手で直したフォルダーは「展開したフォルダーから取り込む」で読み込みます。画像が assets/ の外にあれば、assets/ に揃えます。画像が見つからない素材は、下の「素材」の「画像をまとめて割り当てる」でファイルを選びます（ファイル名で照合します）"
-              ]
-            },
-            {
-              "kind": "figure",
-              "id": "b-img-2",
-              "assetRef": "img-assets",
-              "title": "素材の引き出し"
-            }
-          ]
-        },
-        {
-          "kind": "section",
-          "id": "b-draft",
-          "title": "前回の続き",
-          "children": [
-            {
-              "kind": "para",
-              "id": "b-draft-1",
-              "text": "編集した内容は、少し待ってからブラウザーの中の作業場所に書かれます。取り込んだ画像も作業場所にコピーされます。タブを閉じても、次に開いたときは前回の続きから始まります。利用者のファイルは、「保存」を押すまで変わりません。"
-            }
-          ]
-        },
-        {
-          "kind": "section",
-          "id": "b-check",
-          "title": "検査",
-          "children": [
             {
               "kind": "table",
-              "id": "b-check-1",
+              "id": "block-7",
               "rows": [
                 [
-                  "種類",
-                  "内容",
-                  "直し方"
+                  "入っているもの",
+                  "内容"
                 ],
                 [
-                  "エラー",
-                  "参照切れ（遷移先・素材・適用範囲）、必須の項目の欠け",
-                  "行を押して該当箇所へ。参照が切れた遷移は「参照が切れた遷移をすべて外す」"
+                  "manual.json",
+                  "マニュアルの内容。題名、Topic、画面、ホットスポット、手順、適用範囲など"
                 ],
                 [
-                  "警告",
-                  "到達できない画面、遷移の無い画面、使われていない素材・適用範囲",
-                  "「地図で見る」で地図に出す。素材は「使われていない素材を整理」"
+                  "assets フォルダー",
+                  "マニュアルが使っている画像"
                 ]
               ]
             },
             {
+              "kind": "list",
+              "id": "block-8",
+              "items": [
+                "素材の一覧から削除した画像は、ファイルに入りません。",
+                "画像の無い素材は、画像が入らないまま保存されます。"
+              ],
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "block-9",
+          "title": "前回の続き",
+          "children": [
+            {
+              "kind": "para",
+              "id": "block-10",
+              "text": "編集した内容は、少し待ってから、ブラウザーの中の作業場所に書かれます。取り込んだ画像も、作業場所にコピーされます。タブを閉じても、次に Editor を開いたときは、前回の続きから始まります。"
+            },
+            {
+              "kind": "para",
+              "id": "block-11",
+              "text": "手元のファイルは、「保存」を押すまで変わりません。"
+            },
+            {
               "kind": "admonition",
-              "id": "b-check-2",
+              "id": "block-12",
+              "level": "caution",
+              "text": "作業場所に置けるマニュアルは 1 冊です。「新規作成」や「開く…」で別のマニュアルに切り替えると、前のマニュアルの編集中の内容は作業場所から消えます。切り替える前に「保存」を押してください。"
+            },
+            {
+              "kind": "admonition",
+              "id": "block-13",
               "level": "note",
-              "title": "保存は止まりません",
-              "text": "エラーがあっても保存はできます。通知で件数を知らせるだけです。"
+              "text": "「このブラウザーでは、編集中の内容をブラウザーの中に残せません」と出たときは、タブを閉じる前に「保存」を押してください。"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "block-14",
+          "title": "人に渡すとき",
+          "children": [
+            {
+              "kind": "table",
+              "id": "block-15",
+              "rows": [
+                [
+                  "目的",
+                  "渡すもの"
+                ],
+                [
+                  "見てもらう",
+                  "「HTML としてエクスポート…」で書き出した HTML"
+                ],
+                [
+                  "編集してもらう",
+                  "マニュアルのファイル（.emanual）"
+                ]
+              ]
             }
           ]
         }
-      ]
+      ],
+      "summary": "マニュアルのファイルの中身と、タブを閉じても前回の続きから始められるしくみ。"
     },
     {
-      "id": "topic-trouble",
+      "id": "topic-34",
       "kind": "troubleshooting",
       "title": "困ったとき",
-      "summary": "画像が出ない、体験で進まない、検査にエラーが出る。",
       "steps": [
         {
-          "id": "q-image",
-          "text": "画面に画像が出ず「画像なし」と表示されますか？",
-          "question": "画面に画像が出ず「画像なし」と表示されますか？",
+          "id": "step-150",
+          "text": "画像が出ているかを確かめます。",
+          "question": "画面や素材に、画像が出ず「画像なし」と出ていますか。",
           "answers": [
             {
               "text": "はい",
               "next": {
-                "to": "r-image"
+                "to": "step-154"
               }
             },
             {
               "text": "いいえ",
               "next": {
-                "to": "q-play"
+                "to": "step-151"
               }
             }
           ]
         },
         {
-          "id": "q-play",
-          "text": "体験でホットスポットを押しても進みませんか？",
-          "question": "体験でホットスポットを押しても進みませんか？",
+          "id": "step-151",
+          "text": "体験で進むかを確かめます。",
+          "question": "体験でホットスポットを押しても、次の画面へ進みませんか。",
           "answers": [
             {
               "text": "はい",
               "next": {
-                "to": "r-play"
+                "to": "step-155"
               }
             },
             {
               "text": "いいえ",
               "next": {
-                "to": "q-check"
+                "to": "step-152"
               }
             }
           ]
         },
         {
-          "id": "q-check",
-          "text": "検査にエラーが出ますか？",
-          "question": "検査にエラーが出ますか？",
+          "id": "step-152",
+          "text": "検査の結果を確かめます。",
+          "question": "上の帯に「問題 1 件」のような表示が出ていますか。",
           "answers": [
             {
               "text": "はい",
               "next": {
-                "to": "r-check"
+                "to": "step-156"
               }
             },
             {
               "text": "いいえ",
               "next": {
-                "to": "r-other"
+                "to": "step-153"
               }
             }
           ]
         },
         {
-          "id": "r-image",
-          "text": "下の「素材」の引き出しを開き、「画像をまとめて割り当てる」で画像ファイルを選びます。ファイル名が manual.json の source.path のファイル名と同じものが割り当てられます。1 つずつ割り当てるときは、素材を選んで「画像を割り当てる」です。",
-          "assetRefs": [
-            "img-assets"
+          "id": "step-153",
+          "text": "ファイルを開けるかを確かめます。",
+          "question": "マニュアルのファイルを開けませんか。",
+          "answers": [
+            {
+              "text": "はい",
+              "next": {
+                "to": "step-157"
+              }
+            },
+            {
+              "text": "いいえ",
+              "next": {
+                "to": "step-158"
+              }
+            }
           ]
         },
         {
-          "id": "r-play",
-          "text": "そのホットスポットに遷移先が無いか、操作が「読む」になっています。下の「遷移の地図」の「遷移先なし」の数を確かめ、ノードを押して画面を選び、ホットスポットを選んでインスペクターで遷移先を選びます。",
+          "id": "step-154",
+          "text": "画面の下の「素材」を開き、「画像をまとめて割り当てる」を押して、画像のファイルを選びます。ファイル名が素材と同じ画像が割り当てられます。1 つずつ割り当てるときは、素材のカードを押し、インスペクターの「画像を割り当てる」を押します。",
           "assetRefs": [
-            "img-map",
-            "img-hotspot"
+            "asset-51"
           ]
         },
         {
-          "id": "r-check",
-          "text": "検査の行を押すと該当の場所へ移ります。画面を消して遷移先が無くなったときは「参照が切れた遷移をすべて外す」で一度に外せます。素材の参照切れは、素材を足して画面の「画像を差し替える」で付け直します。",
+          "id": "step-155",
+          "text": "そのホットスポットに遷移先が付いていないか、「操作の種類」が「読む」になっています。編集に戻り、ホットスポットを選んで、インスペクターの「遷移先の画面」を選びます。画面の下の「遷移の地図」の「遷移先なし」の数で、残りを確かめられます。",
           "assetRefs": [
-            "img-check"
+            "asset-27",
+            "asset-33"
           ]
         },
         {
-          "id": "r-other",
-          "text": "上の帯の「ヘルプ」から、このマニュアルの「画面の見かた」を開いて、画面ごとの説明を読んでください。"
+          "id": "step-156",
+          "text": "画面の下の「検査」を開き、行を押して、その場所へ移って直します。直し方は、「検査の結果を直す」にあります。",
+          "assetRefs": [
+            "asset-56"
+          ]
+        },
+        {
+          "id": "step-157",
+          "text": "出た知らせの文を読みます。「マニュアルのファイル（.emanual）ではない」と出たときは、選んだファイルが違います。「manual.json と assets/ 以外のものが入っている」と出たときは、ファイルを展開し、「ファイル」の「展開したフォルダーから取り込む…」で読み込みます。",
+          "assetRefs": [
+            "asset-60"
+          ]
+        },
+        {
+          "id": "step-158",
+          "text": "「画面の見かた」で画面のどこに何があるかを確かめ、目次から、行いたい操作の Topic を開いてください。"
         }
-      ]
+      ],
+      "summary": "画像が出ない、体験で進まない、検査にエラーが出る、ファイルが開けない。"
+    }
+  ],
+  "description": "Experiential Manual Editor の使い方を、1 つの操作を 1 つの Topic にしてまとめたマニュアルです。このマニュアル自体も、Editor の形式で作っています。",
+  "assets": [
+    {
+      "id": "asset-1",
+      "kind": "image",
+      "source": {
+        "path": "assets/ui-overview.jpg",
+        "hash": "sha256:923ec869a3ace7b4b5b0afe866db68e64bdc22a93067fd978c411f2c5331717f",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "編集の画面。左に構成ツリー、中央にステージ、右にインスペクター"
+    },
+    {
+      "id": "asset-2",
+      "kind": "image",
+      "source": {
+        "path": "assets/ui-filemenu.jpg",
+        "hash": "sha256:b4278195e571b2e8290f6c6b171bfcadaae167449d1f14833be3fda8db10ef02",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「ファイル」のメニューを開いたところ"
+    },
+    {
+      "id": "asset-3",
+      "kind": "image",
+      "source": {
+        "path": "assets/ui-drawer.jpg",
+        "hash": "sha256:cb169f6cba692d8f393c7d9ee3cb9a6a497d8e3989b5f0640c060cb7fc1520e6",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "下の引き出しの「素材」を開いたところ"
+    },
+    {
+      "id": "asset-4",
+      "kind": "image",
+      "source": {
+        "path": "assets/play-1.jpg",
+        "hash": "sha256:c284c3905e702a770e6f6e3e7c38e0c97e44dfebc9f681b29f87c2a33f02049a",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "体験の最初の画面"
+    },
+    {
+      "id": "asset-5",
+      "kind": "image",
+      "source": {
+        "path": "assets/ui-help.jpg",
+        "hash": "sha256:7a694ee0774b21713c405ea5604b49d6ff6fa512aff251803affc34db8c99cdc",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「ヘルプ」を押したところ"
+    },
+    {
+      "id": "asset-6",
+      "kind": "image",
+      "source": {
+        "path": "assets/topic-add.png",
+        "hash": "sha256:1c4f6938a8f02c549d0dde1cdf2c7d2192d2f26796fa44123f9a176f744f9944",
+        "mediaType": "image/png",
+        "width": 522,
+        "height": 1304
+      },
+      "alt": "構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」"
+    },
+    {
+      "id": "asset-7",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-start.jpg",
+        "hash": "sha256:ddc24322eb7f1f5d1a9f58463d49d3852ad9d752c8fb1b0d123053183b4a91a1",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "空のマニュアル"
+    },
+    {
+      "id": "asset-8",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-topic.jpg",
+        "hash": "sha256:b0b7929a212b4af9e71e7cefdeffb69f9bf99217f553af747519acedcb66078a",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「画面の流れ」の Topic を足したところ"
+    },
+    {
+      "id": "asset-9",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-screens.jpg",
+        "hash": "sha256:f287bd5b027a064acf9482b0802cb6cb60457b64db08cb3c0251cbe775f53a62",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "画像を 3 枚選んだところ。画面が 3 つできる"
+    },
+    {
+      "id": "asset-10",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-drawn.jpg",
+        "hash": "sha256:a61a7a63ce291bd64754c7b834d9898daf4f2fb9c8ce3ed49ab7c832ca0d027c",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「乗換案内から購入」のボタンを矩形で囲み、ラベルを書いたところ"
+    },
+    {
+      "id": "asset-11",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-linked.jpg",
+        "hash": "sha256:08574acbabaaec408bf71087932d5be25845874e3d9a66a11315c12fd205e157",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "遷移先に「STEP2」を選んだところ"
+    },
+    {
+      "id": "asset-12",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-play.jpg",
+        "hash": "sha256:c2b2896814f86c668d02436245e58897f47e324ebaacd70aa5f3d1ef6c8e0a04",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「体験」に切り替えたところ"
+    },
+    {
+      "id": "asset-13",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-play-2.jpg",
+        "hash": "sha256:310e385b94a07182c7705979aee4a184f07c78dd7902e5a66e6bbda8da8a1d92",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "描いたホットスポットを押して、STEP2 へ移ったところ"
+    },
+    {
+      "id": "asset-14",
+      "kind": "image",
+      "source": {
+        "path": "assets/tour-save.jpg",
+        "hash": "sha256:4f1600f475e096f534965e885271fd91d536ee5663b07d32f705689cda99f033",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「ファイル」のメニューの「保存」"
+    },
+    {
+      "id": "asset-15",
+      "kind": "image",
+      "source": {
+        "path": "assets/file-menu-new.png",
+        "hash": "sha256:11f304054ad0556a6e7025d9a97a6282c23430133d5378034247c8c21b5d95c5",
+        "mediaType": "image/png",
+        "width": 502,
+        "height": 698
+      },
+      "alt": "「ファイル」のメニューの「新規作成」"
+    },
+    {
+      "id": "asset-16",
+      "kind": "image",
+      "source": {
+        "path": "assets/new-manual.jpg",
+        "hash": "sha256:ddc24322eb7f1f5d1a9f58463d49d3852ad9d752c8fb1b0d123053183b4a91a1",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "「新規作成」の直後。Topic の無い、空のマニュアル"
+    },
+    {
+      "id": "asset-17",
+      "kind": "image",
+      "source": {
+        "path": "assets/new-manual-info.png",
+        "hash": "sha256:165feeffdd5f2f4dabd727b9b0e62919a0f28c19e56fd899a27af31a86ec074f",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1014
+      },
+      "alt": "「マニュアル」のインスペクター。「題名」「言語」「版」「説明」"
+    },
+    {
+      "id": "asset-18",
+      "kind": "image",
+      "source": {
+        "path": "assets/help-dialog-example.png",
+        "hash": "sha256:746fe97d86bf479fa6b15172d3f1d6ed014027d38eb2f11e859e78a5af3031ed",
+        "mediaType": "image/png",
+        "width": 2188,
+        "height": 124
+      },
+      "alt": "「ヘルプ」の右上の「券売機の例を開く」"
+    },
+    {
+      "id": "asset-19",
+      "kind": "image",
+      "source": {
+        "path": "assets/example-opened.jpg",
+        "hash": "sha256:05cda26fb930eaa7c826eeabdd8ea0b76b65becf318178af5cfc112804ef4a26",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "券売機の例を開いたところ。構成ツリーに 4 つの Topic が並ぶ"
+    },
+    {
+      "id": "asset-20",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-tree-add-screen.png",
+        "hash": "sha256:a48522c430079b4b726338ffb3eb486242bb20d8814273f5a457544a4c54740c",
+        "mediaType": "image/png",
+        "width": 522,
+        "height": 674
+      },
+      "alt": "構成ツリーの「画面を追加（画像を選ぶ）」"
+    },
+    {
+      "id": "asset-21",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-screen-added.jpg",
+        "hash": "sha256:c62ea395fae161237232a1b28af90fd630c8247221037546b40cf727297ca8e7",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "画像を選んだ後。構成ツリーに画面が 1 つ増え、ステージにその画像が出る"
+    },
+    {
+      "id": "asset-22",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-tools.png",
+        "hash": "sha256:1ac492eba7f5d0483d22d777667c2053549aa3b98b3b31d107c36f1f24c40796",
+        "mediaType": "image/png",
+        "width": 1126,
+        "height": 104
+      },
+      "alt": "作図の道具。左から、選ぶ、矩形、円、多角形、手のひら"
+    },
+    {
+      "id": "asset-23",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-hotspot-drawn.jpg",
+        "hash": "sha256:24bb43d1d2de5c16490af170a44b55f662fa9e635226c075d791f2dc54ac2f71",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "矩形を描いた直後。インスペクターの「ラベル」に入力できる"
+    },
+    {
+      "id": "asset-24",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-hotspot-label.png",
+        "hash": "sha256:9c45e46194569580692c851067944dadcd774570515d47b2b0b93d9b4bf9a741",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1154
+      },
+      "alt": "ホットスポットのインスペクター。「ラベル」と「操作の種類」"
+    },
+    {
+      "id": "asset-25",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-hotspot-selected.png",
+        "hash": "sha256:37254f2133a51d9d73ec1323371cd126deff78f226ee9e3204300bb208809b98",
+        "mediaType": "image/png",
+        "width": 1110,
+        "height": 1342
+      },
+      "alt": "ホットスポットを選んだところ。枠の角と辺にハンドルが出る"
+    },
+    {
+      "id": "asset-26",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-hotspot-remove.png",
+        "hash": "sha256:aa9df0bbbb06c2ca9c48e77614866980460adbfc8d246978c288166a507ace11",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1154
+      },
+      "alt": "ホットスポットのインスペクター。「このホットスポットを削除」"
+    },
+    {
+      "id": "asset-27",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-hotspot-transition.png",
+        "hash": "sha256:dee17bc8dcd11033a1699fb13d95094542d59b52373b3f639191491de592dbff",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1154
+      },
+      "alt": "ホットスポットのインスペクター。「遷移先の画面」"
+    },
+    {
+      "id": "asset-28",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-tree-screens.png",
+        "hash": "sha256:53cf601870cf19e587dadf3d2123b8b145f7c0dde36084bb61769a0ab437920f",
+        "mediaType": "image/png",
+        "width": 522,
+        "height": 674
+      },
+      "alt": "構成ツリーの画面の並び。● が開始画面"
+    },
+    {
+      "id": "asset-29",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-screen-start.png",
+        "hash": "sha256:7821baa772901ebf47c4b861f1015b776b6d111921aa40a3d372972658fea3f3",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 634
+      },
+      "alt": "画面を選んだときのインスペクター。「開始画面にする」と「↑」「↓」"
+    },
+    {
+      "id": "asset-30",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-screen-remove.png",
+        "hash": "sha256:d3b1390d48a55b6237d2ae73d7f32050b8b5377292416a04f710d0508031e702",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 634
+      },
+      "alt": "画面を選んだときのインスペクター。「この画面を削除」"
+    },
+    {
+      "id": "asset-31",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-screen-replace.png",
+        "hash": "sha256:102fa1cfbc4f972a748d7f2e4f4cf165753085fbe2e22b64c275a2c2f9e0ded6",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 634
+      },
+      "alt": "画面を選んだときのインスペクター。「画像を差し替える」"
+    },
+    {
+      "id": "asset-32",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-map.png",
+        "hash": "sha256:b3201f7faf7ba741daf5b7eb1be4384024d8fc8c1d512b458c178d8a6444509d",
+        "mediaType": "image/png",
+        "width": 2240,
+        "height": 808
+      },
+      "alt": "遷移の地図。緑の点が開始画面"
+    },
+    {
+      "id": "asset-33",
+      "kind": "image",
+      "source": {
+        "path": "assets/flow-map-red.png",
+        "hash": "sha256:f1ff3142452da69973636946d4849025d7e39fef3bf4babd4ad8255daaeda2aa",
+        "mediaType": "image/png",
+        "width": 2240,
+        "height": 808
+      },
+      "alt": "遷移の地図。足したばかりの画面が赤く出ている"
+    },
+    {
+      "id": "asset-34",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-editor.png",
+        "hash": "sha256:c2ab2fda14fae13a67aac05d580e549ea506e74b342ad843ed76da52389b3c19",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "手順の Topic。番号の付いた行が手順で、文をその場で書く"
+    },
+    {
+      "id": "asset-35",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-buttons.png",
+        "hash": "sha256:f74bb01034603fcadff46c442f7e5ef4b74a73879570005413c414edf5a9ebda",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」"
+    },
+    {
+      "id": "asset-36",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-expected.png",
+        "hash": "sha256:1444708e1478773b67dfaa0ceebe1c2dc354a52523b2fc34e0e0950a79ced3e4",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "手順の文の下の「→」の欄と、「注意書きを追加」"
+    },
+    {
+      "id": "asset-37",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-figure.png",
+        "hash": "sha256:690acdc5f4a387f7c3b56fa57aef48a0001a5bbd7014bc5dd385f45c36b5cbdd",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1110
+      },
+      "alt": "手順を選んだときのインスペクター。「図」"
+    },
+    {
+      "id": "asset-38",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-branch.png",
+        "hash": "sha256:619a5803e7c004a4446609d0e299f5813725b7b42cf2a27e4b5c999eaa57703a",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1110
+      },
+      "alt": "手順を選んだときのインスペクター。「分岐（この手順の後の行き先）」"
+    },
+    {
+      "id": "asset-39",
+      "kind": "image",
+      "source": {
+        "path": "assets/proc-branch-added.png",
+        "hash": "sha256:7323a8c54a123544e3cdce2ec9f5bd153d41ced3d087cf246e79c8cd672dab21",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1278
+      },
+      "alt": "「＋ 行き先」を押した後。条件と行き先の欄が出る"
+    },
+    {
+      "id": "asset-40",
+      "kind": "image",
+      "source": {
+        "path": "assets/desc-add.png",
+        "hash": "sha256:ab7aae40270977fab28f14e0d680e4ec486342210e0181e59fb0b39e4272ce8a",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "本文の下の「ブロックを追加:」"
+    },
+    {
+      "id": "asset-41",
+      "kind": "image",
+      "source": {
+        "path": "assets/desc-editor.png",
+        "hash": "sha256:d1d3be65055063aefd0b2e70890b1e7ee651a5ff24629f8264a0cca190879e21",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "説明の Topic。見出しの中に、段落と箇条書きが入っている"
+    },
+    {
+      "id": "asset-42",
+      "kind": "image",
+      "source": {
+        "path": "assets/desc-table.png",
+        "hash": "sha256:a6d1fc0b0d5a69ec59d97a29553feb065adb6de6fbf7a388fb9ae6f73ae7dc96",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "表のブロック。「＋ 行」「＋ 列」で行と列を足す"
+    },
+    {
+      "id": "asset-43",
+      "kind": "image",
+      "source": {
+        "path": "assets/desc-figure.png",
+        "hash": "sha256:2344ea0b67a2c5612d500721aed551fb8e1a8c29898af951d01d2e50a1dd6ac3",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "図のブロック。「図の素材」で画像を選ぶ"
+    },
+    {
+      "id": "asset-44",
+      "kind": "image",
+      "source": {
+        "path": "assets/ts-question.png",
+        "hash": "sha256:3668a553e1b9627fbab1fe729b3ae49357f1ed1845a0fc91e3765c347dc0e767",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "困ったときの Topic。「Q.」の欄に問いを書く"
+    },
+    {
+      "id": "asset-45",
+      "kind": "image",
+      "source": {
+        "path": "assets/ts-answers.png",
+        "hash": "sha256:50dafebd749dce4eb6c997c2de476d3d836decc571998ae692d9ca63ccaf2bbd",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "問いの下の答え。答えごとに、右のプルダウンで行き先を選ぶ"
+    },
+    {
+      "id": "asset-46",
+      "kind": "image",
+      "source": {
+        "path": "assets/ts-resolution.png",
+        "hash": "sha256:3a15aeec7b6339b9912975f30a4e5c78c7904163de82327b51f764c62b2b863f",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 1304
+      },
+      "alt": "問いの無い手順が「対処」になる"
+    },
+    {
+      "id": "asset-47",
+      "kind": "image",
+      "source": {
+        "path": "assets/topic-inspector.png",
+        "hash": "sha256:641b52b94bc59d6771aae33044d04e3f5ac4d9ce03addaab2f3f9a983db2a41a",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 972
+      },
+      "alt": "Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」"
+    },
+    {
+      "id": "asset-48",
+      "kind": "image",
+      "source": {
+        "path": "assets/topic-move.png",
+        "hash": "sha256:079b7d9178de3f80a28acb60e0b20f564752ba4e58dba9ba0fb5fae28613876a",
+        "mediaType": "image/png",
+        "width": 522,
+        "height": 1304
+      },
+      "alt": "構成ツリーの、選んだ Topic の行の「↑」「↓」"
+    },
+    {
+      "id": "asset-49",
+      "kind": "image",
+      "source": {
+        "path": "assets/scope-list.png",
+        "hash": "sha256:38e9414b6f60434d740fb914ca196906736d602c45126d733934a54aecd16d1a",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1304
+      },
+      "alt": "「マニュアル」のインスペクターの「適用範囲（Scope）」"
+    },
+    {
+      "id": "asset-50",
+      "kind": "image",
+      "source": {
+        "path": "assets/scope-refs.png",
+        "hash": "sha256:df88da7888dd599a624769160d8781b1ba1400fcdecf78dea80b33da4bdab0b8",
+        "mediaType": "image/png",
+        "width": 1154,
+        "height": 492
+      },
+      "alt": "手順の Topic の上の「適用範囲」"
+    },
+    {
+      "id": "asset-51",
+      "kind": "image",
+      "source": {
+        "path": "assets/assets-drawer.png",
+        "hash": "sha256:807d750febbfac07df5d9bd67e756aa192aaf81415f76157034209d24110d900",
+        "mediaType": "image/png",
+        "width": 2240,
+        "height": 664
+      },
+      "alt": "下の「素材」。画像の一覧と、「画像を追加」"
+    },
+    {
+      "id": "asset-52",
+      "kind": "image",
+      "source": {
+        "path": "assets/asset-form.png",
+        "hash": "sha256:e0320ac08ef468bfbe3064327c029ca469c2f626d4132e3c9011f599bd3737a3",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 728
+      },
+      "alt": "素材を選んだときのインスペクター。「代替テキスト」"
+    },
+    {
+      "id": "asset-53",
+      "kind": "image",
+      "source": {
+        "path": "assets/asset-remove.png",
+        "hash": "sha256:0664dc625d98b740977356a63c5db0473a7183da5f37cc24b40d60bcfdb0a901",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 718
+      },
+      "alt": "素材を選んだときのインスペクター。「この素材を削除」"
+    },
+    {
+      "id": "asset-54",
+      "kind": "image",
+      "source": {
+        "path": "assets/asset-mask-button.png",
+        "hash": "sha256:97ca32fce382aab83f5e6f263432f8c5f6743430123934d1e3556dcc10204eb6",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 718
+      },
+      "alt": "素材を選んだときのインスペクター。「マスク（塗りつぶし）」"
+    },
+    {
+      "id": "asset-55",
+      "kind": "image",
+      "source": {
+        "path": "assets/mask-dialog.png",
+        "hash": "sha256:e67ecf52e31b6bcb41004fde42fba6185726288d2ba7a4a2ae790e1be907ad8a",
+        "mediaType": "image/png",
+        "width": 2024,
+        "height": 1228
+      },
+      "alt": "マスクの画面。隠したい場所を囲んだところ"
+    },
+    {
+      "id": "asset-56",
+      "kind": "image",
+      "source": {
+        "path": "assets/check-panel.png",
+        "hash": "sha256:38b66fc77fa11a3867c013ffc87345cbac11d5a76af5d8fd74602a1149d8171e",
+        "mediaType": "image/png",
+        "width": 2240,
+        "height": 664
+      },
+      "alt": "下の「検査」。エラーと警告が Topic ごとに並ぶ"
+    },
+    {
+      "id": "asset-57",
+      "kind": "image",
+      "source": {
+        "path": "assets/play-2.jpg",
+        "hash": "sha256:4a9f7bf6c61e878917fe0774ed81f1ea93478f9a1040650989cc52c7f5e008d9",
+        "mediaType": "image/jpeg",
+        "width": 2240,
+        "height": 1440
+      },
+      "alt": "ホットスポットを押して、次の画面へ移ったところ"
+    },
+    {
+      "id": "asset-58",
+      "kind": "image",
+      "source": {
+        "path": "assets/file-menu-save.png",
+        "hash": "sha256:43b0c51f3e55a80d6761f5a795cb13e4a15d9417e73af5c30ef45f7ee14c61c8",
+        "mediaType": "image/png",
+        "width": 502,
+        "height": 698
+      },
+      "alt": "「ファイル」のメニューの「保存」と「名前を付けて保存…」"
+    },
+    {
+      "id": "asset-59",
+      "kind": "image",
+      "source": {
+        "path": "assets/file-menu-open.png",
+        "hash": "sha256:02aa70f2b5bcc8a08f097c8bce5cfddd4cd97f992e3cd0ae466afe464c84331b",
+        "mediaType": "image/png",
+        "width": 502,
+        "height": 698
+      },
+      "alt": "「ファイル」のメニューの「開く…」"
+    },
+    {
+      "id": "asset-60",
+      "kind": "image",
+      "source": {
+        "path": "assets/file-menu-import.png",
+        "hash": "sha256:85cc1e19b8b5af5de537cb4e56e8ca1f8ab986fbd5a71c744e887dc5a9186be3",
+        "mediaType": "image/png",
+        "width": 502,
+        "height": 698
+      },
+      "alt": "「ファイル」のメニューの「展開したフォルダーから取り込む…」"
+    },
+    {
+      "id": "asset-61",
+      "kind": "image",
+      "source": {
+        "path": "assets/file-menu-export.png",
+        "hash": "sha256:87ca20f712d96fd5dc3128ec1b1d468ddaf533b5f68363107210cc72343e03eb",
+        "mediaType": "image/png",
+        "width": 502,
+        "height": 698
+      },
+      "alt": "「ファイル」のメニューの「HTML としてエクスポート…」"
     }
   ]
 }

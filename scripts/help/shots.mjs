@@ -4,9 +4,10 @@
  * 使い方: npm run help:shots（Editor をビルドしてから、このスクリプトを実行する）
  *   - build/ を vite preview で配り、Playwright（Chromium）で Editor を操作して撮る
  *   - 題材は、同梱の券売機の例（「ヘルプ」→「券売機の例を開く」）
- *   - help/shots/*.png と help/shots/shots.json を書き出す
+ *   - 「ヘルプ」を開いた図には、ビルドした時点のヘルプが写る。ヘルプの最初の Topic を変えたときは、npm run make:help を 2 回実行する
+ *   - 画像を static/help/assets/ に、図の一覧を help/shots.json に書き出す（画像は、Editor の「ヘルプ」が読む場所に直接置く）
  *
- * shots.json には、図ごとに、ファイル名・幅・高さ・撮った範囲（clip）・印を付けた要素の位置（marks）を書く。
+ * help/shots.json には、図ごとに、ファイル名・幅・高さ・撮った範囲（clip）・印を付けた要素の位置（marks）を書く。
  * 位置は、切り出した後の画像の画素（CSS px × SCALE）。画面の流れの Topic でホットスポットの座標に使う。
  * Topic と文を書く処理は scripts/help/topics.mjs と scripts/help/make-ops.mjs。
  */
@@ -19,14 +20,16 @@ import { chromium } from 'playwright';
 const PORT = 4175;
 const BASE = `http://127.0.0.1:${PORT}`;
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const OUT = `${ROOT}help/shots/`;
+const OUT = `${ROOT}static/help/assets/`;
+const JSON_OUT = `${ROOT}help/shots.json`;
 const EXAMPLE_IMG = `${ROOT}packages/player/demo/img/`;
 // Editor の 3 列が収まる最小に近い幅。これより広いと、Player の中で縮んで文字が読めない
 const VIEWPORT = { width: 1120, height: 720 };
 const SCALE = 2;
 const MARK = '3px solid #e0492b';
 
-const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' });
+// npx を通すと、終わりに kill しても vite が残るので、node で直接起動する
+const server = spawn(process.execPath, [`${ROOT}node_modules/vite/bin/vite.js`, 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' });
 let up = false;
 for (let i = 0; i < 60 && !up; i++) {
   try {
@@ -43,6 +46,7 @@ if (!up) {
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: SCALE });
 page.on('dialog', (d) => d.accept());
+page.setDefaultTimeout(8000);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -55,8 +59,10 @@ const px = (n) => Math.round(n * SCALE);
  *   area: 切り出す範囲にする要素（Locator）。省くと画面の全体
  *   until: 範囲の下の端にする要素（Locator）。列の下の空きを撮らないために使う
  *   marks: { 名前: Locator }。赤い枠を付け、位置を shots.json に書く
+ *   spots: { 名前: Locator }。枠は付けず、位置だけを shots.json に書く（画面の流れの Topic のホットスポットにする）
+ * 画面の全体を撮るとき（area を省いたとき）は JPEG にする。PNG だと 1 枚が 400 KB を超える。
  */
-async function shot(name, alt, { area, until, marks = {}, pad = 6 } = {}) {
+async function shot(name, alt, { area, until, marks = {}, spots = {}, pad = 6 } = {}) {
   // 5 秒で消える知らせは、撮る時刻で写ったり写らなかったりするので、撮る前に閉じる
   await page.evaluate(() => document.querySelectorAll('[data-testid="toast"] button').forEach((b) => b.click()));
   for (const m of Object.values(marks)) {
@@ -87,14 +93,21 @@ async function shot(name, alt, { area, until, marks = {}, pad = 6 } = {}) {
       height: Math.min(VIEWPORT.height, Math.ceil(b.y + b.height + pad)) - y
     };
   }
-  const file = `${name}.png`;
-  await page.screenshot({ path: `${OUT}${file}`, type: 'png', clip });
+  const file = area ? `${name}.png` : `${name}.jpg`;
+  await page.screenshot({ path: `${OUT}${file}`, clip, ...(area ? { type: 'png' } : { type: 'jpeg', quality: 72 }) });
 
   const positions = {};
-  for (const [key, m] of Object.entries(marks)) {
+  for (const [key, m] of [...Object.entries(marks), ...Object.entries(spots)]) {
     const b = await m.boundingBox();
     if (!b) throw new Error(`「${name}」の印「${key}」が見つかりません`);
-    positions[key] = [px(b.x - clip.x), px(b.y - clip.y), px(b.x + b.width - clip.x), px(b.y + b.height - clip.y)];
+    const x1 = Math.max(0, b.x - clip.x);
+    const y1 = Math.max(0, b.y - clip.y);
+    const x2 = Math.min(clip.width, b.x + b.width - clip.x);
+    const y2 = Math.min(clip.height, b.y + b.height - clip.y);
+    if (x2 <= x1 || y2 <= y1) throw new Error(`「${name}」の印「${key}」が、撮った範囲の外にあります`);
+    positions[key] = [px(x1), px(y1), px(x2), px(y2)];
+  }
+  for (const m of Object.values(marks)) {
     await m.evaluate((el) => {
       el.style.outline = el.dataset.helpMark ?? '';
       el.style.outlineOffset = '';
@@ -115,8 +128,8 @@ const stageHotspot = (n) => page.locator('[data-testid="edit-stage"] [data-hotsp
 async function fail(e) {
   console.error(e);
   try {
-    await page.screenshot({ path: `${OUT}failed.png` });
-    console.error(`失敗したときの画面: ${OUT}failed.png`);
+    await page.screenshot({ path: `${ROOT}help/failed.png` });
+    console.error(`失敗したときの画面: ${ROOT}help/failed.png`);
   } catch {
     /* 撮れない */
   }
@@ -228,11 +241,226 @@ try {
   await page.waitForSelector('[data-testid="flow-map"]');
   await button('幅に合わせる').click();
   await shot('flow-map-red', '遷移の地図。足したばかりの画面が赤く出ている', { area: drawer });
+
+  // ---- 共通の操作: 検査（足した画面が到達できない、という警告が出ている状態）---------------
+  await tid('drawer-check').click();
+  await page.waitForSelector('[data-testid="issues-panel"]');
+  await shot('check-panel', '下の「検査」。エラーと警告が Topic ごとに並ぶ', { area: drawer });
+  await tid('drawer-check').click();
+
+  // ---- はじめに: 画面の見かた（券売機の例を開き直す）------------------------------------
+  const openExample = async () => {
+    await tid('help').click();
+    await tid('open-example').click();
+    await page.waitForSelector('[data-testid="description-editor"]');
+    await page.waitForTimeout(300);
+  };
+    await tid('help').click();
+  await page.waitForSelector('[data-testid="help-dialog"]');
+  await page.waitForTimeout(600);
+  await shot('ui-help', '「ヘルプ」を押したところ', { spots: { example: tid('open-example'), self: tid('help-open-example'), close: page.locator('[data-testid="help-dialog"] button:has-text("×")') } });
+  await shot('help-dialog-example', '「ヘルプ」の右上の「券売機の例を開く」', {
+    area: page.locator('[data-testid="help-dialog"] .head'),
+    marks: { example: tid('open-example') },
+    pad: 10
+  });
+  await tid('open-example').click();
+  await page.waitForSelector('[data-testid="description-editor"]');
+  await page.waitForTimeout(300);
+  await shot('example-opened', '券売機の例を開いたところ。構成ツリーに 4 つの Topic が並ぶ', {});
+
+  await tid('tree-topic').nth(1).click();
+  await page.waitForSelector('[data-testid="edit-stage"]');
+  await shot('ui-overview', '編集の画面。左に構成ツリー、中央にステージ、右にインスペクター', {
+    spots: {
+      tree, center, right,
+      file: tid('file-menu'), undo: tid('undo'), play: tid('mode-play'), check: tid('issues'), help: tid('help'),
+      assets: tid('drawer-assets'), map: tid('drawer-map'), checkTab: tid('drawer-check')
+    }
+  });
+  await tid('file-menu').click();
+  await page.waitForSelector('[data-testid="file-menu-list"]');
+  await shot('ui-filemenu', '「ファイル」のメニューを開いたところ', {
+    spots: { menu: tid('file-menu'), new: tid('new'), open: tid('open'), save: tid('save'), saveAs: tid('save-as'), exportHtml: tid('export-html'), importFolder: tid('import-folder') }
+  });
+  for (const [name, key, alt] of [
+    ['file-menu-new', 'new', '「ファイル」のメニューの「新規作成」'],
+    ['file-menu-open', 'open', '「ファイル」のメニューの「開く…」'],
+    ['file-menu-save', 'save', '「ファイル」のメニューの「保存」と「名前を付けて保存…」'],
+    ['file-menu-export', 'export-html', '「ファイル」のメニューの「HTML としてエクスポート…」'],
+    ['file-menu-import', 'import-folder', '「ファイル」のメニューの「展開したフォルダーから取り込む…」']
+  ])
+    await shot(name, alt, { area: tid('file-menu-list'), marks: { item: tid(key) }, pad: 44 });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  if (await tid('file-menu-list').count()) await tid('file-menu').click();
+
+  await tid('drawer-assets').click();
+  await page.waitForSelector('[data-testid="asset-card"]');
+  await shot('ui-drawer', '下の引き出しの「素材」を開いたところ', {
+    spots: { assets: tid('drawer-assets'), map: tid('drawer-map'), checkTab: tid('drawer-check'), close: drawer.locator('button:has-text("×")').first() }
+  });
+
+  // ---- 共通の操作: 素材、マスク -----------------------------------------------------------
+  await shot('assets-drawer', '下の「素材」。画像の一覧と、「画像を追加」', { area: drawer, marks: { add: tid('assets-add') } });
+  await tid('asset-card').first().locator('.thumb').click();
+  await page.waitForSelector('[data-testid="asset-form"]');
+  await shot('asset-form', '素材を選んだときのインスペクター。「代替テキスト」', { area: right, until: tid('asset-remove'), marks: { alt: tid('asset-alt') } });
+  await shot('asset-mask-button', '素材を選んだときのインスペクター。「マスク（塗りつぶし）」', { area: right, until: tid('asset-remove'), marks: { mask: tid('asset-mask') } });
+  await shot('asset-remove', '素材を選んだときのインスペクター。「この素材を削除」', { area: right, until: tid('asset-remove'), marks: { remove: tid('asset-remove') } });
+  await tid('asset-mask').click();
+  await page.waitForSelector('[data-testid="mask-canvas"]');
+  await page.waitForTimeout(400);
+  {
+    const c = await tid('mask-canvas').boundingBox();
+    await page.mouse.move(c.x + c.width * 0.52, c.y + c.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(c.x + c.width * 0.7, c.y + c.height * 0.5, { steps: 4 });
+    await page.mouse.move(c.x + c.width * 0.93, c.y + c.height * 0.62, { steps: 4 });
+    await page.mouse.up();
+  }
+  await shot('mask-dialog', 'マスクの画面。隠したい場所を囲んだところ', { area: page.locator('dialog[open]'), marks: { apply: tid('mask-apply') } });
+  await page.locator('dialog[open] button:has-text("×")').first().click();
+  await tid('drawer-assets').click();
+
+  // ---- 共通の操作: Topic、適用範囲 --------------------------------------------------------
+  await tid('tree-topic').nth(2).click();
+  await page.waitForSelector('[data-testid="procedure-editor"]');
+  await shot('topic-add', '構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」', {
+    area: tree,
+    marks: { add: tid('add-topic').locator('xpath=..') }
+  });
+  await shot('topic-move', '構成ツリーの、選んだ Topic の行の「↑」「↓」', { area: tree, marks: { row: tid('tree-topic').nth(2).locator('xpath=..') } });
+  await shot('topic-inspector', 'Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」', {
+    area: right,
+    until: right.getByRole('button', { name: '削除', exact: true }),
+    marks: { title: tid('topic-title') }
+  });
+  await shot('scope-refs', '手順の Topic の上の「適用範囲」', { area: center, until: page.locator('main fieldset').first(), marks: { scope: page.locator('main fieldset').first() } });
+  await tid('tree-root').click();
+  await page.waitForSelector('[data-testid="manual-title"]');
+  await shot('scope-list', '「マニュアル」のインスペクターの「適用範囲（Scope）」', { area: right, marks: { scope: tid('scope').first() } });
+
+  // ---- 手順を書く ------------------------------------------------------------------------
+  await tid('tree-topic').nth(2).click();
+  await page.waitForSelector('[data-testid="procedure-editor"]');
+  await tid('step-text').nth(1).click();
+  await page.waitForSelector('[data-testid="step-form"]');
+  const editor = tid('procedure-editor');
+  await shot('proc-editor', '手順の Topic。番号の付いた行が手順で、文をその場で書く', { area: center, marks: { text: tid('step-text').nth(1) } });
+  await shot('proc-buttons', '選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」', {
+    area: center,
+    marks: { buttons: editor.getByRole('button', { name: '一段深く' }).locator('visible=true').first().locator('xpath=..') }
+  });
+  await shot('proc-expected', '手順の文の下の「→」の欄と、「注意書きを追加」', {
+    area: center,
+    marks: { expected: editor.getByPlaceholder('結果を書く（任意）').nth(1), note: editor.getByRole('button', { name: '注意書きを追加' }).nth(1) }
+  });
+  await shot('proc-figure', '手順を選んだときのインスペクター。「図」', { area: right, until: button('この手順を削除'), marks: { figure: tid('add-figure') } });
+  await shot('proc-branch', '手順を選んだときのインスペクター。「分岐（この手順の後の行き先）」', { area: right, until: button('この手順を削除'), marks: { branch: tid('add-branch') } });
+  await tid('add-branch').click();
+  await page.waitForSelector('[data-testid="branch"]');
+  await shot('proc-branch-added', '「＋ 行き先」を押した後。条件と行き先の欄が出る', { area: right, until: button('この手順を削除'), marks: { branch: tid('branch').first() } });
+  await tid('undo').click();
+
+  // ---- 説明を書く ------------------------------------------------------------------------
+  await tid('tree-topic').nth(0).click();
+  await page.waitForSelector('[data-testid="description-editor"]');
+  const desc = tid('description-editor');
+  await shot('desc-editor', '説明の Topic。見出しの中に、段落と箇条書きが入っている', { area: center });
+  const addRow = desc.getByText('ブロックを追加:', { exact: true }).locator('xpath=..');
+  await shot('desc-add', '本文の下の「ブロックを追加:」', { area: center, marks: { add: addRow } });
+  await addRow.getByRole('button', { name: '表', exact: true }).click();
+  await page.waitForTimeout(300);
+  const rowButton = desc.getByRole('button', { name: '＋ 行' }).last();
+  await shot('desc-table', '表のブロック。「＋ 行」「＋ 列」で行と列を足す', { area: center, marks: { buttons: rowButton.locator('xpath=..') } });
+  await tid('undo').click();
+  await addRow.getByRole('button', { name: '図', exact: true }).click();
+  await page.waitForTimeout(300);
+  await shot('desc-figure', '図のブロック。「図の素材」で画像を選ぶ', { area: center, marks: { asset: tid('figure-asset').last() } });
+  await tid('undo').click();
+
+  // ---- 困ったときを書く ------------------------------------------------------------------
+  await tid('tree-topic').nth(3).click();
+  await page.waitForSelector('[data-testid="step-question"]');
+  await tid('step-question').first().click();
+  await shot('ts-question', '困ったときの Topic。「Q.」の欄に問いを書く', { area: center, marks: { question: tid('step-question').first() } });
+  await shot('ts-answers', '問いの下の答え。答えごとに、右のプルダウンで行き先を選ぶ', { area: center, marks: { answer: tid('answer-text').first().locator('xpath=..'), add: tid('add-answer').first() } });
+  await shot('ts-resolution', '問いの無い手順が「対処」になる', { area: center, marks: { resolution: tid('step-text').nth(1) } });
+
+  // ---- 共通の操作: 体験で確かめる ---------------------------------------------------------
+  await tid('tree-topic').nth(1).click();
+  await page.waitForSelector('[data-testid="edit-stage"]');
+  await tid('mode-play').click();
+  await page.waitForSelector('[data-testid="play"] [data-hotspot]');
+  await page.waitForTimeout(300);
+  await center.evaluate((el) => (el.scrollTop = 0));
+  const playSpot = page.locator('[data-testid="play"] [data-hotspot]');
+  const playButton = (name) => page.locator(`[data-testid="play"] button:has-text("${name}")`).first();
+  const toTop = () => center.evaluate((el) => (el.scrollTop = 0));
+  await shot('play-1', '体験の最初の画面', { spots: { edit: tid('mode-edit'), spot: playSpot.first(), hints: page.locator('[data-testid="play"] label').first() } });
+  await playSpot.first().click();
+  await page.waitForTimeout(400);
+  await playButton('戻る').scrollIntoViewIfNeeded();
+  await shot('play-2', 'ホットスポットを押して、次の画面へ移ったところ', { spots: { edit: tid('mode-edit'), back: playButton('戻る'), restart: playButton('最初から') } });
+  await tid('mode-edit').click();
+
+  // ---- はじめに: 新しいマニュアルを作る、ひと通り作ってみる -------------------------------
+  await tid('file-menu').click();
+  await tid('new').click();
+  await page.waitForTimeout(400);
+  await page.getByLabel('追加する Topic の種類').selectOption('screenFlow');
+  await shot('new-manual', '「新規作成」の直後。Topic の無い、空のマニュアル', {});
+  await shot('tour-start', '空のマニュアル', { spots: { add: tid('add-topic') } });
+  await tid('tree-root').click();
+  await page.waitForSelector('[data-testid="manual-title"]');
+  await shot('new-manual-info', '「マニュアル」のインスペクター。「題名」「言語」「版」「説明」', { area: right, until: tid('add-scope'), marks: { title: tid('manual-title') } });
+  await tid('add-topic').click();
+  await page.waitForSelector('[data-testid="edit-stage-empty"], [data-testid="edit-stage"]');
+  await page.waitForTimeout(300);
+  await shot('tour-topic', '「画面の流れ」の Topic を足したところ', { spots: { add: button('画面を追加（画像を選ぶ）') } });
+  await tid('add-screen-input').setInputFiles([`${EXAMPLE_IMG}top.png`, `${EXAMPLE_IMG}station.png`, `${EXAMPLE_IMG}payment.png`]);
+  await page.waitForFunction(() => document.querySelectorAll('[data-testid="tree-screen"]').length === 3);
+  await tid('tree-screen').nth(0).click();
+  await page.waitForTimeout(500);
+  await shot('tour-screens', '画像を 3 枚選んだところ。画面が 3 つできる', { spots: { rect: tid('tool-rect') } });
+  await tid('tool-rect').click();
+  {
+    const c = await tid('screen-canvas').locator('.em-stage').boundingBox();
+    const p = (x, y) => [c.x + (c.width * x) / 1280, c.y + (c.height * y) / 1024];
+    const [ax, ay] = p(653, 177);
+    const [bx, by] = p(1203, 364);
+    await page.mouse.move(ax, ay);
+    await page.mouse.down();
+    await page.mouse.move((ax + bx) / 2, (ay + by) / 2, { steps: 4 });
+    await page.mouse.move(bx, by, { steps: 4 });
+    await page.mouse.up();
+  }
+  await page.waitForSelector('[data-testid="hotspot-form"]');
+  await tid('hotspot-label').fill('乗換案内から購入');
+  await shot('tour-drawn', '「乗換案内から購入」のボタンを矩形で囲み、ラベルを書いたところ', { spots: { label: tid('hotspot-label'), transition: tid('hotspot-transition') } });
+  await tid('hotspot-transition').selectOption({ label: 'STEP2' });
+  await page.waitForTimeout(300);
+  await shot('tour-linked', '遷移先に「STEP2」を選んだところ', { spots: { transition: tid('hotspot-transition'), play: tid('mode-play') } });
+  await tid('mode-play').click();
+  await page.waitForSelector('[data-testid="play"] [data-hotspot]');
+  await page.waitForTimeout(300);
+  await center.evaluate((el) => (el.scrollTop = 0));
+  await shot('tour-play', '「体験」に切り替えたところ', { spots: { spot: playSpot.first() } });
+  await playSpot.first().click();
+  await page.waitForTimeout(400);
+  await toTop();
+  await shot('tour-play-2', '描いたホットスポットを押して、STEP2 へ移ったところ', { spots: { edit: tid('mode-edit') } });
+  await tid('mode-edit').click();
+  await tid('file-menu').click();
+  await page.waitForSelector('[data-testid="file-menu-list"]');
+  await shot('tour-save', '「ファイル」のメニューの「保存」', { spots: { save: tid('save') } });
+  await page.keyboard.press('Escape');
 } catch (e) {
   await fail(e);
 }
 
-writeFileSync(`${OUT}shots.json`, JSON.stringify({ viewport: VIEWPORT, scale: SCALE, shots }, null, 2) + '\n');
+writeFileSync(JSON_OUT, JSON.stringify({ viewport: VIEWPORT, scale: SCALE, shots }, null, 2) + '\n');
 await browser.close();
 server.kill();
-console.log(`図 ${shots.length} 枚を ${OUT} に書き出しました。`);
+console.log(`図 ${shots.length} 枚を ${OUT} に、図の一覧を ${JSON_OUT} に書き出しました。`);

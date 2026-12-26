@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { validateManual, type Manual } from '@shuji-bonji/experiential-manual-model';
 import { buildFlowMap } from './flowmap';
 
-/** scripts/make-help.mjs が生成したヘルプ（static/help/help.manual.json）が壊れていないことを確かめる */
+/** npm run make:help が作ったヘルプ（static/help/help.manual.json）が壊れていないことを確かめる */
 const HELP = new URL('../../static/help/help.manual.json', import.meta.url).pathname;
 
 describe('ヘルプ（editor 自身の体験型マニュアル）', () => {
@@ -15,13 +15,22 @@ describe('ヘルプ（editor 自身の体験型マニュアル）', () => {
     expect(v.warnings).toEqual([]);
   });
 
-  it('4 種の Topic を 1 つずつ持ち、画面の流れはすべて開始画面から到達できる', () => {
-    expect(manual.topics.map((t) => t.kind).sort()).toEqual(['description', 'procedure', 'screenFlow', 'troubleshooting']);
-    const flow = manual.topics.find((t) => t.kind === 'screenFlow')!;
-    const map = buildFlowMap(manual, flow);
-    expect(map.unreachable).toBe(0);
-    expect(map.broken).toBe(0);
-    expect(flow.screens!.length).toBeGreaterThanOrEqual(10);
+  it('34 個の Topic があり、4 種の Topic をすべて使っている。画面の流れはすべて開始画面から到達できる', () => {
+    expect(manual.topics).toHaveLength(34);
+    expect([...new Set(manual.topics.map((t) => t.kind))].sort()).toEqual(['description', 'procedure', 'screenFlow', 'troubleshooting']);
+    for (const flow of manual.topics.filter((t) => t.kind === 'screenFlow')) {
+      const map = buildFlowMap(manual, flow);
+      expect(map.unreachable, flow.title).toBe(0);
+      expect(map.broken, flow.title).toBe(0);
+      expect(map.dangling, flow.title).toBe(0);
+    }
+  });
+
+  it('Topic の題名が重なっていない。文の中で「」で指している Topic がある', () => {
+    const titles = manual.topics.map((t) => t.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    const text = JSON.stringify(manual.topics);
+    for (const [, name] of text.matchAll(/「([^「」]+)」(?:にあります|の方法で)/g)) expect(titles, name).toContain(name);
   });
 
   it('画像のファイルがすべてあり、幅・高さと hash が入っている。ホットスポットは画像の中に収まる', () => {
@@ -41,7 +50,6 @@ describe('ヘルプ（editor 自身の体験型マニュアル）', () => {
           expect(y2).toBeGreaterThan(y1);
           expect(x2).toBeLessThanOrEqual(a.source.width!);
           expect(y2).toBeLessThanOrEqual(a.source.height!);
-          expect(h.capture?.selector).toBeTruthy();
         }
       }
   });

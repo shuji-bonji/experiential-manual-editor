@@ -1,0 +1,1415 @@
+{
+  "viewport": {
+    "width": 1120,
+    "height": 720
+  },
+  "scale": 2,
+  "shots": [
+    {
+      "name": "flow-tree-add-screen",
+      "file": "flow-tree-add-screen.png",
+      "alt": "構成ツリーの「画面を追加（画像を選ぶ）」",
+      "width": 522,
+      "height": 674,
+      "clip": {
+        "x": 0,
+        "y": 37,
+        "width": 261,
+        "height": 337
+      },
+      "marks": {
+        "add": [
+          76,
+          540,
+          414,
+          590
+        ]
+      }
+    },
+    {
+      "name": "flow-screen-start",
+      "file": "flow-screen-start.png",
+      "alt": "画面を選んだときのインスペクター。「開始画面にする」と「↑」「↓」",
+      "width": 612,
+      "height": 634,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 317
+      },
+      "marks": {
+        "start": [
+          37,
+          91,
+          248,
+          141
+        ]
+      }
+    },
+    {
+      "name": "flow-tree-screens",
+      "file": "flow-tree-screens.png",
+      "alt": "構成ツリーの画面の並び。● が開始画面",
+      "width": 522,
+      "height": 674,
+      "clip": {
+        "x": 0,
+        "y": 37,
+        "width": 261,
+        "height": 337
+      },
+      "marks": {
+        "row": [
+          67,
+          361,
+          486,
+          418
+        ]
+      }
+    },
+    {
+      "name": "flow-screen-replace",
+      "file": "flow-screen-replace.png",
+      "alt": "画面を選んだときのインスペクター。「画像を差し替える」",
+      "width": 612,
+      "height": 634,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 317
+      },
+      "marks": {
+        "replace": [
+          37,
+          181,
+          274,
+          231
+        ]
+      }
+    },
+    {
+      "name": "flow-screen-remove",
+      "file": "flow-screen-remove.png",
+      "alt": "画面を選んだときのインスペクター。「この画面を削除」",
+      "width": 612,
+      "height": 634,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 317
+      },
+      "marks": {
+        "remove": [
+          37,
+          560,
+          590,
+          609
+        ]
+      }
+    },
+    {
+      "name": "flow-hotspot-selected",
+      "file": "flow-hotspot-selected.png",
+      "alt": "ホットスポットを選んだところ。枠の角と辺にハンドルが出る",
+      "width": 1110,
+      "height": 1342,
+      "clip": {
+        "x": 260,
+        "y": 49,
+        "width": 555,
+        "height": 671
+      },
+      "marks": {}
+    },
+    {
+      "name": "flow-hotspot-label",
+      "file": "flow-hotspot-label.png",
+      "alt": "ホットスポットのインスペクター。「ラベル」と「操作の種類」",
+      "width": 612,
+      "height": 1154,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 577
+      },
+      "marks": {
+        "label": [
+          37,
+          132,
+          590,
+          196
+        ]
+      }
+    },
+    {
+      "name": "flow-hotspot-transition",
+      "file": "flow-hotspot-transition.png",
+      "alt": "ホットスポットのインスペクター。「遷移先の画面」",
+      "width": 612,
+      "height": 1154,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 577
+      },
+      "marks": {
+        "transition": [
+          37,
+          442,
+          590,
+          500
+        ]
+      }
+    },
+    {
+      "name": "flow-hotspot-remove",
+      "file": "flow-hotspot-remove.png",
+      "alt": "ホットスポットのインスペクター。「このホットスポットを削除」",
+      "width": 612,
+      "height": 1154,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 577
+      },
+      "marks": {
+        "remove": [
+          37,
+          1079,
+          590,
+          1128
+        ]
+      }
+    },
+    {
+      "name": "flow-map",
+      "file": "flow-map.png",
+      "alt": "遷移の地図。緑の点が開始画面",
+      "width": 2240,
+      "height": 808,
+      "clip": {
+        "x": 0,
+        "y": 316,
+        "width": 1120,
+        "height": 404
+      },
+      "marks": {}
+    },
+    {
+      "name": "flow-screen-added",
+      "file": "flow-screen-added.jpg",
+      "alt": "画像を選んだ後。構成ツリーに画面が 1 つ増え、ステージにその画像が出る",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "row": [
+          67,
+          605,
+          486,
+          662
+        ]
+      }
+    },
+    {
+      "name": "flow-tools",
+      "file": "flow-tools.png",
+      "alt": "作図の道具。左から、選ぶ、矩形、円、多角形、手のひら",
+      "width": 1126,
+      "height": 104,
+      "clip": {
+        "x": 256,
+        "y": 45,
+        "width": 563,
+        "height": 52
+      },
+      "marks": {
+        "rect": [
+          88,
+          20,
+          151,
+          83
+        ]
+      }
+    },
+    {
+      "name": "flow-hotspot-drawn",
+      "file": "flow-hotspot-drawn.jpg",
+      "alt": "矩形を描いた直後。インスペクターの「ラベル」に入力できる",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "label": [
+          1665,
+          206,
+          2218,
+          270
+        ]
+      }
+    },
+    {
+      "name": "flow-map-red",
+      "file": "flow-map-red.png",
+      "alt": "遷移の地図。足したばかりの画面が赤く出ている",
+      "width": 2240,
+      "height": 808,
+      "clip": {
+        "x": 0,
+        "y": 316,
+        "width": 1120,
+        "height": 404
+      },
+      "marks": {}
+    },
+    {
+      "name": "check-panel",
+      "file": "check-panel.png",
+      "alt": "下の「検査」。エラーと警告が Topic ごとに並ぶ",
+      "width": 2240,
+      "height": 664,
+      "clip": {
+        "x": 0,
+        "y": 388,
+        "width": 1120,
+        "height": 332
+      },
+      "marks": {}
+    },
+    {
+      "name": "ui-help",
+      "file": "ui-help.jpg",
+      "alt": "「ヘルプ」を押したところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "example": [
+          1874,
+          75,
+          2111,
+          124
+        ],
+        "self": [
+          1519,
+          75,
+          1862,
+          124
+        ],
+        "close": [
+          2123,
+          75,
+          2171,
+          124
+        ]
+      }
+    },
+    {
+      "name": "help-dialog-example",
+      "file": "help-dialog-example.png",
+      "alt": "「ヘルプ」の右上の「券売機の例を開く」",
+      "width": 2188,
+      "height": 124,
+      "clip": {
+        "x": 13,
+        "y": 19,
+        "width": 1094,
+        "height": 62
+      },
+      "marks": {
+        "example": [
+          1848,
+          37,
+          2085,
+          86
+        ]
+      }
+    },
+    {
+      "name": "example-opened",
+      "file": "example-opened.jpg",
+      "alt": "券売機の例を開いたところ。構成ツリーに 4 つの Topic が並ぶ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {}
+    },
+    {
+      "name": "ui-overview",
+      "file": "ui-overview.jpg",
+      "alt": "編集の画面。左に構成ツリー、中央にステージ、右にインスペクター",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "tree": [
+          0,
+          88,
+          510,
+          1365
+        ],
+        "center": [
+          510,
+          88,
+          1640,
+          1365
+        ],
+        "right": [
+          1640,
+          88,
+          2240,
+          1365
+        ],
+        "file": [
+          23,
+          20,
+          178,
+          69
+        ],
+        "undo": [
+          216,
+          18,
+          268,
+          68
+        ],
+        "play": [
+          1819,
+          14,
+          1924,
+          72
+        ],
+        "check": [
+          1950,
+          18,
+          2084,
+          68
+        ],
+        "help": [
+          2108,
+          18,
+          2218,
+          68
+        ],
+        "assets": [
+          23,
+          1374,
+          184,
+          1433
+        ],
+        "map": [
+          192,
+          1375,
+          376,
+          1432
+        ],
+        "checkTab": [
+          383,
+          1375,
+          490,
+          1432
+        ]
+      }
+    },
+    {
+      "name": "ui-filemenu",
+      "file": "ui-filemenu.jpg",
+      "alt": "「ファイル」のメニューを開いたところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "menu": [
+          23,
+          20,
+          178,
+          69
+        ],
+        "new": [
+          32,
+          87,
+          403,
+          152
+        ],
+        "open": [
+          32,
+          152,
+          403,
+          218
+        ],
+        "save": [
+          32,
+          235,
+          403,
+          301
+        ],
+        "saveAs": [
+          32,
+          301,
+          403,
+          367
+        ],
+        "exportHtml": [
+          32,
+          384,
+          403,
+          492
+        ],
+        "importFolder": [
+          32,
+          492,
+          403,
+          599
+        ]
+      }
+    },
+    {
+      "name": "file-menu-new",
+      "file": "file-menu-new.png",
+      "alt": "「ファイル」のメニューの「新規作成」",
+      "width": 502,
+      "height": 698,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 251,
+        "height": 349
+      },
+      "marks": {
+        "item": [
+          32,
+          87,
+          403,
+          152
+        ]
+      }
+    },
+    {
+      "name": "file-menu-open",
+      "file": "file-menu-open.png",
+      "alt": "「ファイル」のメニューの「開く…」",
+      "width": 502,
+      "height": 698,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 251,
+        "height": 349
+      },
+      "marks": {
+        "item": [
+          32,
+          152,
+          403,
+          218
+        ]
+      }
+    },
+    {
+      "name": "file-menu-save",
+      "file": "file-menu-save.png",
+      "alt": "「ファイル」のメニューの「保存」と「名前を付けて保存…」",
+      "width": 502,
+      "height": 698,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 251,
+        "height": 349
+      },
+      "marks": {
+        "item": [
+          32,
+          235,
+          403,
+          301
+        ]
+      }
+    },
+    {
+      "name": "file-menu-export",
+      "file": "file-menu-export.png",
+      "alt": "「ファイル」のメニューの「HTML としてエクスポート…」",
+      "width": 502,
+      "height": 698,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 251,
+        "height": 349
+      },
+      "marks": {
+        "item": [
+          32,
+          384,
+          403,
+          492
+        ]
+      }
+    },
+    {
+      "name": "file-menu-import",
+      "file": "file-menu-import.png",
+      "alt": "「ファイル」のメニューの「展開したフォルダーから取り込む…」",
+      "width": 502,
+      "height": 698,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 251,
+        "height": 349
+      },
+      "marks": {
+        "item": [
+          32,
+          492,
+          403,
+          599
+        ]
+      }
+    },
+    {
+      "name": "ui-drawer",
+      "file": "ui-drawer.jpg",
+      "alt": "下の引き出しの「素材」を開いたところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "assets": [
+          23,
+          798,
+          184,
+          857
+        ],
+        "map": [
+          191,
+          799,
+          375,
+          856
+        ],
+        "checkTab": [
+          383,
+          799,
+          490,
+          856
+        ],
+        "close": [
+          2168,
+          804,
+          2218,
+          851
+        ]
+      }
+    },
+    {
+      "name": "assets-drawer",
+      "file": "assets-drawer.png",
+      "alt": "下の「素材」。画像の一覧と、「画像を追加」",
+      "width": 2240,
+      "height": 664,
+      "clip": {
+        "x": 0,
+        "y": 388,
+        "width": 1120,
+        "height": 332
+      },
+      "marks": {
+        "add": [
+          23,
+          108,
+          182,
+          158
+        ]
+      }
+    },
+    {
+      "name": "asset-form",
+      "file": "asset-form.png",
+      "alt": "素材を選んだときのインスペクター。「代替テキスト」",
+      "width": 612,
+      "height": 728,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 364
+      },
+      "marks": {
+        "alt": [
+          37,
+          331,
+          590,
+          395
+        ]
+      }
+    },
+    {
+      "name": "asset-mask-button",
+      "file": "asset-mask-button.png",
+      "alt": "素材を選んだときのインスペクター。「マスク（塗りつぶし）」",
+      "width": 612,
+      "height": 718,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 359
+      },
+      "marks": {
+        "mask": [
+          286,
+          491,
+          576,
+          541
+        ]
+      }
+    },
+    {
+      "name": "asset-remove",
+      "file": "asset-remove.png",
+      "alt": "素材を選んだときのインスペクター。「この素材を削除」",
+      "width": 612,
+      "height": 718,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 359
+      },
+      "marks": {
+        "remove": [
+          37,
+          643,
+          590,
+          692
+        ]
+      }
+    },
+    {
+      "name": "mask-dialog",
+      "file": "mask-dialog.png",
+      "alt": "マスクの画面。隠したい場所を囲んだところ",
+      "width": 2024,
+      "height": 1228,
+      "clip": {
+        "x": 54,
+        "y": 53,
+        "width": 1012,
+        "height": 614
+      },
+      "marks": {
+        "apply": [
+          1906,
+          1140,
+          1988,
+          1190
+        ]
+      }
+    },
+    {
+      "name": "topic-add",
+      "file": "topic-add.png",
+      "alt": "構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」",
+      "width": 522,
+      "height": 1304,
+      "clip": {
+        "x": 0,
+        "y": 37,
+        "width": 261,
+        "height": 652
+      },
+      "marks": {
+        "add": [
+          23,
+          1175,
+          486,
+          1233
+        ]
+      }
+    },
+    {
+      "name": "topic-move",
+      "file": "topic-move.png",
+      "alt": "構成ツリーの、選んだ Topic の行の「↑」「↓」",
+      "width": 522,
+      "height": 1304,
+      "clip": {
+        "x": 0,
+        "y": 37,
+        "width": 261,
+        "height": 652
+      },
+      "marks": {
+        "row": [
+          23,
+          531,
+          486,
+          588
+        ]
+      }
+    },
+    {
+      "name": "topic-inspector",
+      "file": "topic-inspector.png",
+      "alt": "Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」",
+      "width": 612,
+      "height": 972,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 486
+      },
+      "marks": {
+        "title": [
+          37,
+          132,
+          590,
+          196
+        ]
+      }
+    },
+    {
+      "name": "scope-refs",
+      "file": "scope-refs.png",
+      "alt": "手順の Topic の上の「適用範囲」",
+      "width": 1154,
+      "height": 492,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 246
+      },
+      "marks": {
+        "scope": [
+          59,
+          311,
+          1095,
+          467
+        ]
+      }
+    },
+    {
+      "name": "scope-list",
+      "file": "scope-list.png",
+      "alt": "「マニュアル」のインスペクターの「適用範囲（Scope）」",
+      "width": 612,
+      "height": 1304,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 652
+      },
+      "marks": {
+        "scope": [
+          37,
+          939,
+          590,
+          1262
+        ]
+      }
+    },
+    {
+      "name": "proc-editor",
+      "file": "proc-editor.png",
+      "alt": "手順の Topic。番号の付いた行が手順で、文をその場で書く",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "text": [
+          187,
+          1062,
+          1047,
+          1132
+        ]
+      }
+    },
+    {
+      "name": "proc-buttons",
+      "file": "proc-buttons.png",
+      "alt": "選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "buttons": [
+          1059,
+          656,
+          1103,
+          1033
+        ]
+      }
+    },
+    {
+      "name": "proc-expected",
+      "file": "proc-expected.png",
+      "alt": "手順の文の下の「→」の欄と、「注意書きを追加」",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "expected": [
+          224,
+          1142,
+          1047,
+          1203
+        ],
+        "note": [
+          187,
+          1215,
+          384,
+          1250
+        ]
+      }
+    },
+    {
+      "name": "proc-figure",
+      "file": "proc-figure.png",
+      "alt": "手順を選んだときのインスペクター。「図」",
+      "width": 612,
+      "height": 1110,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 555
+      },
+      "marks": {
+        "figure": [
+          37,
+          374,
+          590,
+          432
+        ]
+      }
+    },
+    {
+      "name": "proc-branch",
+      "file": "proc-branch.png",
+      "alt": "手順を選んだときのインスペクター。「分岐（この手順の後の行き先）」",
+      "width": 612,
+      "height": 1110,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 555
+      },
+      "marks": {
+        "branch": [
+          37,
+          611,
+          177,
+          661
+        ]
+      }
+    },
+    {
+      "name": "proc-branch-added",
+      "file": "proc-branch-added.png",
+      "alt": "「＋ 行き先」を押した後。条件と行き先の欄が出る",
+      "width": 612,
+      "height": 1278,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 639
+      },
+      "marks": {
+        "branch": [
+          37,
+          611,
+          590,
+          767
+        ]
+      }
+    },
+    {
+      "name": "desc-editor",
+      "file": "desc-editor.png",
+      "alt": "説明の Topic。見出しの中に、段落と箇条書きが入っている",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {}
+    },
+    {
+      "name": "desc-add",
+      "file": "desc-add.png",
+      "alt": "本文の下の「ブロックを追加:」",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "add": [
+          35,
+          1219,
+          1120,
+          1269
+        ]
+      }
+    },
+    {
+      "name": "desc-table",
+      "file": "desc-table.png",
+      "alt": "表のブロック。「＋ 行」「＋ 列」で行と列を足す",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "buttons": [
+          55,
+          1094,
+          1100,
+          1144
+        ]
+      }
+    },
+    {
+      "name": "desc-figure",
+      "file": "desc-figure.png",
+      "alt": "図のブロック。「図の素材」で画像を選ぶ",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "asset": [
+          55,
+          1002,
+          555,
+          1066
+        ]
+      }
+    },
+    {
+      "name": "ts-question",
+      "file": "ts-question.png",
+      "alt": "困ったときの Topic。「Q.」の欄に問いを書く",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "question": [
+          186,
+          148,
+          1047,
+          214
+        ]
+      }
+    },
+    {
+      "name": "ts-answers",
+      "file": "ts-answers.png",
+      "alt": "問いの下の答え。答えごとに、右のプルダウンで行き先を選ぶ",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "answer": [
+          181,
+          368,
+          1047,
+          434
+        ],
+        "add": [
+          181,
+          511,
+          296,
+          561
+        ]
+      }
+    },
+    {
+      "name": "ts-resolution",
+      "file": "ts-resolution.png",
+      "alt": "問いの無い手順が「対処」になる",
+      "width": 1154,
+      "height": 1304,
+      "clip": {
+        "x": 249,
+        "y": 37,
+        "width": 577,
+        "height": 652
+      },
+      "marks": {
+        "resolution": [
+          145,
+          706,
+          1047,
+          772
+        ]
+      }
+    },
+    {
+      "name": "play-1",
+      "file": "play-1.jpg",
+      "alt": "体験の最初の画面",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "edit": [
+          1714,
+          14,
+          1819,
+          72
+        ],
+        "spot": [
+          1083,
+          341,
+          1540,
+          500
+        ],
+        "hints": [
+          1378,
+          1379,
+          1601,
+          1425
+        ]
+      }
+    },
+    {
+      "name": "play-2",
+      "file": "play-2.jpg",
+      "alt": "ホットスポットを押して、次の画面へ移ったところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "edit": [
+          1714,
+          14,
+          1819,
+          72
+        ],
+        "back": [
+          550,
+          1259,
+          694,
+          1326
+        ],
+        "restart": [
+          724,
+          1259,
+          892,
+          1326
+        ]
+      }
+    },
+    {
+      "name": "new-manual",
+      "file": "new-manual.jpg",
+      "alt": "「新規作成」の直後。Topic の無い、空のマニュアル",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {}
+    },
+    {
+      "name": "tour-start",
+      "file": "tour-start.jpg",
+      "alt": "空のマニュアル",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "add": [
+          304,
+          289,
+          486,
+          338
+        ]
+      }
+    },
+    {
+      "name": "new-manual-info",
+      "file": "new-manual-info.png",
+      "alt": "「マニュアル」のインスペクター。「題名」「言語」「版」「説明」",
+      "width": 612,
+      "height": 1014,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 507
+      },
+      "marks": {
+        "title": [
+          37,
+          177,
+          590,
+          241
+        ]
+      }
+    },
+    {
+      "name": "tour-topic",
+      "file": "tour-topic.jpg",
+      "alt": "「画面の流れ」の Topic を足したところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "add": [
+          76,
+          293,
+          414,
+          342
+        ]
+      }
+    },
+    {
+      "name": "tour-screens",
+      "file": "tour-screens.jpg",
+      "alt": "画像を 3 枚選んだところ。画面が 3 つできる",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "rect": [
+          600,
+          110,
+          663,
+          173
+        ]
+      }
+    },
+    {
+      "name": "tour-drawn",
+      "file": "tour-drawn.jpg",
+      "alt": "「乗換案内から購入」のボタンを矩形で囲み、ラベルを書いたところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "label": [
+          1665,
+          206,
+          2218,
+          270
+        ],
+        "transition": [
+          1665,
+          516,
+          2218,
+          574
+        ]
+      }
+    },
+    {
+      "name": "tour-linked",
+      "file": "tour-linked.jpg",
+      "alt": "遷移先に「STEP2」を選んだところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "transition": [
+          1665,
+          516,
+          2218,
+          574
+        ],
+        "play": [
+          1788,
+          14,
+          1893,
+          72
+        ]
+      }
+    },
+    {
+      "name": "tour-play",
+      "file": "tour-play.jpg",
+      "alt": "「体験」に切り替えたところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "spot": [
+          1083,
+          341,
+          1540,
+          500
+        ]
+      }
+    },
+    {
+      "name": "tour-play-2",
+      "file": "tour-play-2.jpg",
+      "alt": "描いたホットスポットを押して、STEP2 へ移ったところ",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "edit": [
+          1683,
+          14,
+          1788,
+          72
+        ]
+      }
+    },
+    {
+      "name": "tour-save",
+      "file": "tour-save.jpg",
+      "alt": "「ファイル」のメニューの「保存」",
+      "width": 2240,
+      "height": 1440,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 1120,
+        "height": 720
+      },
+      "marks": {
+        "save": [
+          32,
+          235,
+          403,
+          301
+        ]
+      }
+    }
+  ]
+}
