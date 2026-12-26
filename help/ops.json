@@ -45,7 +45,7 @@
     {
       "op": "addAsset",
       "args": {
-        "filename": "assets/topic-add.png",
+        "filename": "assets/topic-add-row.png",
         "alt": "構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」"
       }
     },
@@ -249,7 +249,7 @@
       "op": "addAsset",
       "args": {
         "filename": "assets/proc-buttons.png",
-        "alt": "選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」"
+        "alt": "選んだ手順の行。右に、上から「↑」「↓」「⇥」「⇤」「×」のボタンが並ぶ"
       }
     },
     {
@@ -327,6 +327,13 @@
       "args": {
         "filename": "assets/ts-resolution.png",
         "alt": "問いの無い手順が「対処」になる"
+      }
+    },
+    {
+      "op": "addAsset",
+      "args": {
+        "filename": "assets/topic-add.png",
+        "alt": "構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」"
       }
     },
     {
@@ -2589,7 +2596,22 @@
       "args": {
         "topicId": "topic-13",
         "stepId": "step-52",
-        "expected": "中央に、番号の付いた手順の一覧が出ます。手順がまだ無いときは、「手順を追加」のボタンが出ます。"
+        "expected": "中央に、番号の付いた手順の一覧が出ます。"
+      }
+    },
+    {
+      "op": "addStep",
+      "args": {
+        "topicId": "topic-13",
+        "text": "最初の手順は、一覧の下の「手順を追加」を押して作ります。"
+      }
+    },
+    {
+      "op": "updateStep",
+      "args": {
+        "topicId": "topic-13",
+        "stepId": "step-53",
+        "expected": "空の手順が 1 つでき、文を書けるようになります。"
       }
     },
     {
@@ -2603,7 +2625,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-13",
-        "stepId": "step-53",
+        "stepId": "step-54",
         "assetId": "asset-34"
       }
     },
@@ -2613,7 +2635,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-13",
-          "stepId": "step-53"
+          "stepId": "step-54"
         },
         "level": "note",
         "text": "1 つの手順には、1 つの操作を書きます。操作が 2 つあるときは、手順を 2 つに分けます。"
@@ -2630,7 +2652,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-13",
-        "stepId": "step-54",
+        "stepId": "step-55",
         "expected": "すぐ下に次の手順ができ、続けて文を書けます。"
       }
     },
@@ -2654,7 +2676,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-13",
-          "stepId": "step-56"
+          "stepId": "step-57"
         },
         "level": "caution",
         "text": "子の手順を持つ手順を消すと、子の手順も消えます。間違えて消したときは、上の帯の「元に戻す」（↶）で戻せます。"
@@ -2685,15 +2707,15 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-14",
-        "stepId": "step-57",
-        "expected": "行の右に、「↑」「↓」「一段深く」「一段浅く」「×」のボタンが出ます。"
+        "stepId": "step-58",
+        "expected": "行の右に、上から「↑」「↓」「⇥」（一段深く）「⇤」（一段浅く）「×」のボタンが出ます。"
       }
     },
     {
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-14",
-        "stepId": "step-57",
+        "stepId": "step-58",
         "assetId": "asset-35"
       }
     },
@@ -2701,14 +2723,14 @@
       "op": "addStep",
       "args": {
         "topicId": "topic-14",
-        "text": "直前の手順の子にするときは、Tab キーを押すか、「一段深く」を押します。"
+        "text": "直前の手順の子にするときは、Tab キーを押すか、「⇥」を押します。"
       }
     },
     {
       "op": "updateStep",
       "args": {
         "topicId": "topic-14",
-        "stepId": "step-58",
+        "stepId": "step-59",
         "expected": "番号が「1.1」のようになり、直前の手順の中の細かい手順になります。"
       }
     },
@@ -2716,7 +2738,7 @@
       "op": "addStep",
       "args": {
         "topicId": "topic-14",
-        "text": "元の段に戻すときは、Shift キーを押しながら Tab キーを押すか、「一段浅く」を押します。"
+        "text": "元の段に戻すときは、Shift キーを押しながら Tab キーを押すか、「⇤」を押します。"
       }
     },
     {
@@ -2730,7 +2752,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-14",
-        "stepId": "step-60",
+        "stepId": "step-61",
         "expected": "同じ段の中で、手順が 1 つ上か下へ動きます。子の手順は、一緒に動きます。"
       }
     },
@@ -2759,7 +2781,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-15",
-        "stepId": "step-61",
+        "stepId": "step-62",
         "expected": "読み手には、手順の文の下に「→」に続けて出ます。読み手は、正しく操作できたかを確かめられます。"
       }
     },
@@ -2767,7 +2789,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-15",
-        "stepId": "step-61",
+        "stepId": "step-62",
         "assetId": "asset-36"
       }
     },
@@ -2777,7 +2799,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-15",
-          "stepId": "step-61"
+          "stepId": "step-62"
         },
         "level": "note",
         "text": "例: 「カチッと音がして鍵が外れる。」"
@@ -2794,7 +2816,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-15",
-        "stepId": "step-62",
+        "stepId": "step-63",
         "expected": "注意書きの行ができます。"
       }
     },
@@ -2810,7 +2832,7 @@
       "args": {
         "topicId": "topic-15",
         "text": "「警告」は、人がけがをするおそれがあるときに使います。",
-        "parentStepId": "step-63"
+        "parentStepId": "step-64"
       }
     },
     {
@@ -2818,7 +2840,7 @@
       "args": {
         "topicId": "topic-15",
         "text": "「注意」は、機械や物が壊れるおそれがあるときに使います。",
-        "parentStepId": "step-63"
+        "parentStepId": "step-64"
       }
     },
     {
@@ -2826,7 +2848,7 @@
       "args": {
         "topicId": "topic-15",
         "text": "「備考」は、知っておくと役に立つ補足に使います。",
-        "parentStepId": "step-63"
+        "parentStepId": "step-64"
       }
     },
     {
@@ -2861,7 +2883,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-16",
-        "stepId": "step-68",
+        "stepId": "step-69",
         "expected": "足し方は、「素材を管理する」にあります。"
       }
     },
@@ -2876,7 +2898,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-16",
-        "stepId": "step-69",
+        "stepId": "step-70",
         "expected": "右のインスペクターに「手順」の欄が出ます。"
       }
     },
@@ -2891,7 +2913,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-16",
-        "stepId": "step-70",
+        "stepId": "step-71",
         "expected": "手順の文の下に、図が小さく出ます。1 つの手順に、図をいくつでも付けられます。"
       }
     },
@@ -2899,7 +2921,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-16",
-        "stepId": "step-70",
+        "stepId": "step-71",
         "assetId": "asset-37"
       }
     },
@@ -2908,7 +2930,7 @@
       "args": {
         "topicId": "topic-16",
         "text": "下の「素材」を開き、素材のカードを手順の行までドラッグしても付けられます。",
-        "parentStepId": "step-70"
+        "parentStepId": "step-71"
       }
     },
     {
@@ -2922,7 +2944,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-16",
-        "stepId": "step-72",
+        "stepId": "step-73",
         "expected": "手順から図が外れます。素材は残ります。"
       }
     },
@@ -2958,7 +2980,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-17",
-        "stepId": "step-74",
+        "stepId": "step-75",
         "expected": "条件と行き先の欄が 1 組できます。"
       }
     },
@@ -2966,7 +2988,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-17",
-        "stepId": "step-74",
+        "stepId": "step-75",
         "assetId": "asset-38"
       }
     },
@@ -2974,7 +2996,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-17",
-        "stepId": "step-74",
+        "stepId": "step-75",
         "assetId": "asset-39"
       }
     },
@@ -2991,7 +3013,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-17",
-          "stepId": "step-75"
+          "stepId": "step-76"
         },
         "level": "note",
         "text": "例: 条件「汚れがひどいとき」、行き先「手順 5」。"
@@ -3010,7 +3032,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-17",
-          "stepId": "step-76"
+          "stepId": "step-77"
         },
         "level": "note",
         "text": "条件を書かない行き先は、「それ以外」として最後に出ます。"
@@ -3022,7 +3044,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-17",
-          "stepId": "step-76"
+          "stepId": "step-77"
         },
         "level": "note",
         "text": "分岐を付けていない手順の後は、次の手順へ進みます。"
@@ -3053,7 +3075,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-18",
-        "stepId": "step-77",
+        "stepId": "step-78",
         "expected": "中央に本文が出ます。本文の下に「ブロックを追加:」のボタンが並びます。"
       }
     },
@@ -3061,7 +3083,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-18",
-        "stepId": "step-77",
+        "stepId": "step-78",
         "assetId": "asset-40"
       }
     },
@@ -3076,7 +3098,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-18",
-        "stepId": "step-78",
+        "stepId": "step-79",
         "expected": "見出しのブロックができます。見出しの中に、段落や箇条書きを入れられます。"
       }
     },
@@ -3091,7 +3113,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-18",
-        "stepId": "step-79",
+        "stepId": "step-80",
         "assetId": "asset-41"
       }
     },
@@ -3107,7 +3129,7 @@
       "args": {
         "topicId": "topic-18",
         "text": "「番号付き」にチェックを入れると、番号の付いた箇条書きになります。",
-        "parentStepId": "step-80"
+        "parentStepId": "step-81"
       }
     },
     {
@@ -3123,7 +3145,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-18",
-          "stepId": "step-82"
+          "stepId": "step-83"
         },
         "level": "caution",
         "text": "見出しを消すと、その中の段落や箇条書きも消えます。"
@@ -3154,7 +3176,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-19",
-        "stepId": "step-83",
+        "stepId": "step-84",
         "expected": "表のブロックができます。"
       }
     },
@@ -3169,7 +3191,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-19",
-        "stepId": "step-84",
+        "stepId": "step-85",
         "expected": "先頭の行が、表の見出しになります。"
       }
     },
@@ -3177,7 +3199,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-19",
-        "stepId": "step-84",
+        "stepId": "step-85",
         "assetId": "asset-42"
       }
     },
@@ -3220,7 +3242,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-20",
-        "stepId": "step-87",
+        "stepId": "step-88",
         "expected": "図のブロックができます。"
       }
     },
@@ -3235,7 +3257,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-20",
-        "stepId": "step-88",
+        "stepId": "step-89",
         "expected": "ブロックに画像が出ます。"
       }
     },
@@ -3243,7 +3265,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-20",
-        "stepId": "step-88",
+        "stepId": "step-89",
         "assetId": "asset-43"
       }
     },
@@ -3252,7 +3274,7 @@
       "args": {
         "topicId": "topic-20",
         "text": "下の「素材」のカードか、画像のファイルを、図のブロックにドロップしても選べます。",
-        "parentStepId": "step-88"
+        "parentStepId": "step-89"
       }
     },
     {
@@ -3266,7 +3288,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-20",
-        "stepId": "step-90",
+        "stepId": "step-91",
         "expected": "読み手には、図の下に題が出ます。"
       }
     },
@@ -3281,7 +3303,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-20",
-        "stepId": "step-91",
+        "stepId": "step-92",
         "expected": "種類は「警告」「注意」「備考」の 3 つです。使い分けは、「期待される結果と注意を書く」にあります。"
       }
     },
@@ -3310,8 +3332,15 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-21",
-        "stepId": "step-92",
-        "expected": "中央に、問いと対処の一覧が出ます。まだ無いときは、「問いを追加」のボタンが出ます。"
+        "stepId": "step-93",
+        "expected": "中央に、問いと対処の一覧が出ます。"
+      }
+    },
+    {
+      "op": "addStep",
+      "args": {
+        "topicId": "topic-21",
+        "text": "最初の問いは、一覧の下の「問いを追加」を押して作ります。"
       }
     },
     {
@@ -3325,7 +3354,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-21",
-        "stepId": "step-93",
+        "stepId": "step-95",
         "assetId": "asset-44"
       }
     },
@@ -3335,7 +3364,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-21",
-          "stepId": "step-93"
+          "stepId": "step-95"
         },
         "level": "note",
         "text": "問いは、「はい」「いいえ」のように、読み手が迷わず答えられる形で書きます。例: 「用紙はありますか。」"
@@ -3352,7 +3381,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-21",
-        "stepId": "step-94",
+        "stepId": "step-96",
         "expected": "答えの行ができます。答えの数だけ、繰り返します。"
       }
     },
@@ -3360,7 +3389,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-21",
-        "stepId": "step-94",
+        "stepId": "step-96",
         "assetId": "asset-45"
       }
     },
@@ -3403,7 +3432,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-22",
-        "stepId": "step-97",
+        "stepId": "step-99",
         "expected": "問いの無い手順は「対処」になります。読み手がここに着くと、問答が終わります。"
       }
     },
@@ -3411,7 +3440,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-22",
-        "stepId": "step-97",
+        "stepId": "step-99",
         "assetId": "asset-46"
       }
     },
@@ -3426,7 +3455,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-22",
-        "stepId": "step-98",
+        "stepId": "step-100",
         "expected": "行き先には、次の問いか、対処を選びます。"
       }
     },
@@ -3434,7 +3463,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-22",
-        "stepId": "step-98",
+        "stepId": "step-100",
         "assetId": "asset-45"
       }
     },
@@ -3449,7 +3478,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-22",
-        "stepId": "step-99",
+        "stepId": "step-101",
         "expected": "付け方は、「期待される結果と注意を書く」と「手順に図を付ける」にあります。"
       }
     },
@@ -3485,46 +3514,8 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-23",
-        "stepId": "step-101",
-        "expected": "種類の選び方は、「Topic の 4 つの種類」にあります。"
-      }
-    },
-    {
-      "op": "addStepAsset",
-      "args": {
-        "topicId": "topic-23",
-        "stepId": "step-101",
-        "assetId": "asset-6"
-      }
-    },
-    {
-      "op": "addStep",
-      "args": {
-        "topicId": "topic-23",
-        "text": "「Topic を追加」を押します。"
-      }
-    },
-    {
-      "op": "updateStep",
-      "args": {
-        "topicId": "topic-23",
-        "stepId": "step-102",
-        "expected": "構成ツリーの末尾に Topic ができ、右のインスペクターに Topic の欄が出ます。"
-      }
-    },
-    {
-      "op": "addStep",
-      "args": {
-        "topicId": "topic-23",
-        "text": "インスペクターの「題名」と「概要」を書きます。"
-      }
-    },
-    {
-      "op": "updateStep",
-      "args": {
-        "topicId": "topic-23",
         "stepId": "step-103",
-        "expected": "題名は読み手の目次に、概要は Topic の先頭に出ます。"
+        "expected": "種類の選び方は、「Topic の 4 つの種類」にあります。"
       }
     },
     {
@@ -3539,7 +3530,7 @@
       "op": "addStep",
       "args": {
         "topicId": "topic-23",
-        "text": "順を入れ替えるときは、構成ツリーで Topic を選び、その行の「↑」か「↓」を押します。"
+        "text": "「Topic を追加」を押します。"
       }
     },
     {
@@ -3547,6 +3538,44 @@
       "args": {
         "topicId": "topic-23",
         "stepId": "step-104",
+        "expected": "構成ツリーの末尾に Topic ができ、右のインスペクターに Topic の欄が出ます。"
+      }
+    },
+    {
+      "op": "addStep",
+      "args": {
+        "topicId": "topic-23",
+        "text": "インスペクターの「題名」と「概要」を書きます。"
+      }
+    },
+    {
+      "op": "updateStep",
+      "args": {
+        "topicId": "topic-23",
+        "stepId": "step-105",
+        "expected": "題名は読み手の目次に、概要は Topic の先頭に出ます。"
+      }
+    },
+    {
+      "op": "addStepAsset",
+      "args": {
+        "topicId": "topic-23",
+        "stepId": "step-105",
+        "assetId": "asset-48"
+      }
+    },
+    {
+      "op": "addStep",
+      "args": {
+        "topicId": "topic-23",
+        "text": "順を入れ替えるときは、構成ツリーで Topic を選び、その行の「↑」か「↓」を押します。"
+      }
+    },
+    {
+      "op": "updateStep",
+      "args": {
+        "topicId": "topic-23",
+        "stepId": "step-106",
         "expected": "構成ツリーの順が、読み手の目次の順になります。"
       }
     },
@@ -3554,8 +3583,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-23",
-        "stepId": "step-104",
-        "assetId": "asset-48"
+        "stepId": "step-106",
+        "assetId": "asset-49"
       }
     },
     {
@@ -3571,7 +3600,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-23",
-          "stepId": "step-105"
+          "stepId": "step-107"
         },
         "level": "caution",
         "text": "Topic を削除すると、その中の画面、手順、本文も消えます。間違えて削除したときは、上の帯の「元に戻す」（↶）で戻せます。"
@@ -3602,7 +3631,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-24",
-        "stepId": "step-106",
+        "stepId": "step-108",
         "expected": "右のインスペクターの下のほうに、「適用範囲（Scope）」が出ます。"
       }
     },
@@ -3617,8 +3646,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-24",
-        "stepId": "step-107",
-        "assetId": "asset-49"
+        "stepId": "step-109",
+        "assetId": "asset-50"
       }
     },
     {
@@ -3627,7 +3656,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-24",
-          "stepId": "step-107"
+          "stepId": "step-109"
         },
         "level": "note",
         "text": "例: 表示する文「MV-50」、属性名「model」、値「MV-50」。値が 2 つ以上あるときは、コンマで区切ります。"
@@ -3644,7 +3673,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-24",
-        "stepId": "step-108",
+        "stepId": "step-110",
         "expected": "チェックを入れたものは、その適用範囲の内容になります。チェックを入れないものは、すべての範囲に当てはまります。"
       }
     },
@@ -3652,8 +3681,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-24",
-        "stepId": "step-108",
-        "assetId": "asset-50"
+        "stepId": "step-110",
+        "assetId": "asset-51"
       }
     },
     {
@@ -3676,7 +3705,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-24",
-          "stepId": "step-110"
+          "stepId": "step-112"
         },
         "level": "note",
         "text": "消した適用範囲は、チェックを入れていた Topic や手順からも外れます。"
@@ -3707,7 +3736,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-111",
+        "stepId": "step-113",
         "expected": "画像の一覧が出ます。カードには、使っている画面や手順の数が出ます。"
       }
     },
@@ -3715,8 +3744,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-111",
-        "assetId": "asset-51"
+        "stepId": "step-113",
+        "assetId": "asset-52"
       }
     },
     {
@@ -3730,8 +3759,16 @@
       "op": "addStep",
       "args": {
         "topicId": "topic-25",
+        "text": "フォルダーの中の画像をまとめて足すときは、「フォルダーから追加」を押します。",
+        "parentStepId": "step-114"
+      }
+    },
+    {
+      "op": "addStep",
+      "args": {
+        "topicId": "topic-25",
         "text": "画像のファイルを、素材の一覧にドロップしても足せます。",
-        "parentStepId": "step-112"
+        "parentStepId": "step-114"
       }
     },
     {
@@ -3739,7 +3776,7 @@
       "args": {
         "topicId": "topic-25",
         "text": "スクリーンショットをコピーしてあるときは、Ctrl+V（Mac は ⌘+V）で貼り付けても足せます。画面の流れの Topic を編集しているときは、貼り付けた画像は新しい画面になります。",
-        "parentStepId": "step-112"
+        "parentStepId": "step-114"
       }
     },
     {
@@ -3753,7 +3790,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-115",
+        "stepId": "step-118",
         "expected": "代替テキストは、画像を見られない読み手のための、画像の説明です。"
       }
     },
@@ -3761,8 +3798,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-115",
-        "assetId": "asset-52"
+        "stepId": "step-118",
+        "assetId": "asset-53"
       }
     },
     {
@@ -3776,7 +3813,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-116",
+        "stepId": "step-119",
         "expected": "ファイル名が素材と同じ画像が、割り当てられます。"
       }
     },
@@ -3791,8 +3828,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-25",
-        "stepId": "step-117",
-        "assetId": "asset-53"
+        "stepId": "step-120",
+        "assetId": "asset-54"
       }
     },
     {
@@ -3801,7 +3838,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-25",
-          "stepId": "step-117"
+          "stepId": "step-120"
         },
         "level": "caution",
         "text": "画面や手順が使っている素材を削除すると、その画面や手順は画像が見つからない状態になり、下の「検査」に出ます。"
@@ -3813,7 +3850,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-25",
-          "stepId": "step-117"
+          "stepId": "step-120"
         },
         "level": "note",
         "text": "どこからも使われていない素材があるときは、「使われていない素材を整理」でまとめて削除できます。"
@@ -3851,7 +3888,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-26",
-        "stepId": "step-119",
+        "stepId": "step-122",
         "expected": "マスクの画面が開き、画像が大きく出ます。"
       }
     },
@@ -3859,8 +3896,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-26",
-        "stepId": "step-119",
-        "assetId": "asset-54"
+        "stepId": "step-122",
+        "assetId": "asset-55"
       }
     },
     {
@@ -3874,7 +3911,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-26",
-        "stepId": "step-120",
+        "stepId": "step-123",
         "expected": "囲んだ場所が黒くなります。何か所でも囲めます。"
       }
     },
@@ -3882,8 +3919,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-26",
-        "stepId": "step-120",
-        "assetId": "asset-55"
+        "stepId": "step-123",
+        "assetId": "asset-56"
       }
     },
     {
@@ -3891,7 +3928,7 @@
       "args": {
         "topicId": "topic-26",
         "text": "囲み直すときは、「1 つ戻す」か「すべて消す」を押します。",
-        "parentStepId": "step-120"
+        "parentStepId": "step-123"
       }
     },
     {
@@ -3905,7 +3942,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-26",
-        "stepId": "step-122",
+        "stepId": "step-125",
         "expected": "素材の画像が、塗りつぶした画像に置き換わります。"
       }
     },
@@ -3915,7 +3952,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-26",
-          "stepId": "step-122"
+          "stepId": "step-125"
         },
         "level": "caution",
         "text": "置き換えると、元の画像は残りません。元の画像が要るときは、先に画像のファイルを別の場所に残しておいてください。"
@@ -3946,7 +3983,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-27",
-        "stepId": "step-123",
+        "stepId": "step-126",
         "expected": "エラーと警告が、Topic ごとに並びます。問題が無いときは「問題はありません」と出ます。"
       }
     },
@@ -3954,8 +3991,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-27",
-        "stepId": "step-123",
-        "assetId": "asset-56"
+        "stepId": "step-126",
+        "assetId": "asset-57"
       }
     },
     {
@@ -3969,7 +4006,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-27",
-        "stepId": "step-124",
+        "stepId": "step-127",
         "expected": "その Topic、画面、手順が選ばれます。"
       }
     },
@@ -3978,7 +4015,7 @@
       "args": {
         "topicId": "topic-27",
         "text": "画面の流れの問題は、「地図で見る」を押すと、遷移の地図でその画面が分かります。",
-        "parentStepId": "step-124"
+        "parentStepId": "step-127"
       }
     },
     {
@@ -3992,24 +4029,24 @@
       "op": "addStep",
       "args": {
         "topicId": "topic-27",
-        "text": "「開始画面から到達できません」は、ほかの画面のホットスポットの遷移先に、その画面を選びます。",
-        "parentStepId": "step-126"
+        "text": "文が「開始画面…から到達できません。」で終わる行は、ほかの画面のホットスポットの遷移先に、その画面を選びます。",
+        "parentStepId": "step-129"
       }
     },
     {
       "op": "addStep",
       "args": {
         "topicId": "topic-27",
-        "text": "「遷移先の画面・手順が見つかりません」は、ホットスポットの遷移先を選び直します。まとめて外すときは、「参照が切れた遷移をすべて外す」を押します。",
-        "parentStepId": "step-126"
+        "text": "文が「画面・手順が見つかりません。」で終わる行は、ホットスポットの遷移先を選び直します。まとめて外すときは、「参照が切れた遷移をすべて外す」を押します。",
+        "parentStepId": "step-129"
       }
     },
     {
       "op": "addStep",
       "args": {
         "topicId": "topic-27",
-        "text": "「どこからも使われていません」は、その素材を画面や手順で使うか、削除します。",
-        "parentStepId": "step-126"
+        "text": "文が「どこからも使われていません。」で終わる行は、その素材を画面や手順で使うか、削除します。",
+        "parentStepId": "step-129"
       }
     },
     {
@@ -4025,7 +4062,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-27",
-          "stepId": "step-130"
+          "stepId": "step-133"
         },
         "level": "note",
         "text": "エラーが残っていても、保存はできます。保存したときに、エラーの件数が知らされます。"
@@ -4129,7 +4166,7 @@
       "op": "addScreen",
       "args": {
         "topicId": "topic-28",
-        "assetId": "asset-57",
+        "assetId": "asset-58",
         "caption": "次の画面"
       }
     },
@@ -4268,8 +4305,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-29",
-        "stepId": "step-131",
-        "assetId": "asset-58"
+        "stepId": "step-134",
+        "assetId": "asset-59"
       }
     },
     {
@@ -4277,7 +4314,7 @@
       "args": {
         "topicId": "topic-29",
         "text": "初めて保存するときは、保存する場所と名前を選びます。",
-        "parentStepId": "step-131"
+        "parentStepId": "step-134"
       }
     },
     {
@@ -4285,7 +4322,7 @@
       "args": {
         "topicId": "topic-29",
         "text": "2 回目からは、同じファイルに上書きします。",
-        "parentStepId": "step-131"
+        "parentStepId": "step-134"
       }
     },
     {
@@ -4293,7 +4330,7 @@
       "args": {
         "topicId": "topic-29",
         "text": "保存する場所を選べないブラウザーでは、ファイルがダウンロードされます。",
-        "parentStepId": "step-131"
+        "parentStepId": "step-134"
       }
     },
     {
@@ -4307,7 +4344,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-29",
-        "stepId": "step-135",
+        "stepId": "step-138",
         "expected": "ファイルには、マニュアルの内容と、使っている画像が入ります。"
       }
     },
@@ -4317,7 +4354,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-29",
-          "stepId": "step-135"
+          "stepId": "step-138"
         },
         "level": "note",
         "text": "検査にエラーがあるときは、保存の後にエラーの件数が知らされます。保存はできています。"
@@ -4329,7 +4366,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-29",
-          "stepId": "step-135"
+          "stepId": "step-138"
         },
         "level": "caution",
         "text": "画像の無い素材があるときは、その画像はファイルに入りません。下の「素材」で画像を割り当ててから、保存し直してください。"
@@ -4367,8 +4404,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-30",
-        "stepId": "step-137",
-        "assetId": "asset-59"
+        "stepId": "step-140",
+        "assetId": "asset-60"
       }
     },
     {
@@ -4377,7 +4414,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-30",
-          "stepId": "step-137"
+          "stepId": "step-140"
         },
         "level": "caution",
         "text": "いま開いているマニュアルは、開いたファイルに置き換わります。保存していない変更があるときは、先に「保存」を押してください。"
@@ -4394,7 +4431,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-30",
-        "stepId": "step-138",
+        "stepId": "step-141",
         "expected": "マニュアルが開き、構成ツリーに Topic が並びます。"
       }
     },
@@ -4410,7 +4447,7 @@
       "args": {
         "topicId": "topic-30",
         "text": "「マニュアルのファイル（.emanual）ではない」と出たときは、選んだファイルが違います。",
-        "parentStepId": "step-139"
+        "parentStepId": "step-142"
       }
     },
     {
@@ -4418,7 +4455,7 @@
       "args": {
         "topicId": "topic-30",
         "text": "「manual.json と assets/ 以外のものが入っている」と出たときは、ファイルを展開し、「展開したフォルダーから取り込む」で読み込みます。",
-        "parentStepId": "step-139"
+        "parentStepId": "step-142"
       }
     },
     {
@@ -4446,7 +4483,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-31",
-        "stepId": "step-142",
+        "stepId": "step-145",
         "expected": "manual.json と、画像の入った assets フォルダーができます。"
       }
     },
@@ -4468,7 +4505,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-31",
-        "stepId": "step-144",
+        "stepId": "step-147",
         "expected": "フォルダーの内容が、マニュアルとして開きます。"
       }
     },
@@ -4476,8 +4513,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-31",
-        "stepId": "step-144",
-        "assetId": "asset-60"
+        "stepId": "step-147",
+        "assetId": "asset-61"
       }
     },
     {
@@ -4486,7 +4523,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-31",
-          "stepId": "step-144"
+          "stepId": "step-147"
         },
         "level": "note",
         "text": "読み込むだけで、フォルダーには書き戻しません。"
@@ -4498,7 +4535,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-31",
-          "stepId": "step-144"
+          "stepId": "step-147"
         },
         "level": "note",
         "text": "画像が assets フォルダーの外にあっても読み込みます。保存するときに、assets の中にそろえます。"
@@ -4522,7 +4559,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-31",
-        "stepId": "step-146",
+        "stepId": "step-149",
         "expected": "1 つのマニュアルのファイル（.emanual）になります。"
       }
     },
@@ -4551,8 +4588,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-32",
-        "stepId": "step-147",
-        "assetId": "asset-61"
+        "stepId": "step-150",
+        "assetId": "asset-62"
       }
     },
     {
@@ -4566,8 +4603,20 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-32",
-        "stepId": "step-148",
+        "stepId": "step-151",
         "expected": "1 つの HTML のファイルができます。マニュアルの内容、画像、表示するための部品が、すべて入っています。"
+      }
+    },
+    {
+      "op": "addAdmonition",
+      "args": {
+        "owner": {
+          "kind": "step",
+          "topicId": "topic-32",
+          "stepId": "step-151"
+        },
+        "level": "note",
+        "text": "保存する場所を選べないブラウザーでは、HTML のファイルがダウンロードされます。"
       }
     },
     {
@@ -4581,7 +4630,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-32",
-        "stepId": "step-149",
+        "stepId": "step-152",
         "expected": "受け取った人は、ブラウザーで開くだけで見られます。Editor は要りません。"
       }
     },
@@ -4591,7 +4640,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-32",
-          "stepId": "step-149"
+          "stepId": "step-152"
         },
         "level": "note",
         "text": "HTML は、見るためのものです。編集してもらうときは、マニュアルのファイル（.emanual）を渡します。"
@@ -4603,7 +4652,7 @@
         "owner": {
           "kind": "step",
           "topicId": "topic-32",
-          "stepId": "step-149"
+          "stepId": "step-152"
         },
         "level": "caution",
         "text": "画像の無い素材があるときは、その画像は HTML に入りません。"
@@ -4852,7 +4901,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-150",
+        "stepId": "step-153",
         "question": "画面や素材に、画像が出ず「画像なし」と出ていますか。"
       }
     },
@@ -4867,7 +4916,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-151",
+        "stepId": "step-154",
         "question": "体験でホットスポットを押しても、次の画面へ進みませんか。"
       }
     },
@@ -4882,7 +4931,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-152",
+        "stepId": "step-155",
         "question": "上の帯に「問題 1 件」のような表示が出ていますか。"
       }
     },
@@ -4897,7 +4946,7 @@
       "op": "updateStep",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-153",
+        "stepId": "step-156",
         "question": "マニュアルのファイルを開けませんか。"
       }
     },
@@ -4912,8 +4961,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-154",
-        "assetId": "asset-51"
+        "stepId": "step-157",
+        "assetId": "asset-52"
       }
     },
     {
@@ -4927,7 +4976,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-155",
+        "stepId": "step-158",
         "assetId": "asset-27"
       }
     },
@@ -4935,7 +4984,7 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-155",
+        "stepId": "step-158",
         "assetId": "asset-33"
       }
     },
@@ -4950,8 +4999,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-156",
-        "assetId": "asset-56"
+        "stepId": "step-159",
+        "assetId": "asset-57"
       }
     },
     {
@@ -4965,8 +5014,8 @@
       "op": "addStepAsset",
       "args": {
         "topicId": "topic-34",
-        "stepId": "step-157",
-        "assetId": "asset-60"
+        "stepId": "step-160",
+        "assetId": "asset-61"
       }
     },
     {
@@ -4974,60 +5023,6 @@
       "args": {
         "topicId": "topic-34",
         "text": "「画面の見かた」で画面のどこに何があるかを確かめ、目次から、行いたい操作の Topic を開いてください。"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-150",
-        "text": "はい",
-        "to": "step-154"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-150",
-        "text": "いいえ",
-        "to": "step-151"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-151",
-        "text": "はい",
-        "to": "step-155"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-151",
-        "text": "いいえ",
-        "to": "step-152"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-152",
-        "text": "はい",
-        "to": "step-156"
-      }
-    },
-    {
-      "op": "addAnswer",
-      "args": {
-        "topicId": "topic-34",
-        "stepId": "step-152",
-        "text": "いいえ",
-        "to": "step-153"
       }
     },
     {
@@ -5045,7 +5040,61 @@
         "topicId": "topic-34",
         "stepId": "step-153",
         "text": "いいえ",
+        "to": "step-154"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-154",
+        "text": "はい",
         "to": "step-158"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-154",
+        "text": "いいえ",
+        "to": "step-155"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-155",
+        "text": "はい",
+        "to": "step-159"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-155",
+        "text": "いいえ",
+        "to": "step-156"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-156",
+        "text": "はい",
+        "to": "step-160"
+      }
+    },
+    {
+      "op": "addAnswer",
+      "args": {
+        "topicId": "topic-34",
+        "stepId": "step-156",
+        "text": "いいえ",
+        "to": "step-161"
       }
     }
   ]

@@ -769,6 +769,20 @@
       }
     },
     {
+      "name": "topic-add-row",
+      "file": "topic-add-row.png",
+      "alt": "構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」",
+      "width": 510,
+      "height": 108,
+      "clip": {
+        "x": 0,
+        "y": 612,
+        "width": 255,
+        "height": 54
+      },
+      "marks": {}
+    },
+    {
       "name": "topic-move",
       "file": "topic-move.png",
       "alt": "構成ツリーの、選んだ Topic の行の「↑」「↓」",
@@ -876,21 +890,21 @@
     {
       "name": "proc-buttons",
       "file": "proc-buttons.png",
-      "alt": "選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」",
-      "width": 1154,
-      "height": 1304,
+      "alt": "選んだ手順の行。右に、上から「↑」「↓」「⇥」「⇤」「×」のボタンが並ぶ",
+      "width": 1122,
+      "height": 260,
       "clip": {
-        "x": 249,
-        "y": 37,
-        "width": 577,
-        "height": 652
+        "x": 257,
+        "y": 551,
+        "width": 561,
+        "height": 130
       },
       "marks": {
         "buttons": [
-          1059,
-          656,
-          1103,
-          1033
+          1043,
+          34,
+          1087,
+          225
         ]
       }
     },

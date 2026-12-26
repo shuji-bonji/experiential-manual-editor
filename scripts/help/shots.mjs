@@ -330,6 +330,7 @@ try {
     area: tree,
     marks: { add: tid('add-topic').locator('xpath=..') }
   });
+  await shot('topic-add-row', '構成ツリーの下の、Topic の種類のプルダウンと「Topic を追加」', { area: tid('add-topic').locator('xpath=..'), pad: 12 });
   await shot('topic-move', '構成ツリーの、選んだ Topic の行の「↑」「↓」', { area: tree, marks: { row: tid('tree-topic').nth(2).locator('xpath=..') } });
   await shot('topic-inspector', 'Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」', {
     area: right,
@@ -348,9 +349,12 @@ try {
   await page.waitForSelector('[data-testid="step-form"]');
   const editor = tid('procedure-editor');
   await shot('proc-editor', '手順の Topic。番号の付いた行が手順で、文をその場で書く', { area: center, marks: { text: tid('step-text').nth(1) } });
-  await shot('proc-buttons', '選んだ手順の右の「↑」「↓」「一段深く」「一段浅く」「×」', {
-    area: center,
-    marks: { buttons: editor.getByRole('button', { name: '一段深く' }).locator('visible=true').first().locator('xpath=..') }
+  const stepRow = editor.locator('[data-step-id].selected').first();
+  const stepButtons = stepRow.locator('.tools');
+  await shot('proc-buttons', '選んだ手順の行。右に、上から「↑」「↓」「⇥」「⇤」「×」のボタンが並ぶ', {
+    area: stepRow,
+    marks: { buttons: stepButtons },
+    pad: 10
   });
   await shot('proc-expected', '手順の文の下の「→」の欄と、「注意書きを追加」', {
     area: center,
