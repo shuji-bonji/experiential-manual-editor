@@ -41,8 +41,8 @@ export default defineConfig({
     })
   ],
   test: {
-    // 操作の層（packages/ops）のテストも、ここでまとめて実行する
-    include: ['src/**/*.test.ts', 'packages/ops/test/**/*.test.ts'],
+    // 操作の層（packages/ops）と CLI（packages/cli）のテストも、ここでまとめて実行する
+    include: ['src/**/*.test.ts', 'packages/ops/test/**/*.test.ts', 'packages/cli/test/**/*.test.ts'],
     environment: 'node'
   }
 });

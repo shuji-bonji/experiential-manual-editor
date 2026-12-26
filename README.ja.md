@@ -25,6 +25,7 @@ npm install && npm run dev
 | `npm run build` | `build/` に静的ファイルを出力します（adapter-static、SPA、PWA） |
 | `npm run make:help` | ビルドしてから、上の帯の「ヘルプ」で開く体験型マニュアル（`static/help/help.manual.json` と画面の画像）を editor 自身の画面から生成し直します（`scripts/make-help.mjs`、Playwright）。UI を変えたら実行します |
 | `npm run preview` | `build/` を手元で配信します |
+| `npm run emanual -- <コマンド>` | 画面を使わずにマニュアルを作る CLI を実行します。`apply` は操作の列を書いた JSON を適用して `.emanual` を書き出し、`operations` は使える操作の一覧を出します。詳しくは [packages/cli/README.ja.md](./packages/cli/README.ja.md) |
 
 GitHub Pages 用にビルドするときは、リポジトリ名を環境変数で与えます。`BASE_PATH=/manual-editor npm run build` です。
 
@@ -89,6 +90,8 @@ SvelteKit 2 と Svelte 5（runes）、TypeScript、`@sveltejs/adapter-static`、
 |---|---|
 | ルート（`src/`） | 作成ツール（SvelteKit）。`packages/player` の `Stage` の上に作図の層を重ね、体験は `ScreenFlow` をそのまま置いています（設計書 3 節の E-0・E-1） |
 | `packages/player` | 閲覧部品（仮称 experiential-manual-player）。runtime（Svelte 非依存。遷移・履歴・適用範囲・手順の番号・問答）、部品（Stage・P-1・P-0。Svelte 5）、Web Components `<experiential-manual>` のビルドと `demo/`。P-2〜P-4 も入っています。`npm run test:player` / `npm run check:player` で確かめます。詳しくは [packages/player/README.ja.md](./packages/player/README.ja.md) |
+| `packages/ops` | 操作の層。`Manual` を受け取り、編集した新しい `Manual` を返す関数と、名前付きの引数で呼ぶための操作の一覧です。作成ツールの画面と CLI が同じ関数を使います。詳しくは [packages/ops/README.ja.md](./packages/ops/README.ja.md) |
+| `packages/cli` | CLI（`emanual`）。操作の列を書いた JSON と画像のフォルダーから `.emanual` を書き出します。LLM やスクリプトが、画面を使わずにマニュアルを作るためのものです。詳しくは [packages/cli/README.ja.md](./packages/cli/README.ja.md) |
 
 npm workspaces です。`npm install` はルートで 1 回だけ行います。
 

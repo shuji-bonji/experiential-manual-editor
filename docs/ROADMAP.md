@@ -1,4 +1,4 @@
-# ロードマップ（2026-12-11 JST 作成、同日改訂）
+# ロードマップ（2026-12-11 JST 作成、2026-12-27 更新）
 
 Experiential Manual Editor と Experiential Manual Player を再開するときの、作業の順序をまとめた文書です。決まっていることの要約は [notes/handoff.md](./notes/handoff.md)、設計の本文は [design/player-and-editor.md](./design/player-and-editor.md) にあります。
 
@@ -8,17 +8,20 @@ Experiential Manual Editor と Experiential Manual Player を再開するとき�
 > [!IMPORTANT]
 > **2026-12-11 の改訂**: ヘルプを細かい単位（1 つの操作を 1 つの Topic）で作り直すため、その前に「LLM が画面を通さずに `manual.json` を操作する仕組み」（#4 と、適用するだけの CLI）を作る順序に変えました。#12 の「LLM が入る経路の順序」は、先に CLI、WebMCP は後、とします。
 
-## いまの状態（2026-12-11）
+> [!NOTE]
+> **2026-12-27 の更新**: 段階 A より先に、段階 B（操作の層と、適用するだけの CLI）を実装しました。下の「段階 B」に、決めたことと、できたものを書いています。段階 A（確かめ直し、model 0.4.0 への追随、製品名の表記）は、まだ行っていません。
+
+## いまの状態（2026-12-11。操作の層の行だけ 2026-12-27 に更新）
 
 | 項目 | 状態 |
 |---|---|
 | 最後のコミット | `ec3282a`（2026-11-15 06:10 JST）。`main` は `origin/main` と同じ |
 | Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `manual-editor`、`0.1.0`、`private` |
 | Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
-| 操作の層 | `src/lib/ops.ts`（973 行）。`Manual` を受け取って `Manual` を返す関数で、Svelte の状態を読まない。引数は位置で渡す形。画面の外から呼ぶ入口は無い |
+| 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 50 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
 | ヘルプ | `static/help/help.manual.json`（Topic 4 つ、画面 14、画像 15 枚）。2026-11-15 に生成したまま。手順は「画面の流れを作る」の 1 つだけ。題名は「manual-editor の使い方」 |
 | model への依存 | `^0.2.0`。model は 0.4.0 まで公開済み（0.3.0 で `Topic.prerequisites`、`Hotspot.description`・`callout`。0.4.0 で `natoStockNumber`）。これらを扱うコードは Editor にも Player にも無い |
-| 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。その後は実行していない |
+| 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。2026-12-27 に Linux で実行し、svelte-check 0 件、Vitest 124 件（操作の一覧と CLI の 28 件を足した数）、E2E 11 本 |
 | 公開 | npm 未公開、GitHub Pages 未配備 |
 
 ## 段階と順序
@@ -78,6 +81,23 @@ LLM（Cowork、Claude Code など）が、Editor の画面を操作せずにマ�
   ]
 }
 ```
+
+決めたことと、できたものです（2026-12-27）。
+
+| 項目 | 決めたこと | 理由 |
+|---|---|---|
+| 操作の層の置き場所 | `packages/ops`（このリポジトリの中。npm には公開しない） | `experiential-manual-model` は公開済みで、S1000D 側の s1000d-writer-mcp も使っている。Editor の操作を足すたびに model の版を上げることになるのを避けた。公開が要るようになったら、そのとき `packages/ops` を公開するか model へ移すかを決められる |
+| 失敗の返し方 | 編集の関数は今までどおり `OpError` を投げる。名前付きの引数で呼ぶ入口（`applyOperation`）は `{ ok: false, code, reason }` を返す | 画面は `state.apply` が `OpError` を受けて知らせを出しているので、変えない。JSON で受け渡す相手（CLI・LLM）には、例外ではなく値で理由を返すほうが扱いやすい |
+| 何も変えない操作の扱い | 失敗にはせず、`applyOperation` の結果に `changed: false` を入れる | 端にある Topic を端の向きへ動かす操作などは、画面ではボタンを押しても何も起きないだけで、誤りではない |
+| CLI の置き場所 | `packages/cli`（このリポジトリの中） | `.emanual` の読み書き（`src/lib/zip.ts`・`bundle.ts`）と検査の結果の整形（`issues.ts`）を、Editor と同じコードで行うため |
+| 足したものを後ろの操作から指す方法 | 操作が付ける id（`topic-1`、`asset-2` など）で指す | id は「まだ使われていない最小の番号」で決まるので、同じ操作の列からはいつも同じ id ができる |
+
+| 順 | 状態 |
+|---|---|
+| 1〜4 | 済み。`packages/ops/README.ja.md` |
+| 5 | 済み。`npm run emanual -- apply <操作の列.json> --id <id> --title <題名> --assets <画像のフォルダー> --out <出力.emanual>`。詳しくは `packages/cli/README.ja.md` |
+
+残っていること: 操作が付ける id を数えずに済むよう、操作に名前を付けて後ろから指す書き方（例: `"as": "top"` と `"$top"`）を足すかどうか。Topic が 20〜30 個になる段階 C で、id の数え間違いが多ければ足します。#9 の「変更の提案」の JSON の形にもかかわるので、段階 B では入れていません。
 
 段階 B では作らないもの: 差分を見て採否を選ぶ画面（#9）、WebMCP、MCP サーバー。ヘルプは毎回すべて作り直すので、人が直した文を残す仕組みはまだ要りません。
 
@@ -155,9 +175,6 @@ WebMCP（ブラウザーの中の LLM が操作の層を呼ぶ）は、E-1 の�
 
 | 項目 | 候補 | かかわる段階 |
 |---|---|---|
-| 操作の層の置き場所 | `packages/ops`／`experiential-manual-model` に統合 | B |
-| 失敗の返し方 | 例外を投げる／`{ ok: false, reason }` を返す | B |
-| CLI の置き場所 | `packages/cli`／別のリポジトリ | B |
 | ヘルプの Topic の一覧 | 上の表の案／直す | C |
 | 目次のまとまり | model に階層を足す／Player の検索で済ませる | C |
 | ダッシュボードを公開の前に作るか | 作る／公開の後 | C |
@@ -165,7 +182,10 @@ WebMCP（ブラウザーの中の LLM が操作の層を呼ぶ）は、E-1 の�
 | リポジトリを分けるか | `packages/player` のまま／`experiential-manual-player` を別に作る | D |
 | 採否の単位 | 操作 1 つずつ／Topic ごと | E-1 |
 
-決まったこと: LLM が入る経路の順序は、先に CLI、WebMCP は後（2026-12-11）。
+決まったこと:
+
+- LLM が入る経路の順序は、先に CLI、WebMCP は後（2026-12-11）。
+- 操作の層は `packages/ops`、CLI は `packages/cli`。失敗は、編集の関数では `OpError`、名前付きの引数で呼ぶ入口では `{ ok: false, code, reason }`（2026-12-27。理由は「段階 B」）。
 
 ## 後の版に回したもの（順序を決めていない）
 

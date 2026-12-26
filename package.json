@@ -19,7 +19,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
-    "check": "npm run build:runtime -w packages/player && npm run check -w packages/ops && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check": "npm run build:runtime -w packages/player && npm run check -w packages/ops && npm run check -w packages/cli && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "test": "svelte-kit sync && vitest run",
     "test:player": "npm test -w packages/player",
@@ -28,7 +28,10 @@
     "test:e2e:ui": "playwright test --ui",
     "make:help": "npm run build && node scripts/make-help.mjs",
     "test:ops": "npm test -w packages/ops",
-    "check:ops": "npm run check -w packages/ops"
+    "check:ops": "npm run check -w packages/ops",
+    "check:cli": "npm run check -w packages/cli",
+    "test:cli": "npm test -w packages/cli",
+    "emanual": "npm run build -w packages/cli --silent && node packages/cli/dist/emanual.js"
   },
   "dependencies": {
     "@shuji-bonji/experiential-manual-model": "^0.2.0",

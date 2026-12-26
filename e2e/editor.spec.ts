@@ -10,6 +10,7 @@
  * 8. HTML としてエクスポートしたものを file:// で開き、押して進める
  * 9. 知らせ: 「保存しました」は 5 秒で消え、エラーは「閉じる」を押すまで残る
  * 10. 体験で、手順・説明・困ったときの図（素材の画像）が表示される
+ * 11. CLI（packages/cli）が書き出した .emanual を開き、体験で押して進める
  */
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,6 +19,7 @@ import { expect, test, type Download, type Page } from '@playwright/test';
 import { validateManual, type Manual } from '@shuji-bonji/experiential-manual-model';
 import { makePng } from './png';
 import { unzip, zipStore } from '../src/lib/zip';
+import { run as emanual } from '../packages/cli/src/main';
 
 /** 2021 年の JSON だけが入ったフォルダー（「展開したフォルダーから取り込む」で読む） */
 const LEGACY_DIR = new URL('../src/lib/fixtures/', import.meta.url).pathname;
@@ -542,4 +544,64 @@ test('体験で、手順と説明の図が表示される（画像は作業場�
     await expect(img).toBeVisible();
     await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth), { message: `Topic ${n} の図` }).toBe(320);
   }
+});
+
+test('CLI が書き出した .emanual を開くと、画面・画像・ホットスポットが入っていて、体験で押して進める', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+
+  // 操作の列の JSON と画像のフォルダーから、CLI で .emanual を作る
+  const dir = tempDir();
+  mkdirSync(join(dir, 'shots'));
+  writeFileSync(join(dir, 'shots', 'top.png'), makePng(800, 500));
+  writeFileSync(join(dir, 'shots', 'done.png'), makePng(640, 400, [200, 120, 60]));
+  writeFileSync(
+    join(dir, 'ops.json'),
+    JSON.stringify({
+      source: 'e2e',
+      operations: [
+        { op: 'addAsset', args: { filename: 'assets/top.png', alt: 'TOP' } },
+        { op: 'addAsset', args: { filename: 'assets/done.png', alt: 'DONE' } },
+        { op: 'addTopic', args: { kind: 'screenFlow', title: 'CLI flow' } },
+        { op: 'addScreen', args: { topicId: 'topic-1', assetId: 'asset-1', caption: 'TOP' } },
+        { op: 'addScreen', args: { topicId: 'topic-1', assetId: 'asset-2', caption: 'DONE' } },
+        { op: 'addHotspot', args: { topicId: 'topic-1', screenId: 'screen-1', shape: 'rect', coords: [100, 100, 400, 300], label: 'next' } },
+        { op: 'setTransition', args: { topicId: 'topic-1', screenId: 'screen-1', hotspotId: 'hotspot-1', to: 'screen-2' } }
+      ]
+    })
+  );
+  const out: string[] = [];
+  const code = await emanual(['apply', 'ops.json', '--id', 'cli-made', '--title', 'CLI made', '--assets', 'shots', '--out', 'cli-made.emanual', '--json'], {
+    cwd: dir,
+    out: (text) => out.push(text),
+    err: (text) => out.push(text)
+  });
+  expect(out.join('\n')).toContain('"written": true');
+  expect(code).toBe(0);
+
+  // Editor で開く。画面 2 枚と画像が入っていて、検査の問題は無い
+  await page.getByTestId('open-input').setInputFiles(join(dir, 'cli-made.emanual'));
+  await expect(page.getByTestId('filename')).toHaveText('cli-made.emanual');
+  await expect(page.getByTestId('tree-screen')).toHaveCount(2);
+  await page.getByTestId('tree-screen').nth(1).click();
+  const img = page.locator('[data-testid="screen-canvas"] img');
+  await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(640);
+  await expect(page.getByText('画像が見つからない素材')).toHaveCount(0);
+  await expect(page.getByTestId('issues')).toContainText('問題なし');
+
+  // 体験でホットスポットを押すと、2 枚目へ進む
+  await page.getByTestId('tree-screen').nth(0).click();
+  await page.getByTestId('mode-play').click();
+  const play = page.getByTestId('play');
+  await play.locator('[data-hotspot]').first().click();
+  await expect(play).toContainText('DONE');
+  await page.getByTestId('mode-edit').click();
+
+  // 保存し直しても、CLI が書いた中身と変わらない
+  const saved = await savedBundle(page);
+  expect(saved.files).toEqual(['assets/done.png', 'assets/top.png', 'manual.json']);
+  expect(saved.manual.topics[0].screens?.[0].hotspots[0]).toMatchObject({ shape: 'rect', coords: [100, 100, 400, 300], label: 'next', transition: { to: 'screen-2' } });
+  expect(saved.manual.assets?.[0].source).toMatchObject({ path: 'assets/top.png', mediaType: 'image/png', width: 800, height: 500 });
+  expect(validateManual(saved.manual).ok).toBe(true);
+  expect(errors).toEqual([]);
 });

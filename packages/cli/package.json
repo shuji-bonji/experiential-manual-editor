@@ -1,0 +1,33 @@
+{
+  "name": "@shuji-bonji/experiential-manual-cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "体験型の操作マニュアルを、画面を使わずに作るための CLI（Experiential Manual CLI）。操作の列を書いた JSON を適用して .emanual を書き出す",
+  "license": "MIT",
+  "author": "shuji-bonji",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "emanual": "./dist/emanual.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@shuji-bonji/experiential-manual-model": "^0.2.0",
+    "@shuji-bonji/experiential-manual-ops": "0.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}
