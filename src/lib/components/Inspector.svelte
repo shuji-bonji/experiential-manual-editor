@@ -6,7 +6,7 @@
 <script lang="ts">
   import type { HotspotAction, TopicKind } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { moveScreen, removeHotspot, removeScreen, removeTopic, setStartScreen, setTransition, updateHotspot, updateTopic } from '@shuji-bonji/experiential-manual-ops';
+  import { moveScreen, removeHotspot, removeScreen, removeTopic, setStartScreen, setTopicGroup, setTransition, updateHotspot, updateTopic } from '@shuji-bonji/experiential-manual-ops';
   import { embeddedData } from '$lib/io';
   import { t } from '$lib/i18n';
   import ScopeRefs from './ScopeRefs.svelte';
@@ -194,6 +194,21 @@
           {/each}
         </select>
       </label>
+      {#if (editor.manual.topicGroups ?? []).length > 0}
+        <label class="field">
+          <span class="caption">{t('topic.group')}</span>
+          <select
+            value={editor.manual.topicGroups?.find((g) => g.topicRefs.includes(topic.id))?.id ?? ''}
+            onchange={(e) => editor.apply((m) => setTopicGroup(m, topic.id, e.currentTarget.value === '' ? null : e.currentTarget.value))}
+            data-testid="topic-group"
+          >
+            <option value="">{t('topic.groupNone')}</option>
+            {#each editor.manual.topicGroups ?? [] as g (g.id)}
+              <option value={g.id}>{g.title}</option>
+            {/each}
+          </select>
+        </label>
+      {/if}
       <label class="field">
         <span class="caption">{t('topic.summary')}</span>
         <textarea rows="3" value={topic.summary ?? ''} oninput={(e) => editor.apply((m) => updateTopic(m, topic.id, { summary: e.currentTarget.value }), `topic-summary:${topic.id}`)}></textarea>

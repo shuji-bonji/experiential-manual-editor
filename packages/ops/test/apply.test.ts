@@ -292,7 +292,21 @@ describe('applyOperations', () => {
       { op: 'setScopeRef', args: { target: { kind: 'screen', topicId: T, screenId: 'screen-1' }, scopeId: 'scope-1', on: true } },
       { op: 'setScopeRef', args: { target: { kind: 'block', topicId: D, blockId: 'block-1' }, scopeId: 'scope-1', on: true } },
       { op: 'setScopeRef', args: { target: { kind: 'topic', topicId: T }, scopeId: 'scope-1', on: false } },
-      { op: 'removeScope', args: { scopeId: 'scope-2' } }
+      { op: 'removeScope', args: { scopeId: 'scope-2' } },
+      // 目次のまとまり
+      { op: 'addTopicGroup', args: { title: 'はじめに' } },
+      { op: 'addTopicGroup', args: { title: '使い方' } },
+      { op: 'addTopicGroup', args: { title: '消す' } },
+      { op: 'updateTopicGroup', args: { groupId: 'group-2', title: '操作' } },
+      { op: 'setTopicGroup', args: { topicId: T, groupId: 'group-1' } },
+      { op: 'setTopicGroup', args: { topicId: P, groupId: 'group-1' } },
+      { op: 'setTopicGroup', args: { topicId: D, groupId: 'group-2' } },
+      { op: 'setTopicGroup', args: { topicId: D, groupId: null } },
+      { op: 'setTopicGroup', args: { topicId: D, groupId: 'group-2' } },
+      { op: 'addTopic', args: { kind: 'description', title: 'まとまりに足す', groupId: 'group-2' } },
+      { op: 'moveTopic', args: { topicId: P, delta: -1 } },
+      { op: 'moveTopicGroup', args: { groupId: 'group-2', delta: -1 } },
+      { op: 'removeTopicGroup', args: { groupId: 'group-3' } }
     ];
     const r = applyOperations(newManual('m-1', 'テスト'), calls);
     if (!r.ok) throw new Error(`${r.index} 番目の ${r.op}: ${r.reason}`);

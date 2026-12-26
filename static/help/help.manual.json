@@ -558,9 +558,9 @@
               "shape": "rect",
               "coords": [
                 1665,
-                516,
+                514,
                 2218,
-                574
+                572
               ],
               "action": "press",
               "label": "「遷移先の画面」で「STEP2」を選びます",
@@ -1593,18 +1593,73 @@
     {
       "id": "topic-24",
       "kind": "procedure",
-      "title": "適用範囲を使う",
+      "title": "目次に見出しを付ける",
       "steps": [
         {
           "id": "step-108",
+          "text": "構成ツリーの下の「まとまりを追加」を押します。",
+          "expected": "構成ツリーに「新しいまとまり 1」という見出しができます。まだ Topic は入っていません。",
+          "assetRefs": [
+            "asset-50"
+          ]
+        },
+        {
+          "id": "step-109",
+          "text": "構成ツリーの見出しを押して、書き直します。",
+          "expected": "書いた見出しが、読み手の目次に出ます。"
+        },
+        {
+          "id": "step-110",
+          "text": "構成ツリーで、まとまりに入れる Topic の行を押します。",
+          "expected": "右のインスペクターに Topic の欄が出ます。"
+        },
+        {
+          "id": "step-111",
+          "text": "インスペクターの「目次のまとまり」で、入れる見出しを選びます。",
+          "expected": "Topic が、構成ツリーのその見出しの下に移ります。1 つの Topic が入れるまとまりは 1 つです。",
+          "assetRefs": [
+            "asset-51"
+          ],
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "「目次のまとまり」の欄は、まとまりが 1 つ以上あるときに出ます。「（入れない）」を選ぶと、Topic をまとまりから外せます。"
+            }
+          ]
+        },
+        {
+          "id": "step-112",
+          "text": "順を入れ替えるときは、「↑」か「↓」を押します。",
+          "expected": "見出しの右の「↑」「↓」は、まとまりの順を入れ替えます。Topic の行の「↑」「↓」は、同じまとまりの中で Topic の順を入れ替えます。"
+        },
+        {
+          "id": "step-113",
+          "text": "まとまりをやめるときは、見出しの右の「×」を押し、確かめの問いに「OK」で答えます。",
+          "admonitions": [
+            {
+              "level": "note",
+              "text": "まとまりを削除しても、入っていた Topic は消えません。どのまとまりにも入っていない Topic は、目次の先頭に、見出しなしで並びます。"
+            }
+          ]
+        }
+      ],
+      "summary": "Topic を、見出しの付いたまとまりに分けて、読み手の目次に出します。Topic が多いマニュアルで、目的の Topic を探しやすくなります。"
+    },
+    {
+      "id": "topic-25",
+      "kind": "procedure",
+      "title": "適用範囲を使う",
+      "steps": [
+        {
+          "id": "step-114",
           "text": "構成ツリーの先頭の「マニュアル」を押します。",
           "expected": "右のインスペクターの下のほうに、「適用範囲（Scope）」が出ます。"
         },
         {
-          "id": "step-109",
+          "id": "step-115",
           "text": "「適用範囲を追加」を押し、「表示する文」「属性名」「値」を書きます。",
           "assetRefs": [
-            "asset-50"
+            "asset-52"
           ],
           "admonitions": [
             {
@@ -1614,19 +1669,19 @@
           ]
         },
         {
-          "id": "step-110",
+          "id": "step-116",
           "text": "その範囲だけに当てはまる Topic、画面、手順、ブロックを選び、「適用範囲」のチェックを入れます。",
           "expected": "チェックを入れたものは、その適用範囲の内容になります。チェックを入れないものは、すべての範囲に当てはまります。",
           "assetRefs": [
-            "asset-51"
+            "asset-53"
           ]
         },
         {
-          "id": "step-111",
+          "id": "step-117",
           "text": "読み手が適用範囲を選ぶと、当てはまらない内容は出なくなります。"
         },
         {
-          "id": "step-112",
+          "id": "step-118",
           "text": "適用範囲を消すときは、「マニュアル」のインスペクターで、その適用範囲の「削除」を押します。",
           "admonitions": [
             {
@@ -1639,54 +1694,54 @@
       "summary": "「この機種だけ」「この設置場所だけ」に当てはまる内容に、印を付けます。"
     },
     {
-      "id": "topic-25",
+      "id": "topic-26",
       "kind": "procedure",
       "title": "素材を管理する",
       "steps": [
         {
-          "id": "step-113",
+          "id": "step-119",
           "text": "画面の下の「素材」を押します。",
           "expected": "画像の一覧が出ます。カードには、使っている画面や手順の数が出ます。",
           "assetRefs": [
-            "asset-52"
+            "asset-54"
           ]
         },
         {
-          "id": "step-114",
+          "id": "step-120",
           "text": "画像を足すときは、「画像を追加」を押してファイルを選びます。",
           "children": [
             {
-              "id": "step-115",
+              "id": "step-121",
               "text": "フォルダーの中の画像をまとめて足すときは、「フォルダーから追加」を押します。"
             },
             {
-              "id": "step-116",
+              "id": "step-122",
               "text": "画像のファイルを、素材の一覧にドロップしても足せます。"
             },
             {
-              "id": "step-117",
+              "id": "step-123",
               "text": "スクリーンショットをコピーしてあるときは、Ctrl+V（Mac は ⌘+V）で貼り付けても足せます。画面の流れの Topic を編集しているときは、貼り付けた画像は新しい画面になります。"
             }
           ]
         },
         {
-          "id": "step-118",
+          "id": "step-124",
           "text": "素材のカードを押し、右のインスペクターで「代替テキスト」と「出典・提供」を書きます。",
           "expected": "代替テキストは、画像を見られない読み手のための、画像の説明です。",
           "assetRefs": [
-            "asset-53"
+            "asset-55"
           ]
         },
         {
-          "id": "step-119",
+          "id": "step-125",
           "text": "カードに「画像なし」と出ている素材には、「画像をまとめて割り当てる」を押し、画像のファイルを選びます。",
           "expected": "ファイル名が素材と同じ画像が、割り当てられます。"
         },
         {
-          "id": "step-120",
+          "id": "step-126",
           "text": "素材を削除するときは、カードを押し、インスペクターの「この素材を削除」を押します。",
           "assetRefs": [
-            "asset-54"
+            "asset-56"
           ],
           "admonitions": [
             {
@@ -1703,38 +1758,38 @@
       "summary": "マニュアルが使う画像を、足し、割り当て、削除します。"
     },
     {
-      "id": "topic-26",
+      "id": "topic-27",
       "kind": "procedure",
       "title": "マスクで塗りつぶす",
       "steps": [
         {
-          "id": "step-121",
+          "id": "step-127",
           "text": "画面の下の「素材」を押し、塗りつぶす画像のカードを押します。"
         },
         {
-          "id": "step-122",
+          "id": "step-128",
           "text": "インスペクターの「マスク（塗りつぶし）」を押します。",
           "expected": "マスクの画面が開き、画像が大きく出ます。",
           "assetRefs": [
-            "asset-55"
+            "asset-57"
           ]
         },
         {
-          "id": "step-123",
+          "id": "step-129",
           "text": "隠したい場所を、ドラッグして囲みます。",
           "expected": "囲んだ場所が黒くなります。何か所でも囲めます。",
           "assetRefs": [
-            "asset-56"
+            "asset-58"
           ],
           "children": [
             {
-              "id": "step-124",
+              "id": "step-130",
               "text": "囲み直すときは、「1 つ戻す」か「すべて消す」を押します。"
             }
           ]
         },
         {
-          "id": "step-125",
+          "id": "step-131",
           "text": "「適用」を押します。",
           "expected": "素材の画像が、塗りつぶした画像に置き換わります。",
           "admonitions": [
@@ -1748,49 +1803,49 @@
       "summary": "画像の中の見せたくない場所を、黒く塗りつぶします。"
     },
     {
-      "id": "topic-27",
+      "id": "topic-28",
       "kind": "procedure",
       "title": "検査の結果を直す",
       "steps": [
         {
-          "id": "step-126",
+          "id": "step-132",
           "text": "上の帯の「問題 1 件」のような表示か、画面の下の「検査」を押します。",
           "expected": "エラーと警告が、Topic ごとに並びます。問題が無いときは「問題はありません」と出ます。",
           "assetRefs": [
-            "asset-57"
+            "asset-59"
           ]
         },
         {
-          "id": "step-127",
+          "id": "step-133",
           "text": "直したい行を押します。",
           "expected": "その Topic、画面、手順が選ばれます。",
           "children": [
             {
-              "id": "step-128",
+              "id": "step-134",
               "text": "画面の流れの問題は、「地図で見る」を押すと、遷移の地図でその画面が分かります。"
             }
           ]
         },
         {
-          "id": "step-129",
+          "id": "step-135",
           "text": "行の文に従って直します。",
           "children": [
             {
-              "id": "step-130",
+              "id": "step-136",
               "text": "文が「開始画面…から到達できません。」で終わる行は、ほかの画面のホットスポットの遷移先に、その画面を選びます。"
             },
             {
-              "id": "step-131",
+              "id": "step-137",
               "text": "文が「画面・手順が見つかりません。」で終わる行は、ホットスポットの遷移先を選び直します。まとめて外すときは、「参照が切れた遷移をすべて外す」を押します。"
             },
             {
-              "id": "step-132",
+              "id": "step-138",
               "text": "文が「どこからも使われていません。」で終わる行は、その素材を画面や手順で使うか、削除します。"
             }
           ]
         },
         {
-          "id": "step-133",
+          "id": "step-139",
           "text": "上の帯の表示が「問題なし」になったことを確かめます。",
           "admonitions": [
             {
@@ -1803,7 +1858,7 @@
       "summary": "検査に出たエラーと警告の場所へ移り、直します。"
     },
     {
-      "id": "topic-28",
+      "id": "topic-29",
       "kind": "screenFlow",
       "title": "体験で確かめる",
       "screens": [
@@ -1870,7 +1925,7 @@
         },
         {
           "id": "screen-16",
-          "assetRef": "asset-58",
+          "assetRef": "asset-60",
           "hotspots": [
             {
               "id": "hotspot-40",
@@ -1926,33 +1981,33 @@
       "startScreenRef": "screen-14"
     },
     {
-      "id": "topic-29",
+      "id": "topic-30",
       "kind": "procedure",
       "title": "保存する",
       "steps": [
         {
-          "id": "step-134",
+          "id": "step-140",
           "text": "上の帯の「ファイル」を押し、「保存」を押します。",
           "assetRefs": [
-            "asset-59"
+            "asset-61"
           ],
           "children": [
             {
-              "id": "step-135",
+              "id": "step-141",
               "text": "初めて保存するときは、保存する場所と名前を選びます。"
             },
             {
-              "id": "step-136",
+              "id": "step-142",
               "text": "2 回目からは、同じファイルに上書きします。"
             },
             {
-              "id": "step-137",
+              "id": "step-143",
               "text": "保存する場所を選べないブラウザーでは、ファイルがダウンロードされます。"
             }
           ]
         },
         {
-          "id": "step-138",
+          "id": "step-144",
           "text": "「保存しました」の知らせを確かめます。",
           "expected": "ファイルには、マニュアルの内容と、使っている画像が入ります。",
           "admonitions": [
@@ -1967,22 +2022,22 @@
           ]
         },
         {
-          "id": "step-139",
+          "id": "step-145",
           "text": "別の名前や場所に保存するときは、「ファイル」の「名前を付けて保存…」を押します。"
         }
       ],
       "summary": "マニュアルを、1 つのファイル（名前の末尾は .emanual）に保存します。"
     },
     {
-      "id": "topic-30",
+      "id": "topic-31",
       "kind": "procedure",
       "title": "保存したマニュアルを開く",
       "steps": [
         {
-          "id": "step-140",
+          "id": "step-146",
           "text": "上の帯の「ファイル」を押し、「開く…」を押します。",
           "assetRefs": [
-            "asset-60"
+            "asset-62"
           ],
           "admonitions": [
             {
@@ -1992,20 +2047,20 @@
           ]
         },
         {
-          "id": "step-141",
+          "id": "step-147",
           "text": "マニュアルのファイル（名前の末尾が .emanual）を選びます。",
           "expected": "マニュアルが開き、構成ツリーに Topic が並びます。"
         },
         {
-          "id": "step-142",
+          "id": "step-148",
           "text": "開けなかったときは、出た知らせの文を読みます。",
           "children": [
             {
-              "id": "step-143",
+              "id": "step-149",
               "text": "「マニュアルのファイル（.emanual）ではない」と出たときは、選んだファイルが違います。"
             },
             {
-              "id": "step-144",
+              "id": "step-150",
               "text": "「manual.json と assets/ 以外のものが入っている」と出たときは、ファイルを展開し、「展開したフォルダーから取り込む」で読み込みます。"
             }
           ]
@@ -2014,25 +2069,25 @@
       "summary": "保存したマニュアルのファイル（.emanual）を開きます。"
     },
     {
-      "id": "topic-31",
+      "id": "topic-32",
       "kind": "procedure",
       "title": "展開したフォルダーから取り込む",
       "steps": [
         {
-          "id": "step-145",
+          "id": "step-151",
           "text": "マニュアルのファイルの名前の末尾を、.emanual から .zip に変えて展開します。",
           "expected": "manual.json と、画像の入った assets フォルダーができます。"
         },
         {
-          "id": "step-146",
+          "id": "step-152",
           "text": "manual.json や画像を、手元の道具で直します。"
         },
         {
-          "id": "step-147",
+          "id": "step-153",
           "text": "Editor の「ファイル」を押し、「展開したフォルダーから取り込む…」を押して、そのフォルダーを選びます。",
           "expected": "フォルダーの内容が、マニュアルとして開きます。",
           "assetRefs": [
-            "asset-61"
+            "asset-63"
           ],
           "admonitions": [
             {
@@ -2046,11 +2101,11 @@
           ]
         },
         {
-          "id": "step-148",
+          "id": "step-154",
           "text": "画像が見つからない素材があると知らされたときは、下の「素材」の「画像をまとめて割り当てる」で画像を選びます。"
         },
         {
-          "id": "step-149",
+          "id": "step-155",
           "text": "「ファイル」の「保存」を押します。",
           "expected": "1 つのマニュアルのファイル（.emanual）になります。"
         }
@@ -2058,19 +2113,19 @@
       "summary": "マニュアルのファイルを展開して手で直したフォルダーを、読み込みます。"
     },
     {
-      "id": "topic-32",
+      "id": "topic-33",
       "kind": "procedure",
       "title": "HTML としてエクスポートする",
       "steps": [
         {
-          "id": "step-150",
+          "id": "step-156",
           "text": "上の帯の「ファイル」を押し、「HTML としてエクスポート…」を押します。",
           "assetRefs": [
-            "asset-62"
+            "asset-64"
           ]
         },
         {
-          "id": "step-151",
+          "id": "step-157",
           "text": "保存する場所と名前を選びます。",
           "expected": "1 つの HTML のファイルができます。マニュアルの内容、画像、表示するための部品が、すべて入っています。",
           "admonitions": [
@@ -2081,7 +2136,7 @@
           ]
         },
         {
-          "id": "step-152",
+          "id": "step-158",
           "text": "できた HTML を、見てもらう人に渡します。",
           "expected": "受け取った人は、ブラウザーで開くだけで見られます。Editor は要りません。",
           "admonitions": [
@@ -2099,7 +2154,7 @@
       "summary": "ブラウザーで開くだけで見られる、1 つの HTML を書き出します。"
     },
     {
-      "id": "topic-33",
+      "id": "topic-34",
       "kind": "description",
       "title": "保存されるもの",
       "blocks": [
@@ -2200,76 +2255,38 @@
       "summary": "マニュアルのファイルの中身と、タブを閉じても前回の続きから始められるしくみ。"
     },
     {
-      "id": "topic-34",
+      "id": "topic-35",
       "kind": "troubleshooting",
       "title": "困ったとき",
       "steps": [
         {
-          "id": "step-153",
+          "id": "step-159",
           "text": "画像が出ているかを確かめます。",
           "question": "画面や素材に、画像が出ず「画像なし」と出ていますか。",
           "answers": [
             {
               "text": "はい",
               "next": {
-                "to": "step-157"
+                "to": "step-163"
               }
             },
             {
               "text": "いいえ",
               "next": {
-                "to": "step-154"
+                "to": "step-160"
               }
             }
           ]
         },
         {
-          "id": "step-154",
+          "id": "step-160",
           "text": "体験で進むかを確かめます。",
           "question": "体験でホットスポットを押しても、次の画面へ進みませんか。",
           "answers": [
             {
               "text": "はい",
               "next": {
-                "to": "step-158"
-              }
-            },
-            {
-              "text": "いいえ",
-              "next": {
-                "to": "step-155"
-              }
-            }
-          ]
-        },
-        {
-          "id": "step-155",
-          "text": "検査の結果を確かめます。",
-          "question": "上の帯に「問題 1 件」のような表示が出ていますか。",
-          "answers": [
-            {
-              "text": "はい",
-              "next": {
-                "to": "step-159"
-              }
-            },
-            {
-              "text": "いいえ",
-              "next": {
-                "to": "step-156"
-              }
-            }
-          ]
-        },
-        {
-          "id": "step-156",
-          "text": "ファイルを開けるかを確かめます。",
-          "question": "マニュアルのファイルを開けませんか。",
-          "answers": [
-            {
-              "text": "はい",
-              "next": {
-                "to": "step-160"
+                "to": "step-164"
               }
             },
             {
@@ -2281,14 +2298,52 @@
           ]
         },
         {
-          "id": "step-157",
-          "text": "画面の下の「素材」を開き、「画像をまとめて割り当てる」を押して、画像のファイルを選びます。ファイル名が素材と同じ画像が割り当てられます。1 つずつ割り当てるときは、素材のカードを押し、インスペクターの「画像を割り当てる」を押します。",
-          "assetRefs": [
-            "asset-52"
+          "id": "step-161",
+          "text": "検査の結果を確かめます。",
+          "question": "上の帯に「問題 1 件」のような表示が出ていますか。",
+          "answers": [
+            {
+              "text": "はい",
+              "next": {
+                "to": "step-165"
+              }
+            },
+            {
+              "text": "いいえ",
+              "next": {
+                "to": "step-162"
+              }
+            }
           ]
         },
         {
-          "id": "step-158",
+          "id": "step-162",
+          "text": "ファイルを開けるかを確かめます。",
+          "question": "マニュアルのファイルを開けませんか。",
+          "answers": [
+            {
+              "text": "はい",
+              "next": {
+                "to": "step-166"
+              }
+            },
+            {
+              "text": "いいえ",
+              "next": {
+                "to": "step-167"
+              }
+            }
+          ]
+        },
+        {
+          "id": "step-163",
+          "text": "画面の下の「素材」を開き、「画像をまとめて割り当てる」を押して、画像のファイルを選びます。ファイル名が素材と同じ画像が割り当てられます。1 つずつ割り当てるときは、素材のカードを押し、インスペクターの「画像を割り当てる」を押します。",
+          "assetRefs": [
+            "asset-54"
+          ]
+        },
+        {
+          "id": "step-164",
           "text": "そのホットスポットに遷移先が付いていないか、「操作の種類」が「読む」になっています。編集に戻り、ホットスポットを選んで、インスペクターの「遷移先の画面」を選びます。画面の下の「遷移の地図」の「遷移先なし」の数で、残りを確かめられます。",
           "assetRefs": [
             "asset-27",
@@ -2296,21 +2351,21 @@
           ]
         },
         {
-          "id": "step-159",
+          "id": "step-165",
           "text": "画面の下の「検査」を開き、行を押して、その場所へ移って直します。直し方は、「検査の結果を直す」にあります。",
           "assetRefs": [
-            "asset-57"
+            "asset-59"
           ]
         },
         {
-          "id": "step-160",
+          "id": "step-166",
           "text": "出た知らせの文を読みます。「マニュアルのファイル（.emanual）ではない」と出たときは、選んだファイルが違います。「manual.json と assets/ 以外のものが入っている」と出たときは、ファイルを展開し、「ファイル」の「展開したフォルダーから取り込む…」で読み込みます。",
           "assetRefs": [
-            "asset-61"
+            "asset-63"
           ]
         },
         {
-          "id": "step-161",
+          "id": "step-167",
           "text": "「画面の見かた」で画面のどこに何があるかを確かめ、目次から、行いたい操作の Topic を開いてください。"
         }
       ],
@@ -2324,7 +2379,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ui-overview.jpg",
-        "hash": "sha256:923ec869a3ace7b4b5b0afe866db68e64bdc22a93067fd978c411f2c5331717f",
+        "hash": "sha256:68f1cc97eb8ca9531f914da28ff3f16c3f8af35efafa508c770437ad7eee49b2",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2336,7 +2391,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ui-filemenu.jpg",
-        "hash": "sha256:b4278195e571b2e8290f6c6b171bfcadaae167449d1f14833be3fda8db10ef02",
+        "hash": "sha256:b4927da04afc3da4ee76501556168d2c1bf9ca1744d9e5b6862eba1a2e095cc4",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2348,7 +2403,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ui-drawer.jpg",
-        "hash": "sha256:cb169f6cba692d8f393c7d9ee3cb9a6a497d8e3989b5f0640c060cb7fc1520e6",
+        "hash": "sha256:f156e35540d8ca727281ca04096f141df26ee944da49094b83c12f2d63a2e8e8",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2360,7 +2415,7 @@
       "kind": "image",
       "source": {
         "path": "assets/play-1.jpg",
-        "hash": "sha256:c284c3905e702a770e6f6e3e7c38e0c97e44dfebc9f681b29f87c2a33f02049a",
+        "hash": "sha256:ce307d64aa68e6448bcd6711602c3ba8ff6bd879f7f0bd2274d4015f932660ea",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2372,7 +2427,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ui-help.jpg",
-        "hash": "sha256:7a694ee0774b21713c405ea5604b49d6ff6fa512aff251803affc34db8c99cdc",
+        "hash": "sha256:2f31e25cee726a0d7604511d1fc0746906765827297c3575907820d3b8715d9c",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2384,7 +2439,7 @@
       "kind": "image",
       "source": {
         "path": "assets/topic-add-row.png",
-        "hash": "sha256:383bf56fb1843dabed4d8a94d1d62d232e8f8f876d73469efd078c079bef7d45",
+        "hash": "sha256:0f27815815077b3609ec5ab135203ae181eafdb45de0e1948fad43738c9235f2",
         "mediaType": "image/png",
         "width": 510,
         "height": 108
@@ -2396,7 +2451,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-start.jpg",
-        "hash": "sha256:ddc24322eb7f1f5d1a9f58463d49d3852ad9d752c8fb1b0d123053183b4a91a1",
+        "hash": "sha256:cc95af0f4b476c2c293127423091357a70229b3c61c017737f7eadffbdd2e1fa",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2408,7 +2463,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-topic.jpg",
-        "hash": "sha256:b0b7929a212b4af9e71e7cefdeffb69f9bf99217f553af747519acedcb66078a",
+        "hash": "sha256:97d780cf59fb2889b50b732ac9f5bc62367a9a370b319d4e72ad96566bac9f40",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2420,7 +2475,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-screens.jpg",
-        "hash": "sha256:f287bd5b027a064acf9482b0802cb6cb60457b64db08cb3c0251cbe775f53a62",
+        "hash": "sha256:6f690df5e1258fb88eef6c4f6d46d70efd4ec082fbd0525fbf40bf7c6a161bb7",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2432,7 +2487,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-drawn.jpg",
-        "hash": "sha256:a61a7a63ce291bd64754c7b834d9898daf4f2fb9c8ce3ed49ab7c832ca0d027c",
+        "hash": "sha256:55fc0296f8a5f80e20b21de344169d672d0485069cfb2f01256b63a73cfbc3a3",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2444,7 +2499,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-linked.jpg",
-        "hash": "sha256:08574acbabaaec408bf71087932d5be25845874e3d9a66a11315c12fd205e157",
+        "hash": "sha256:2507190a23ab0ab267f910dbad7143d527ccd4d246600f6a927087689b71ee52",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2456,7 +2511,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-play.jpg",
-        "hash": "sha256:c2b2896814f86c668d02436245e58897f47e324ebaacd70aa5f3d1ef6c8e0a04",
+        "hash": "sha256:555f3379958b4471c88c57dbfcd0fce141e2b77c01bac302cca6c96b481919ed",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2468,7 +2523,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-play-2.jpg",
-        "hash": "sha256:310e385b94a07182c7705979aee4a184f07c78dd7902e5a66e6bbda8da8a1d92",
+        "hash": "sha256:9523f07330712ad9c0f24b0be1dee1d80b11f6aec83ff4d69f88be5a7c7dd2da",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2480,7 +2535,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-save.jpg",
-        "hash": "sha256:4f1600f475e096f534965e885271fd91d536ee5663b07d32f705689cda99f033",
+        "hash": "sha256:f541f6abe651baefd6c4aeba10f4c2ec84c46f20de95b90c046073b113c75670",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2492,7 +2547,7 @@
       "kind": "image",
       "source": {
         "path": "assets/file-menu-new.png",
-        "hash": "sha256:11f304054ad0556a6e7025d9a97a6282c23430133d5378034247c8c21b5d95c5",
+        "hash": "sha256:e057a38c244249d641881a52cc1bd0efabea52b1b711dcd849801afb7b7164c6",
         "mediaType": "image/png",
         "width": 502,
         "height": 698
@@ -2504,7 +2559,7 @@
       "kind": "image",
       "source": {
         "path": "assets/new-manual.jpg",
-        "hash": "sha256:ddc24322eb7f1f5d1a9f58463d49d3852ad9d752c8fb1b0d123053183b4a91a1",
+        "hash": "sha256:cc95af0f4b476c2c293127423091357a70229b3c61c017737f7eadffbdd2e1fa",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2516,10 +2571,10 @@
       "kind": "image",
       "source": {
         "path": "assets/new-manual-info.png",
-        "hash": "sha256:165feeffdd5f2f4dabd727b9b0e62919a0f28c19e56fd899a27af31a86ec074f",
+        "hash": "sha256:c0475d21fcc42e990818633bd8c03e03075aea41777ec2a7451d152530d234c8",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1014
+        "height": 1012
       },
       "alt": "「マニュアル」のインスペクター。「題名」「言語」「版」「説明」"
     },
@@ -2540,7 +2595,7 @@
       "kind": "image",
       "source": {
         "path": "assets/example-opened.jpg",
-        "hash": "sha256:05cda26fb930eaa7c826eeabdd8ea0b76b65becf318178af5cfc112804ef4a26",
+        "hash": "sha256:79b162582e50694c09311e66e61f3df3945849d13e44a1c6b8327dbe4d5e0295",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2552,7 +2607,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-tree-add-screen.png",
-        "hash": "sha256:a48522c430079b4b726338ffb3eb486242bb20d8814273f5a457544a4c54740c",
+        "hash": "sha256:b822b0b7c3d477cf515aecab331df8218c9e548716a1e3c41aa5142db8a60b45",
         "mediaType": "image/png",
         "width": 522,
         "height": 674
@@ -2564,7 +2619,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-screen-added.jpg",
-        "hash": "sha256:c62ea395fae161237232a1b28af90fd630c8247221037546b40cf727297ca8e7",
+        "hash": "sha256:03a778ef177a5ab07703e1ac1f9f9c41dcca8d891ba24d501995edf98df3496c",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2588,7 +2643,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-hotspot-drawn.jpg",
-        "hash": "sha256:24bb43d1d2de5c16490af170a44b55f662fa9e635226c075d791f2dc54ac2f71",
+        "hash": "sha256:5ecca1decc5365e5421aef26786859b80ec835210206e2649dd9cf4d6458317d",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2600,10 +2655,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-hotspot-label.png",
-        "hash": "sha256:9c45e46194569580692c851067944dadcd774570515d47b2b0b93d9b4bf9a741",
+        "hash": "sha256:cbb6cabe8a8eb97e6e37aa32707c2be0ff75d41a4633582b66e3410136990396",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1154
+        "height": 1152
       },
       "alt": "ホットスポットのインスペクター。「ラベル」と「操作の種類」"
     },
@@ -2624,10 +2679,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-hotspot-remove.png",
-        "hash": "sha256:aa9df0bbbb06c2ca9c48e77614866980460adbfc8d246978c288166a507ace11",
+        "hash": "sha256:4e15ff12804326684caffadba98a4e1d4d5424bf6eecee4b3ed02710b237f6ee",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1154
+        "height": 1152
       },
       "alt": "ホットスポットのインスペクター。「このホットスポットを削除」"
     },
@@ -2636,10 +2691,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-hotspot-transition.png",
-        "hash": "sha256:dee17bc8dcd11033a1699fb13d95094542d59b52373b3f639191491de592dbff",
+        "hash": "sha256:006cc166199e414780e6855198313ac1c4b65d5c57645a796e1155d3ebb90fc7",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1154
+        "height": 1152
       },
       "alt": "ホットスポットのインスペクター。「遷移先の画面」"
     },
@@ -2648,7 +2703,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-tree-screens.png",
-        "hash": "sha256:53cf601870cf19e587dadf3d2123b8b145f7c0dde36084bb61769a0ab437920f",
+        "hash": "sha256:4c9132907c5151dd0474ce63f5d307a99fb9962d6c6f35bbff358de019beb30a",
         "mediaType": "image/png",
         "width": 522,
         "height": 674
@@ -2660,10 +2715,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-screen-start.png",
-        "hash": "sha256:7821baa772901ebf47c4b861f1015b776b6d111921aa40a3d372972658fea3f3",
+        "hash": "sha256:48e3487b94f9329c50c428e9b7dcc6a46a2bdc9b973ba8a8c922a3114d8bd2d6",
         "mediaType": "image/png",
         "width": 612,
-        "height": 634
+        "height": 628
       },
       "alt": "画面を選んだときのインスペクター。「開始画面にする」と「↑」「↓」"
     },
@@ -2672,10 +2727,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-screen-remove.png",
-        "hash": "sha256:d3b1390d48a55b6237d2ae73d7f32050b8b5377292416a04f710d0508031e702",
+        "hash": "sha256:511e494820d5e2e2e6017a9c2486848118bd8ac4dc7feb47d79d2c558433b123",
         "mediaType": "image/png",
         "width": 612,
-        "height": 634
+        "height": 628
       },
       "alt": "画面を選んだときのインスペクター。「この画面を削除」"
     },
@@ -2684,10 +2739,10 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-screen-replace.png",
-        "hash": "sha256:102fa1cfbc4f972a748d7f2e4f4cf165753085fbe2e22b64c275a2c2f9e0ded6",
+        "hash": "sha256:9ed16d71dda6b58d79e2b95a31550ca4dd85398c13a53530093079261d17947c",
         "mediaType": "image/png",
         "width": 612,
-        "height": 634
+        "height": 628
       },
       "alt": "画面を選んだときのインスペクター。「画像を差し替える」"
     },
@@ -2696,7 +2751,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-map.png",
-        "hash": "sha256:b3201f7faf7ba741daf5b7eb1be4384024d8fc8c1d512b458c178d8a6444509d",
+        "hash": "sha256:4666b9e16976c2cca0f5dfa67c367b9def0446bb3485a4b97b795d251b99bdc4",
         "mediaType": "image/png",
         "width": 2240,
         "height": 808
@@ -2708,7 +2763,7 @@
       "kind": "image",
       "source": {
         "path": "assets/flow-map-red.png",
-        "hash": "sha256:f1ff3142452da69973636946d4849025d7e39fef3bf4babd4ad8255daaeda2aa",
+        "hash": "sha256:75def3f7072c2ad8770838f446d6fc7d599730d378ae099f4cdedc55953f51e3",
         "mediaType": "image/png",
         "width": 2240,
         "height": 808
@@ -2720,7 +2775,7 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-editor.png",
-        "hash": "sha256:c2ab2fda14fae13a67aac05d580e549ea506e74b342ad843ed76da52389b3c19",
+        "hash": "sha256:a9e1e1f8702c3e7abdf075557fd2c9f37be3237b6ce18dca7fac05f93cb4c226",
         "mediaType": "image/png",
         "width": 1154,
         "height": 1304
@@ -2732,7 +2787,7 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-buttons.png",
-        "hash": "sha256:44059f235a26559f4ac2f81e470019d1fedb88147acf2525e419b2cb809da522",
+        "hash": "sha256:331c5102c62abb48f53a2e98fa85c0c18e62398c05c368f28dd00dcb2f685846",
         "mediaType": "image/png",
         "width": 1122,
         "height": 260
@@ -2744,7 +2799,7 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-expected.png",
-        "hash": "sha256:1444708e1478773b67dfaa0ceebe1c2dc354a52523b2fc34e0e0950a79ced3e4",
+        "hash": "sha256:80943b5795a1ebb8d383f579fdfdb7521e8545157b11731978b2e02ff13dd7ae",
         "mediaType": "image/png",
         "width": 1154,
         "height": 1304
@@ -2756,10 +2811,10 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-figure.png",
-        "hash": "sha256:690acdc5f4a387f7c3b56fa57aef48a0001a5bbd7014bc5dd385f45c36b5cbdd",
+        "hash": "sha256:30eb6c6a980b4586192bd515f605c711e4f289008cc109e5928bd0d441d38fc5",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1110
+        "height": 1104
       },
       "alt": "手順を選んだときのインスペクター。「図」"
     },
@@ -2768,10 +2823,10 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-branch.png",
-        "hash": "sha256:619a5803e7c004a4446609d0e299f5813725b7b42cf2a27e4b5c999eaa57703a",
+        "hash": "sha256:0edd3bb1b713ddeba26d1bae7d1d09cbd53274b7491f3f1d253174e3a58a8201",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1110
+        "height": 1104
       },
       "alt": "手順を選んだときのインスペクター。「分岐（この手順の後の行き先）」"
     },
@@ -2780,10 +2835,10 @@
       "kind": "image",
       "source": {
         "path": "assets/proc-branch-added.png",
-        "hash": "sha256:7323a8c54a123544e3cdce2ec9f5bd153d41ced3d087cf246e79c8cd672dab21",
+        "hash": "sha256:d543afc3f48ba20e41ac1cc676c7aece03662c2a5d8ab3598a0a26f374966c96",
         "mediaType": "image/png",
         "width": 612,
-        "height": 1278
+        "height": 1272
       },
       "alt": "「＋ 行き先」を押した後。条件と行き先の欄が出る"
     },
@@ -2840,7 +2895,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ts-question.png",
-        "hash": "sha256:3668a553e1b9627fbab1fe729b3ae49357f1ed1845a0fc91e3765c347dc0e767",
+        "hash": "sha256:8200b61d9abb79811252937a044d8a0e5128225eb0f328723650f7838fc85eec",
         "mediaType": "image/png",
         "width": 1154,
         "height": 1304
@@ -2852,7 +2907,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ts-answers.png",
-        "hash": "sha256:50dafebd749dce4eb6c997c2de476d3d836decc571998ae692d9ca63ccaf2bbd",
+        "hash": "sha256:2b5501b5c88fe991349f0e71f3d99ed04f7cb53b7c0d80830d1f52be9dd989f7",
         "mediaType": "image/png",
         "width": 1154,
         "height": 1304
@@ -2864,7 +2919,7 @@
       "kind": "image",
       "source": {
         "path": "assets/ts-resolution.png",
-        "hash": "sha256:3a15aeec7b6339b9912975f30a4e5c78c7904163de82327b51f764c62b2b863f",
+        "hash": "sha256:4dfbcdfa240f70e134eed6529076d4429ede3e4b3524a6f32c6f436b234aa7e3",
         "mediaType": "image/png",
         "width": 1154,
         "height": 1304
@@ -2876,7 +2931,7 @@
       "kind": "image",
       "source": {
         "path": "assets/topic-add.png",
-        "hash": "sha256:1c4f6938a8f02c549d0dde1cdf2c7d2192d2f26796fa44123f9a176f744f9944",
+        "hash": "sha256:22ef2b99b3b38415d2ffa608b5b6dad43ae0af6f5a6a79df05f8375bfe31c35d",
         "mediaType": "image/png",
         "width": 522,
         "height": 1304
@@ -2888,10 +2943,10 @@
       "kind": "image",
       "source": {
         "path": "assets/topic-inspector.png",
-        "hash": "sha256:641b52b94bc59d6771aae33044d04e3f5ac4d9ce03addaab2f3f9a983db2a41a",
+        "hash": "sha256:fd23c80bc111405626f4266e2bc2c530bec014f597cd144dc6b1de0fe8620ae3",
         "mediaType": "image/png",
         "width": 612,
-        "height": 972
+        "height": 964
       },
       "alt": "Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」"
     },
@@ -2900,7 +2955,7 @@
       "kind": "image",
       "source": {
         "path": "assets/topic-move.png",
-        "hash": "sha256:079b7d9178de3f80a28acb60e0b20f564752ba4e58dba9ba0fb5fae28613876a",
+        "hash": "sha256:ff8318f2bd21998271469e0f52b43568f98204aecfd92afc213f604eb2950a23",
         "mediaType": "image/png",
         "width": 522,
         "height": 1304
@@ -2911,8 +2966,32 @@
       "id": "asset-50",
       "kind": "image",
       "source": {
+        "path": "assets/group-tree.png",
+        "hash": "sha256:5d7ce64638ebc3e035c56d757168b5c0b7619daf1fcf2cbbd708b9eb7086fff6",
+        "mediaType": "image/png",
+        "width": 522,
+        "height": 1304
+      },
+      "alt": "構成ツリーの、まとまりの見出しと「まとまりを追加」"
+    },
+    {
+      "id": "asset-51",
+      "kind": "image",
+      "source": {
+        "path": "assets/group-inspector.png",
+        "hash": "sha256:8245a21ca18ff9cba83dbc5d35072f7e296faa955dc707a5993b40dd927d519e",
+        "mediaType": "image/png",
+        "width": 612,
+        "height": 1120
+      },
+      "alt": "Topic を選んだときのインスペクターの「目次のまとまり」"
+    },
+    {
+      "id": "asset-52",
+      "kind": "image",
+      "source": {
         "path": "assets/scope-list.png",
-        "hash": "sha256:38e9414b6f60434d740fb914ca196906736d602c45126d733934a54aecd16d1a",
+        "hash": "sha256:a33469dcaebf35fa919ef6deb4b50963c5557c0ced88666d3609d918ef73918d",
         "mediaType": "image/png",
         "width": 612,
         "height": 1304
@@ -2920,7 +2999,7 @@
       "alt": "「マニュアル」のインスペクターの「適用範囲（Scope）」"
     },
     {
-      "id": "asset-51",
+      "id": "asset-53",
       "kind": "image",
       "source": {
         "path": "assets/scope-refs.png",
@@ -2932,7 +3011,7 @@
       "alt": "手順の Topic の上の「適用範囲」"
     },
     {
-      "id": "asset-52",
+      "id": "asset-54",
       "kind": "image",
       "source": {
         "path": "assets/assets-drawer.png",
@@ -2944,11 +3023,11 @@
       "alt": "下の「素材」。画像の一覧と、「画像を追加」"
     },
     {
-      "id": "asset-53",
+      "id": "asset-55",
       "kind": "image",
       "source": {
         "path": "assets/asset-form.png",
-        "hash": "sha256:e0320ac08ef468bfbe3064327c029ca469c2f626d4132e3c9011f599bd3737a3",
+        "hash": "sha256:7920a98c4574690bd8883dcd310559d9b4c1a4b6ce0f1e5b2ace61e1370457c9",
         "mediaType": "image/png",
         "width": 612,
         "height": 728
@@ -2956,11 +3035,11 @@
       "alt": "素材を選んだときのインスペクター。「代替テキスト」"
     },
     {
-      "id": "asset-54",
+      "id": "asset-56",
       "kind": "image",
       "source": {
         "path": "assets/asset-remove.png",
-        "hash": "sha256:0664dc625d98b740977356a63c5db0473a7183da5f37cc24b40d60bcfdb0a901",
+        "hash": "sha256:c081073f80a729861e5790cb64dac6812672e601184d7d0d9867d5f03f07b26c",
         "mediaType": "image/png",
         "width": 612,
         "height": 718
@@ -2968,11 +3047,11 @@
       "alt": "素材を選んだときのインスペクター。「この素材を削除」"
     },
     {
-      "id": "asset-55",
+      "id": "asset-57",
       "kind": "image",
       "source": {
         "path": "assets/asset-mask-button.png",
-        "hash": "sha256:97ca32fce382aab83f5e6f263432f8c5f6743430123934d1e3556dcc10204eb6",
+        "hash": "sha256:f40f303975735bb97deb7487e03c89e2294af31ad676c358473f5ce47667080d",
         "mediaType": "image/png",
         "width": 612,
         "height": 718
@@ -2980,11 +3059,11 @@
       "alt": "素材を選んだときのインスペクター。「マスク（塗りつぶし）」"
     },
     {
-      "id": "asset-56",
+      "id": "asset-58",
       "kind": "image",
       "source": {
         "path": "assets/mask-dialog.png",
-        "hash": "sha256:e67ecf52e31b6bcb41004fde42fba6185726288d2ba7a4a2ae790e1be907ad8a",
+        "hash": "sha256:58fd08ad26b227781d878f2405875d3d3daa2effa89da8acda4861bbf50e6781",
         "mediaType": "image/png",
         "width": 2024,
         "height": 1228
@@ -2992,11 +3071,11 @@
       "alt": "マスクの画面。隠したい場所を囲んだところ"
     },
     {
-      "id": "asset-57",
+      "id": "asset-59",
       "kind": "image",
       "source": {
         "path": "assets/check-panel.png",
-        "hash": "sha256:38b66fc77fa11a3867c013ffc87345cbac11d5a76af5d8fd74602a1149d8171e",
+        "hash": "sha256:a1ec929931742634f57cc98e316946422e267fe59190462a9941fc7ebc3be3c2",
         "mediaType": "image/png",
         "width": 2240,
         "height": 664
@@ -3004,11 +3083,11 @@
       "alt": "下の「検査」。エラーと警告が Topic ごとに並ぶ"
     },
     {
-      "id": "asset-58",
+      "id": "asset-60",
       "kind": "image",
       "source": {
         "path": "assets/play-2.jpg",
-        "hash": "sha256:4a9f7bf6c61e878917fe0774ed81f1ea93478f9a1040650989cc52c7f5e008d9",
+        "hash": "sha256:ce918a92d804bafcdc16ad002ed9f0d5af863eabf5c88168e32af7c32dbcefa2",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -3016,11 +3095,11 @@
       "alt": "ホットスポットを押して、次の画面へ移ったところ"
     },
     {
-      "id": "asset-59",
+      "id": "asset-61",
       "kind": "image",
       "source": {
         "path": "assets/file-menu-save.png",
-        "hash": "sha256:43b0c51f3e55a80d6761f5a795cb13e4a15d9417e73af5c30ef45f7ee14c61c8",
+        "hash": "sha256:15a4c89eb0ee003b3abe6ff636f5ee5c5a70b4bebe962646e07960691babff07",
         "mediaType": "image/png",
         "width": 502,
         "height": 698
@@ -3028,11 +3107,11 @@
       "alt": "「ファイル」のメニューの「保存」と「名前を付けて保存…」"
     },
     {
-      "id": "asset-60",
+      "id": "asset-62",
       "kind": "image",
       "source": {
         "path": "assets/file-menu-open.png",
-        "hash": "sha256:02aa70f2b5bcc8a08f097c8bce5cfddd4cd97f992e3cd0ae466afe464c84331b",
+        "hash": "sha256:032dad6012e7a36320b9a8867a984b82fdba026998e14d622df563cc30e3596c",
         "mediaType": "image/png",
         "width": 502,
         "height": 698
@@ -3040,11 +3119,11 @@
       "alt": "「ファイル」のメニューの「開く…」"
     },
     {
-      "id": "asset-61",
+      "id": "asset-63",
       "kind": "image",
       "source": {
         "path": "assets/file-menu-import.png",
-        "hash": "sha256:85cc1e19b8b5af5de537cb4e56e8ca1f8ab986fbd5a71c744e887dc5a9186be3",
+        "hash": "sha256:65775472c03da50623c66538eaf16a3b2642ffc8bc576c3ad38696c640818b5c",
         "mediaType": "image/png",
         "width": 502,
         "height": 698
@@ -3052,16 +3131,101 @@
       "alt": "「ファイル」のメニューの「展開したフォルダーから取り込む…」"
     },
     {
-      "id": "asset-62",
+      "id": "asset-64",
       "kind": "image",
       "source": {
         "path": "assets/file-menu-export.png",
-        "hash": "sha256:87ca20f712d96fd5dc3128ec1b1d468ddaf533b5f68363107210cc72343e03eb",
+        "hash": "sha256:fa2fa412701f3a89cf7e79264682ff047a48cde02363697c7fbf44284263432f",
         "mediaType": "image/png",
         "width": 502,
         "height": 698
       },
       "alt": "「ファイル」のメニューの「HTML としてエクスポート…」"
+    }
+  ],
+  "topicGroups": [
+    {
+      "id": "group-1",
+      "title": "はじめに",
+      "topicRefs": [
+        "topic-1",
+        "topic-2",
+        "topic-3",
+        "topic-4",
+        "topic-5"
+      ]
+    },
+    {
+      "id": "group-2",
+      "title": "画面の流れを作る",
+      "topicRefs": [
+        "topic-6",
+        "topic-7",
+        "topic-8",
+        "topic-9",
+        "topic-10",
+        "topic-11",
+        "topic-12"
+      ]
+    },
+    {
+      "id": "group-3",
+      "title": "手順を書く",
+      "topicRefs": [
+        "topic-13",
+        "topic-14",
+        "topic-15",
+        "topic-16",
+        "topic-17"
+      ]
+    },
+    {
+      "id": "group-4",
+      "title": "説明を書く",
+      "topicRefs": [
+        "topic-18",
+        "topic-19",
+        "topic-20"
+      ]
+    },
+    {
+      "id": "group-5",
+      "title": "困ったときを書く",
+      "topicRefs": [
+        "topic-21",
+        "topic-22"
+      ]
+    },
+    {
+      "id": "group-6",
+      "title": "共通の操作",
+      "topicRefs": [
+        "topic-23",
+        "topic-24",
+        "topic-25",
+        "topic-26",
+        "topic-27",
+        "topic-28",
+        "topic-29"
+      ]
+    },
+    {
+      "id": "group-7",
+      "title": "ファイル",
+      "topicRefs": [
+        "topic-30",
+        "topic-31",
+        "topic-32",
+        "topic-33"
+      ]
+    },
+    {
+      "id": "group-8",
+      "title": "知っておくこと",
+      "topicRefs": [
+        "topic-34",
+        "topic-35"
+      ]
     }
   ]
 }

@@ -12,12 +12,14 @@ export { createStore, type Readable, type Writable } from './store.js';
 export { assetSize, assetUrl, displayFile, fileUrl, findAsset } from './assets.js';
 export {
   applicableBlocks,
+  applicableContents,
   applicableScreens,
   applicableSteps,
   applicableTopics,
   isApplicable,
   listScopeProperties,
   parseScopeSelection,
+  type ContentsSection,
   type ScopeProperty,
   type ScopeSelection
 } from './scope.js';

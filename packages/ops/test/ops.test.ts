@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateManual, type Manual } from '@shuji-bonji/experiential-manual-model';
+import { tableOfContents, validateManual, type Manual } from '@shuji-bonji/experiential-manual-model';
 import {
   scaleHotspots,
   moveHotspot,
@@ -56,7 +56,12 @@ import {
   updateManual,
   updateScreen,
   updateStep,
-  updateTopic
+  updateTopic,
+  addTopicGroup,
+  updateTopicGroup,
+  moveTopicGroup,
+  removeTopicGroup,
+  setTopicGroup
 } from '../src/index';
 import { loadKenbaiki } from './fixtures';
 
@@ -118,6 +123,146 @@ describe('Topic', () => {
     m = removeTopic(m, a.id);
     expect(m.topics.map((t) => t.id)).toEqual([b.id]);
     expect(() => removeTopic(m, 'nothing')).toThrow(OpError);
+  });
+});
+
+describe('目次のまとまり（model 0.5.0）', () => {
+  const toc = (m: Manual) => tableOfContents(m).map((s) => [s.group?.title ?? null, s.topics.map((t) => t.title)]);
+  /** Topic 一〜五（topic-1〜5）を持つ Manual */
+  const five = (): Manual => ['一', '二', '三', '四', '五'].reduce((m, title) => addTopic(m, 'description', title).manual, newManual('m', 'x'));
+
+  it('まとまりを足し、Topic を入れ、見出しを直し、並べ替えられる', () => {
+    let m = five();
+    const g1 = addTopicGroup(m, 'はじめに');
+    const g2 = addTopicGroup(g1.manual, '使い方');
+    expect([g1.id, g2.id]).toEqual(['group-1', 'group-2']);
+    m = g2.manual;
+    m = setTopicGroup(m, 'topic-2', g1.id);
+    m = setTopicGroup(m, 'topic-1', g1.id);
+    m = setTopicGroup(m, 'topic-4', g2.id);
+    expect(toc(m)).toEqual([
+      [null, ['三', '五']],
+      ['はじめに', ['二', '一']],
+      ['使い方', ['四']]
+    ]);
+    m = updateTopicGroup(m, g2.id, { title: '操作' });
+    m = moveTopicGroup(m, g2.id, -1);
+    m = moveTopicGroup(m, g2.id, -1); // 端では何も起きない
+    expect(toc(m).map((s) => s[0])).toEqual([null, '操作', 'はじめに']);
+    // Topic の本体の並び（topics）は変わらない
+    expect(m.topics.map((t) => t.id)).toEqual(['topic-1', 'topic-2', 'topic-3', 'topic-4', 'topic-5']);
+    expect(validateManual(m).errors).toEqual([]);
+    expect(() => setTopicGroup(m, 'topic-1', 'nothing')).toThrow(OpError);
+    expect(() => setTopicGroup(m, 'nothing', g1.id)).toThrow(OpError);
+    expect(() => updateTopicGroup(m, 'nothing', { title: 'x' })).toThrow(OpError);
+  });
+
+  it('Topic は 1 つのまとまりにだけ入る。別のまとまりへ移すと、元のまとまりから外れる', () => {
+    let m = addTopicGroup(addTopicGroup(five(), 'A').manual, 'B').manual;
+    m = setTopicGroup(m, 'topic-1', 'group-1');
+    m = setTopicGroup(m, 'topic-1', 'group-2');
+    expect(m.topicGroups).toEqual([
+      { id: 'group-1', title: 'A', topicRefs: [] },
+      { id: 'group-2', title: 'B', topicRefs: ['topic-1'] }
+    ]);
+    const same = setTopicGroup(m, 'topic-1', 'group-2'); // 既に入っているときは変えない
+    expect(same).toEqual(m);
+    m = setTopicGroup(m, 'topic-1', null);
+    expect(m.topicGroups!.map((g) => g.topicRefs)).toEqual([[], []]);
+  });
+
+  it('moveTopic は、まとまりの中ではその中だけで、外では入っていない Topic どうしで入れ替える', () => {
+    let m = addTopicGroup(five(), 'A').manual;
+    m = setTopicGroup(m, 'topic-2', 'group-1');
+    m = setTopicGroup(m, 'topic-4', 'group-1');
+    // まとまりの中
+    m = moveTopic(m, 'topic-4', -1);
+    expect(m.topicGroups![0].topicRefs).toEqual(['topic-4', 'topic-2']);
+    m = moveTopic(m, 'topic-4', -1); // 端では何も起きず、まとまりの外へ出ない
+    expect(m.topicGroups![0].topicRefs).toEqual(['topic-4', 'topic-2']);
+    expect(m.topics.map((t) => t.id)).toEqual(['topic-1', 'topic-2', 'topic-3', 'topic-4', 'topic-5']);
+    // まとまりの外（一・三・五）。間にあるまとまりの Topic（二・四）を飛ばして入れ替える
+    m = moveTopic(m, 'topic-1', 1);
+    expect(toc(m)[0]).toEqual([null, ['三', '一', '五']]);
+    m = moveTopic(m, 'topic-5', -2);
+    expect(toc(m)[0]).toEqual([null, ['五', '三', '一']]);
+    m = moveTopic(m, 'topic-5', -1);
+    expect(toc(m)[0]).toEqual([null, ['五', '三', '一']]);
+  });
+
+  it('addTopic に groupId を渡すと、そのまとまりの末尾に入る', () => {
+    const g = addTopicGroup(five(), 'A');
+    const added = addTopic(g.manual, 'procedure', '六', g.id);
+    expect(added.manual.topicGroups![0].topicRefs).toEqual([added.id]);
+    expect(() => addTopic(g.manual, 'procedure', '六', 'nothing')).toThrow(OpError);
+  });
+
+  it('Topic を消すと、まとまりからも外れる。まとまりを消しても Topic は残る', () => {
+    let m = addTopicGroup(five(), 'A').manual;
+    m = setTopicGroup(m, 'topic-1', 'group-1');
+    m = setTopicGroup(m, 'topic-2', 'group-1');
+    m = removeTopic(m, 'topic-1');
+    expect(m.topicGroups![0].topicRefs).toEqual(['topic-2']);
+    expect(validateManual(m).errors).toEqual([]);
+    m = removeTopicGroup(m, 'group-1');
+    expect(m.topicGroups).toBeUndefined(); // 最後の 1 つを消すと、項目ごと無くなる
+    expect(m.topics).toHaveLength(4);
+    expect(() => removeTopicGroup(m, 'group-1')).toThrow(OpError);
+  });
+
+  it('まとまりの id は、ほかの id と重ならない', () => {
+    const m = addTopicGroup(addTopicGroup(five(), 'A').manual, 'B').manual;
+    expect(nextId(m, 'group')).toBe('group-3');
+  });
+});
+
+describe('model 0.3.0〜0.5.0 の項目', () => {
+  it('操作を適用しても、画面に入力欄の無い項目（prerequisites・description・callout・natoStockNumber・topicGroups）が残る', () => {
+    const base: Manual = {
+      id: 'm',
+      title: 'x',
+      version: { number: '1.0' },
+      language: 'ja',
+      assets: [{ id: 'asset-1', kind: 'image', source: { path: 'a.png' } }],
+      topics: [
+        {
+          id: 'topic-1',
+          kind: 'procedure',
+          title: '交換する',
+          steps: [{ id: 'step-1', text: '外す' }],
+          prerequisites: {
+            conditions: [{ text: '電源を切ってある' }],
+            personnel: [{ role: '操作員', count: 2 }],
+            supplies: [{ name: '洗浄液', quantity: '1', unit: 'L', natoStockNumber: '6850-00-181-7933' }],
+            safety: [{ level: 'warning', text: '感電に注意' }]
+          }
+        },
+        {
+          id: 'topic-2',
+          kind: 'screenFlow',
+          title: '画面',
+          startScreenRef: 'screen-1',
+          screens: [
+            {
+              id: 'screen-1',
+              assetRef: 'asset-1',
+              hotspots: [{ id: 'hotspot-1', label: '[Exit]', description: 'メイン画面に戻る', callout: '3', shape: 'rect', coords: [0, 0, 10, 10] }]
+            }
+          ]
+        }
+      ],
+      topicGroups: [{ id: 'group-1', title: 'はじめに', topicRefs: ['topic-1', 'topic-2'] }]
+    };
+    expect(validateManual(base).errors).toEqual([]);
+    let m = updateTopic(base, 'topic-1', { title: '交換します' });
+    m = addStep(m, 'topic-1', '付ける').manual;
+    m = updateHotspot(m, 'topic-2', 'screen-1', 'hotspot-1', { label: '[終了]' });
+    m = moveHotspot(m, 'topic-2', 'screen-1', 'hotspot-1', 5, 5);
+    m = updateManual(m, { title: 'y' });
+    expect(m.topics[0].prerequisites).toEqual(base.topics[0].prerequisites);
+    expect(m.topics[1].screens![0].hotspots[0]).toMatchObject({ label: '[終了]', description: 'メイン画面に戻る', callout: '3' });
+    expect(m.topicGroups).toEqual(base.topicGroups);
+    expect(validateManual(m).errors).toEqual([]);
   });
 });
 

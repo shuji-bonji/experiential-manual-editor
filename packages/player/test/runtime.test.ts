@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import type { Manual } from '@shuji-bonji/experiential-manual-model';
 import { describe, expect, it } from 'vitest';
 import {
+  applicableContents,
   applicableSteps,
   applicableTopics,
   createFlow,
@@ -67,6 +68,36 @@ describe('scope', () => {
     );
     expect(filtered.map((s) => s.id)).toEqual(steps.map((s) => s.id));
     expect(JSON.stringify(steps)).toBe(before);
+  });
+});
+
+describe('目次のまとまり（model 0.5.0）', () => {
+  const shape = (m: Manual, selection = {}) => applicableContents(m, selection).map((s) => [s.group?.title ?? null, s.topics.map((t) => t.id)]);
+
+  it('まとまりが無ければ、見出しの無い区切り 1 つに topics の順で並ぶ', () => {
+    const ids = manual.topics.map((t) => t.id);
+    expect(shape({ ...manual, topicGroups: undefined })).toEqual([[null, ids]]);
+  });
+
+  it('まとまりの順に並べ、適用範囲に合わない Topic と、Topic の残らないまとまりを除く', () => {
+    const m: Manual = {
+      ...manual,
+      topicGroups: [
+        { id: 'g-1', title: '係員', topicRefs: ['topic-open-door'] },
+        { id: 'g-2', title: '使い方', topicRefs: ['topic-no-ticket', 'topic-buy'] },
+        { id: 'g-3', title: '空', topicRefs: [] }
+      ]
+    };
+    expect(shape(m)).toEqual([
+      [null, ['topic-overview']],
+      ['係員', ['topic-open-door']],
+      ['使い方', ['topic-no-ticket', 'topic-buy']]
+    ]);
+    // topic-open-door は MV-50・MV-60 だけの Topic。MV-70 を選ぶと、Topic もまとまり「係員」も目次から消える
+    expect(shape(m, { model: 'MV-70' })).toEqual([
+      [null, ['topic-overview']],
+      ['使い方', ['topic-no-ticket', 'topic-buy']]
+    ]);
   });
 });
 

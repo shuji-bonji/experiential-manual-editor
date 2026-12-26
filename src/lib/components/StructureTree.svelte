@@ -1,12 +1,14 @@
 <!--
   E-0 の構成ツリー: 先頭に「マニュアル」（題名・版・適用範囲をインスペクターで編集する）、その下に Topic › 画面（または手順）の 2 段。
+  目次のまとまり（model 0.5.0 の topicGroups）があるときは、目次と同じ順（tableOfContents）で、まとまりの見出しの下に Topic を並べる。
+  見出しはその場で書き直せる。Topic を入れるまとまりは、Topic のインスペクターで選ぶ。
   印: ● 開始画面、⚠ 問題あり、◀ 選択中。ツリー・ステージ・インスペクターの選択は editor.selection の 1 つを指す。
   並べ替えは ↑↓（ドラッグは後の版）。Topic の題名・種類の編集はインスペクターで行う。
 -->
 <script lang="ts">
-  import type { TopicKind } from '@shuji-bonji/experiential-manual-model';
+  import { tableOfContents, type TopicKind } from '@shuji-bonji/experiential-manual-model';
   import { editor } from '$lib/state.svelte';
-  import { flattenSteps, moveScreen, moveTopic } from '@shuji-bonji/experiential-manual-ops';
+  import { addTopicGroup, flattenSteps, moveScreen, moveTopic, moveTopicGroup, removeTopicGroup, updateTopicGroup } from '@shuji-bonji/experiential-manual-ops';
   import { locateIssue } from '$lib/issues';
   import { t } from '$lib/i18n';
 
@@ -18,6 +20,14 @@
   let collapsed = $state(new Set<string>());
 
   const sel = $derived(editor.selection);
+  /** 目次と同じ順の区切り。まとまりが無ければ、見出しの無い区切り 1 つ */
+  const sections = $derived(tableOfContents(editor.manual));
+  const groups = $derived(editor.manual.topicGroups ?? []);
+
+  function removeGroup(id: string, title: string) {
+    if (!confirm(t('group.confirmRemove', { title }))) return;
+    editor.apply((m) => removeTopicGroup(m, id));
+  }
   /** マニュアル自体や素材を選んでいるときは、Topic・画面・手順の行に選択の印を付けない */
   const plain = $derived(!sel.root && !sel.assetId);
 
@@ -68,8 +78,31 @@
   {#if editor.manual.topics.length === 0}
     <p class="muted small">{t('topic.empty')}</p>
   {/if}
-  <ul class="topics">
-    {#each editor.manual.topics as topic, i (topic.id)}
+  {#each sections as section (section.group?.id ?? '')}
+  {@const group = section.group}
+  {#if group}
+    {@const g = groups.findIndex((x) => x.id === group.id)}
+    <div class="row-item group" data-testid="tree-group">
+      <input
+        type="text"
+        class="group-title"
+        value={group.title}
+        aria-label={t('group.title')}
+        oninput={(e) => editor.apply((m) => updateTopicGroup(m, group.id, { title: e.currentTarget.value }), `group-title:${group.id}`)}
+        data-testid="tree-group-title"
+      />
+      <span class="actions">
+        <button type="button" class="mini" disabled={g === 0} onclick={() => editor.apply((m) => moveTopicGroup(m, group.id, -1))} aria-label={t('group.up', { title: group.title })}>↑</button>
+        <button type="button" class="mini" disabled={g === groups.length - 1} onclick={() => editor.apply((m) => moveTopicGroup(m, group.id, 1))} aria-label={t('group.down', { title: group.title })}>↓</button>
+        <button type="button" class="mini" onclick={() => removeGroup(group.id, group.title)} aria-label={t('group.remove', { title: group.title })} data-testid="tree-group-remove">×</button>
+      </span>
+    </div>
+    {#if section.topics.length === 0}
+      <p class="muted small group-empty">{t('group.empty')}</p>
+    {/if}
+  {/if}
+  <ul class="topics" class:grouped={group !== undefined}>
+    {#each section.topics as topic, i (topic.id)}
       {@const open = !collapsed.has(topic.id)}
       {@const isTopic = sel.topicId === topic.id}
       <li>
@@ -83,7 +116,7 @@
           {#if isTopic}
             <span class="actions">
               <button type="button" class="mini" disabled={i === 0} onclick={() => editor.apply((m) => moveTopic(m, topic.id, -1))} aria-label={t('common.up')}>↑</button>
-              <button type="button" class="mini" disabled={i === editor.manual.topics.length - 1} onclick={() => editor.apply((m) => moveTopic(m, topic.id, 1))} aria-label={t('common.down')}>↓</button>
+              <button type="button" class="mini" disabled={i === section.topics.length - 1} onclick={() => editor.apply((m) => moveTopic(m, topic.id, 1))} aria-label={t('common.down')}>↓</button>
             </span>
           {/if}
         </div>
@@ -132,6 +165,7 @@
       </li>
     {/each}
   </ul>
+  {/each}
 
   <div class="row add-topic">
     <select bind:value={newKind} aria-label={t('topic.newKind')}>
@@ -140,6 +174,9 @@
       {/each}
     </select>
     <button class="btn small primary" type="button" onclick={() => editor.createTopic(newKind)} data-testid="add-topic">{t('topic.add')}</button>
+  </div>
+  <div class="row add-group">
+    <button class="btn small" type="button" onclick={() => editor.apply((m) => addTopicGroup(m, t('group.newTitle', { n: (m.topicGroups?.length ?? 0) + 1 })))} title={t('group.addHelp')} data-testid="add-group">{t('group.add')}</button>
   </div>
 </nav>
 
@@ -261,6 +298,37 @@
   }
   .add-topic {
     margin-top: 0.6rem;
+  }
+  .add-group {
+    margin-top: 0.3rem;
+  }
+  .row-item.group {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding-top: 0.3rem;
+  }
+  .group-title {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 0.15rem 0.3rem;
+  }
+  .group-title:hover,
+  .group-title:focus {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .group-empty {
+    margin: 0.1rem 0 0.2rem 0.4rem;
   }
   .add-topic select {
     flex: 1;

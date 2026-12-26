@@ -30,6 +30,10 @@ describe('glossIssue: validateManual の文を日本語にする', () => {
     expect(glossIssue('transition target "x" is not a screen or step id')).toContain('見つかりません');
     expect(glossIssue('asset "a" is not used')).toContain('使われていません');
     expect(glossIssue('rect needs 4 numbers [x1, y1, x2, y2], got 3')).toBe('矩形の座標は 4 numbers [x1, y1, x2, y2] が必要ですが、3 個です。');
+    expect(glossIssue('topic "t1" is not in any group (it is listed before the first group)')).toContain('どのまとまりにも入っていません');
+    expect(glossIssue('group has no topics')).toContain('Topic が入っていません');
+    expect(glossIssue('topic "t1" is already in a group (at /topicGroups/0/topicRefs/0)')).toContain('2 回');
+    expect(glossIssue('topicRef "x" is not a topic id')).toContain('Topic がありません');
     expect(glossIssue('something unexpected')).toBeUndefined();
   });
 });

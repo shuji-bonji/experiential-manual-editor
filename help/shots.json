@@ -31,12 +31,12 @@
       "file": "flow-screen-start.png",
       "alt": "画面を選んだときのインスペクター。「開始画面にする」と「↑」「↓」",
       "width": 612,
-      "height": 634,
+      "height": 628,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 317
+        "height": 314
       },
       "marks": {
         "start": [
@@ -73,12 +73,12 @@
       "file": "flow-screen-replace.png",
       "alt": "画面を選んだときのインスペクター。「画像を差し替える」",
       "width": 612,
-      "height": 634,
+      "height": 628,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 317
+        "height": 314
       },
       "marks": {
         "replace": [
@@ -94,19 +94,19 @@
       "file": "flow-screen-remove.png",
       "alt": "画面を選んだときのインスペクター。「この画面を削除」",
       "width": 612,
-      "height": 634,
+      "height": 628,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 317
+        "height": 314
       },
       "marks": {
         "remove": [
           37,
-          560,
+          554,
           590,
-          609
+          603
         ]
       }
     },
@@ -129,12 +129,12 @@
       "file": "flow-hotspot-label.png",
       "alt": "ホットスポットのインスペクター。「ラベル」と「操作の種類」",
       "width": 612,
-      "height": 1154,
+      "height": 1152,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 577
+        "height": 576
       },
       "marks": {
         "label": [
@@ -150,19 +150,19 @@
       "file": "flow-hotspot-transition.png",
       "alt": "ホットスポットのインスペクター。「遷移先の画面」",
       "width": 612,
-      "height": 1154,
+      "height": 1152,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 577
+        "height": 576
       },
       "marks": {
         "transition": [
           37,
-          442,
+          440,
           590,
-          500
+          498
         ]
       }
     },
@@ -171,17 +171,17 @@
       "file": "flow-hotspot-remove.png",
       "alt": "ホットスポットのインスペクター。「このホットスポットを削除」",
       "width": 612,
-      "height": 1154,
+      "height": 1152,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 577
+        "height": 576
       },
       "marks": {
         "remove": [
           37,
-          1079,
+          1078,
           590,
           1128
         ]
@@ -808,12 +808,12 @@
       "file": "topic-inspector.png",
       "alt": "Topic を選んだときのインスペクター。「題名」「種類」「概要」と「削除」",
       "width": 612,
-      "height": 972,
+      "height": 964,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 486
+        "height": 482
       },
       "marks": {
         "title": [
@@ -821,6 +821,54 @@
           132,
           590,
           196
+        ]
+      }
+    },
+    {
+      "name": "group-tree",
+      "file": "group-tree.png",
+      "alt": "構成ツリーの、まとまりの見出しと「まとまりを追加」",
+      "width": 522,
+      "height": 1304,
+      "clip": {
+        "x": 0,
+        "y": 37,
+        "width": 261,
+        "height": 652
+      },
+      "marks": {
+        "heading": [
+          23,
+          676,
+          486,
+          737
+        ],
+        "add": [
+          23,
+          1220,
+          235,
+          1269
+        ]
+      }
+    },
+    {
+      "name": "group-inspector",
+      "file": "group-inspector.png",
+      "alt": "Topic を選んだときのインスペクターの「目次のまとまり」",
+      "width": 612,
+      "height": 1120,
+      "clip": {
+        "x": 814,
+        "y": 37,
+        "width": 306,
+        "height": 560
+      },
+      "marks": {
+        "group": [
+          37,
+          447,
+          590,
+          505
         ]
       }
     },
@@ -860,9 +908,9 @@
       "marks": {
         "scope": [
           37,
-          939,
+          937,
           590,
-          1262
+          1260
         ]
       }
     },
@@ -940,12 +988,12 @@
       "file": "proc-figure.png",
       "alt": "手順を選んだときのインスペクター。「図」",
       "width": 612,
-      "height": 1110,
+      "height": 1104,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 555
+        "height": 552
       },
       "marks": {
         "figure": [
@@ -961,12 +1009,12 @@
       "file": "proc-branch.png",
       "alt": "手順を選んだときのインスペクター。「分岐（この手順の後の行き先）」",
       "width": 612,
-      "height": 1110,
+      "height": 1104,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 555
+        "height": 552
       },
       "marks": {
         "branch": [
@@ -982,12 +1030,12 @@
       "file": "proc-branch-added.png",
       "alt": "「＋ 行き先」を押した後。条件と行き先の欄が出る",
       "width": 612,
-      "height": 1278,
+      "height": 1272,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 639
+        "height": 636
       },
       "marks": {
         "branch": [
@@ -1250,12 +1298,12 @@
       "file": "new-manual-info.png",
       "alt": "「マニュアル」のインスペクター。「題名」「言語」「版」「説明」",
       "width": 612,
-      "height": 1014,
+      "height": 1012,
       "clip": {
         "x": 814,
         "y": 37,
         "width": 306,
-        "height": 507
+        "height": 506
       },
       "marks": {
         "title": [
@@ -1329,9 +1377,9 @@
         ],
         "transition": [
           1665,
-          516,
+          514,
           2218,
-          574
+          572
         ]
       }
     },
@@ -1350,9 +1398,9 @@
       "marks": {
         "transition": [
           1665,
-          516,
+          514,
           2218,
-          574
+          572
         ],
         "play": [
           1788,

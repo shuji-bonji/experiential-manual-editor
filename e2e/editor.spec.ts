@@ -11,6 +11,7 @@
  * 9. 知らせ: 「保存しました」は 5 秒で消え、エラーは「閉じる」を押すまで残る
  * 10. 体験で、手順・説明・困ったときの図（素材の画像）が表示される
  * 11. CLI（packages/cli）が書き出した .emanual を開き、体験で押して進める
+ * 12. 目次のまとまり（model 0.5.0）: 見出しを足して Topic を入れ、並べ替えると、保存した JSON に残る（読み手の目次の見出しは 4 で確かめる）
  */
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -222,10 +223,14 @@ test('ヘルプは editor 自身の体験型マニュアルで、押して進め
   await expect(dialog).toContainText('前回の続き');
   await dialog.getByRole('button', { name: /困ったとき$/ }).last().click();
   await expect(dialog).toContainText('画像なし');
+  // 目次には 8 つの見出しが出て、見出しの下に Topic が並ぶ
+  await expect(dialog.locator('nav.toc h3')).toHaveText(['はじめに', '画面の流れを作る', '手順を書く', '説明を書く', '困ったときを書く', '共通の操作', 'ファイル', '知っておくこと']);
+  await expect(dialog.getByRole('list', { name: '説明を書く' }).getByRole('button')).toHaveCount(3);
   // 「例として開く」で editor に読み込める
   await page.getByTestId('help-open-example').click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByTestId('tree-topic')).toHaveCount(34);
+  await expect(page.getByTestId('tree-topic')).toHaveCount(35);
+  await expect(page.getByTestId('tree-group')).toHaveCount(8);
   await expect(page.getByTestId('filename')).toContainText('help.emanual');
 });
 
@@ -606,4 +611,48 @@ test('CLI が書き出した .emanual を開くと、画面・画像・ホット
   expect(saved.manual.assets?.[0].source).toMatchObject({ path: 'assets/top.png', mediaType: 'image/png', width: 800, height: 500 });
   expect(validateManual(saved.manual).ok).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('目次のまとまり: 見出しを足して Topic を入れ、並べ替えると、保存した JSON に残る', async ({ page }) => {
+  await page.getByTestId('help').click();
+  await page.getByTestId('open-example').click();
+  await expect(page.getByTestId('description-editor')).toBeVisible();
+  const topics = page.getByTestId('tree-topic');
+  await expect(topics).toHaveCount(4);
+  // まとまりが無い間は、Topic のインスペクターに「目次のまとまり」の欄を出さない
+  await topics.nth(2).click();
+  await expect(page.getByTestId('topic-title')).toBeVisible();
+  await expect(page.getByTestId('topic-group')).toHaveCount(0);
+
+  // まとまりを 2 つ足し、見出しを書き直す
+  await page.getByTestId('add-group').click();
+  await page.getByTestId('add-group').click();
+  const titles = page.getByTestId('tree-group-title');
+  await titles.nth(0).fill('係員の作業');
+  await titles.nth(1).fill('困ったとき');
+  // 3 番目（前面扉を開ける）を「係員の作業」に、4 番目（きっぷが出てこない）を「困ったとき」に入れる
+  await page.getByTestId('topic-group').selectOption({ label: '係員の作業' });
+  await topics.nth(2).click();
+  await page.getByTestId('topic-group').selectOption({ label: '困ったとき' });
+  // 構成ツリーは目次の順: まとまりに入っていない 2 つ → 係員の作業 → 困ったとき
+  await expect(topics).toHaveText([/券売機の概要/, /乗換案内から/, /前面扉を開ける/, /きっぷが出てこない/]);
+  // 「困ったとき」を上へ動かすと、Topic の順も入れ替わる
+  await page.getByRole('button', { name: 'まとまり「困ったとき」を上へ' }).click();
+  await expect(topics).toHaveText([/券売機の概要/, /乗換案内から/, /きっぷが出てこない/, /前面扉を開ける/]);
+
+  // 保存した JSON に残り、検査に誤りが無い。Topic の本体の並び（topics）は変わらない
+  const saved = await downloadedManual(page);
+  expect(saved.topicGroups).toEqual([
+    { id: 'group-2', title: '困ったとき', topicRefs: ['topic-no-ticket'] },
+    { id: 'group-1', title: '係員の作業', topicRefs: ['topic-open-door'] }
+  ]);
+  expect(saved.topics.map((x) => x.id)).toEqual(['topic-overview', 'topic-buy', 'topic-open-door', 'topic-no-ticket']);
+  expect(validateManual(saved).errors).toEqual([]);
+
+  // まとまりを消しても、Topic は残る
+  await page.getByTestId('tree-group-remove').first().click();
+  await page.getByTestId('tree-group-remove').first().click();
+  await expect(page.getByTestId('tree-group')).toHaveCount(0);
+  await expect(topics).toHaveCount(4);
+  expect((await downloadedManual(page)).topicGroups).toBeUndefined();
 });

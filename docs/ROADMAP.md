@@ -18,9 +18,9 @@ Experiential Manual Editor と Experiential Manual Player を再開するとき�
 | 最後のコミット | `ec3282a`（2026-11-15 06:10 JST）。`main` は `origin/main` と同じ |
 | Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `manual-editor`、`0.1.0`、`private` |
 | Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
-| 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 50 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
-| ヘルプ | `static/help/help.manual.json`（Topic 34 個、図 61 枚）。2026-12-27 に作り直した。題名は「Experiential Manual Editor の使い方」 |
-| model への依存 | `^0.2.0`。model は 0.4.0 まで公開済み（0.3.0 で `Topic.prerequisites`、`Hotspot.description`・`callout`。0.4.0 で `natoStockNumber`）。これらを扱うコードは Editor にも Player にも無い |
+| 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 55 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
+| ヘルプ | `static/help/help.manual.json`（Topic 35 個、目次のまとまり 8 つ、図 64 枚）。2026-12-27 に作り直した。題名は「Experiential Manual Editor の使い方」 |
+| model への依存 | `^0.5.0`（2026-12-27 に上げた）。0.5.0 の目次のまとまり（`Manual.topicGroups`）は、Editor・Player・操作の層・CLI が扱う。0.3.0 の `Topic.prerequisites`、`Hotspot.description`・`callout` と、0.4.0 の `natoStockNumber` は、入力欄と表示がまだ無い（JSON に書いてあれば、開いて保存しても残る） |
 | 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。2026-12-27 に Linux で実行し、svelte-check 0 件、Vitest 124 件（操作の一覧と CLI の 28 件を足した数）、E2E 11 本 |
 | 公開 | npm 未公開、GitHub Pages 未配備 |
 
@@ -147,7 +147,16 @@ Topic の一覧の案です。
 | 4 | 済み。`scripts/help/` の `shots.mjs`（図を撮り、位置を `help/shots.json` に出す）、`topics.mjs`・`make-ops.mjs`（Topic と文を、操作の列の JSON `help/ops.json` にする）、`install.mjs`（`.emanual` を `static/help` に展開する）。前の `scripts/make-help.mjs` は消した |
 | 5 | 済み。34 個の Topic（手順 28、画面の流れ 3、説明 2、困ったとき 1）。操作 591 個、図 61 枚。Editor の「ヘルプ」に出る `static/help` を置き換えた。作り方は `help/README.ja.md` |
 
-残っていること: 順 2（model 0.3.0・0.4.0 の入力欄と、その Topic 2 つ）、順 6（#5 の整理）、目次のまとまり（model への要望）。
+目次のまとまりは、2026-12-27 に入れました。model 0.5.0 に `Manual.topicGroups`（見出しと、Topic の id の並び。1 段だけ）と `tableOfContents` が入り、このリポジトリでは次のとおりです。
+
+| 場所 | できること |
+|---|---|
+| 操作の層（`packages/ops`）と CLI | `addTopicGroup`・`updateTopicGroup`・`moveTopicGroup`・`removeTopicGroup`・`setTopicGroup` の 5 件を足した。`addTopic` に `groupId` を渡すと、そのまとまりに入る。`moveTopic` は、まとまりの中で Topic を入れ替える。`removeTopic` は、まとまりからも外す |
+| Player | 目次（P-0）に、まとまりの見出しを出す。適用範囲で Topic が 1 つも残らないまとまりは、見出しを出さない |
+| Editor | 構成ツリーを目次と同じ順に並べ、見出しをその場で書き直せる。「まとまりを追加」、見出しの「↑」「↓」「×」、Topic のインスペクターの「目次のまとまり」 |
+| ヘルプ | 8 つの見出しを付け、「目次に見出しを付ける」の Topic を足して 35 個にした（操作 624 個、図 64 枚） |
+
+残っていること: 順 2（model 0.3.0・0.4.0 の入力欄と、その Topic 2 つ）、順 6（#5 の整理）。
 
 終わりの状態: Editor の主な操作がそれぞれ 1 つの Topic としてヘルプにあり、`npm run make:help` で作り直せる。
 
@@ -199,7 +208,7 @@ WebMCP（ブラウザーの中の LLM が操作の層を呼ぶ）は、E-1 の�
 決まったこと:
 
 - LLM が入る経路の順序は、先に CLI、WebMCP は後（2026-12-11）。
-- ヘルプの Topic は 34 個。目次のまとまりは model に足す。ダッシュボードは公開の後（2026-12-27。「段階 C」）。
+- ヘルプの Topic は 34 個（目次のまとまりを入れたときに 1 つ足して 35 個）。目次のまとまりは model に足す。ダッシュボードは公開の後（2026-12-27。「段階 C」）。
 - 操作の層は `packages/ops`、CLI は `packages/cli`。失敗は、編集の関数では `OpError`、名前付きの引数で呼ぶ入口では `{ ok: false, code, reason }`（2026-12-27。理由は「段階 B」）。
 
 ## 後の版に回したもの（順序を決めていない）

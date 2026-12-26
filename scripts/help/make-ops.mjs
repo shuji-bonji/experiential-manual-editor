@@ -11,7 +11,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { manual, topics } from './topics.mjs';
+import { groups, manual, topics } from './topics.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const { shots } = JSON.parse(readFileSync(`${ROOT}help/shots.json`, 'utf8'));
@@ -19,7 +19,7 @@ const shotByName = new Map(shots.map((s) => [s.name, s]));
 
 const operations = [];
 const op = (name, args) => operations.push({ op: name, args });
-const count = { asset: 0, topic: 0, step: 0, screen: 0, hotspot: 0, block: 0 };
+const count = { asset: 0, group: 0, topic: 0, step: 0, screen: 0, hotspot: 0, block: 0 };
 const next = (kind) => `${kind}-${++count[kind]}`;
 const fail = (topic, text) => {
   throw new Error(`「${topic.title}」: ${text}`);
@@ -121,16 +121,21 @@ function addScreensOf(topic, topicId) {
   }
 }
 
-for (const topic of topics) {
-  op('addTopic', { kind: topic.kind, title: topic.title });
-  const topicId = next('topic');
-  if (topic.summary) op('updateTopic', { topicId, summary: topic.summary });
-  if (topic.kind === 'procedure' || topic.kind === 'troubleshooting') addStepsOf(topic, topicId);
-  else if (topic.kind === 'description') addBlocksOf(topic, topicId);
-  else if (topic.kind === 'screenFlow') addScreensOf(topic, topicId);
-  else fail(topic, `種類 ${topic.kind} は、操作の列にできません。`);
+// ---- 目次のまとまりと Topic: まとまりを足し、その中に Topic を足す ---------------------------
+for (const group of groups) {
+  op('addTopicGroup', { title: group.title });
+  const groupId = next('group');
+  for (const topic of group.topics) {
+    op('addTopic', { kind: topic.kind, title: topic.title, groupId });
+    const topicId = next('topic');
+    if (topic.summary) op('updateTopic', { topicId, summary: topic.summary });
+    if (topic.kind === 'procedure' || topic.kind === 'troubleshooting') addStepsOf(topic, topicId);
+    else if (topic.kind === 'description') addBlocksOf(topic, topicId);
+    else if (topic.kind === 'screenFlow') addScreensOf(topic, topicId);
+    else fail(topic, `種類 ${topic.kind} は、操作の列にできません。`);
+  }
 }
 
 const out = `${ROOT}help/ops.json`;
 writeFileSync(out, JSON.stringify({ source: 'scripts/help/make-ops.mjs', operations }, null, 2) + '\n');
-console.log(`操作 ${operations.length} 個を ${out} に書き出しました（Topic ${count.topic}、手順 ${count.step}、画面 ${count.screen}、ホットスポット ${count.hotspot}、Block ${count.block}、図 ${count.asset}）。`);
+console.log(`操作 ${operations.length} 個を ${out} に書き出しました（まとまり ${count.group}、Topic ${count.topic}、手順 ${count.step}、画面 ${count.screen}、ホットスポット ${count.hotspot}、Block ${count.block}、図 ${count.asset}）。`);

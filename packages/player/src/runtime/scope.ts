@@ -6,7 +6,7 @@
  * 選んでいる property のそれぞれについて、指された Scope のどれかが選んだ値を含むときに「当てはまる」とする。
  * scopeRefs が無い要素は常に当てはまる。存在しない id は無視する（validateManual が警告する）。
  */
-import type { Block, Manual, Scope, Screen, Step, Topic } from '@shuji-bonji/experiential-manual-model';
+import { tableOfContents, type Block, type Manual, type Scope, type Screen, type Step, type Topic, type TopicGroup } from '@shuji-bonji/experiential-manual-model';
 
 /** property → 選んだ値 */
 export type ScopeSelection = Readonly<Record<string, string>>;
@@ -74,6 +74,23 @@ export function isApplicable(
 
 export function applicableTopics(manual: Manual, selection: ScopeSelection): Topic[] {
   return manual.topics.filter((t) => isApplicable(manual, t.scopeRefs, selection));
+}
+
+/** 目次の 1 区切り。group が無い区切りは、見出しを付けずに並べる Topic */
+export interface ContentsSection {
+  group?: TopicGroup;
+  topics: Topic[];
+}
+
+/**
+ * 目次を、上から表示する順の区切りにして返す（model の tableOfContents の順。0.5.0 の Manual.topicGroups）。
+ * 適用範囲に合わない Topic は除き、Topic が 1 つも残らない区切りは返さない。
+ * まとまりの無いマニュアルでは、見出しの無い区切り 1 つになる。
+ */
+export function applicableContents(manual: Manual, selection: ScopeSelection): ContentsSection[] {
+  return tableOfContents(manual)
+    .map((s) => ({ group: s.group, topics: s.topics.filter((t) => isApplicable(manual, t.scopeRefs, selection)) }))
+    .filter((s) => s.topics.length > 0);
 }
 
 export function applicableScreens(manual: Manual, screens: readonly Screen[], selection: ScopeSelection): Screen[] {

@@ -122,6 +122,10 @@ export function glossIssue(message: string): string | undefined {
   if (message === 'screenFlow topic has no screens') return t('check.msg.noScreens');
   if (message === 'procedure topic has no steps') return t('check.msg.noSteps');
   if (message === 'description topic has no blocks') return t('check.msg.noBlocks');
+  if ((mt = /^topic "([^"]+)" is not in any group/.exec(message))) return t('check.msg.looseTopic');
+  if (message === 'group has no topics') return t('check.msg.emptyGroup');
+  if ((mt = /^topic "([^"]+)" is already in a group/.exec(message))) return t('check.msg.twiceInGroup', { id: mt[1] });
+  if ((mt = /^topicRef "([^"]+)" is not a topic id$/.exec(message))) return t('check.msg.badTopicRef', { id: mt[1] });
   if (message === 'either path or data is required') return t('check.msg.noSource');
   if ((mt = /^(rect|circle|poly) needs (.+), got (\d+)$/.exec(message))) return t('check.msg.coords', { shape: t(`shape.${mt[1]}` as 'shape.rect'), need: mt[2], got: mt[3] });
   if ((mt = /^(\w+) must be a non-empty string$/.exec(message))) return t('check.msg.required', { key: mt[1] });

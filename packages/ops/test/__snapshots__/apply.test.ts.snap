@@ -44,6 +44,24 @@ exports[`applyOperations > すべての操作を、名前付きの引数で 1 �
     },
   ],
   "title": "券売機",
+  "topicGroups": [
+    {
+      "id": "group-2",
+      "title": "操作",
+      "topicRefs": [
+        "topic-4",
+        "topic-5",
+      ],
+    },
+    {
+      "id": "group-1",
+      "title": "はじめに",
+      "topicRefs": [
+        "topic-2",
+        "topic-1",
+      ],
+    },
+  ],
   "topics": [
     {
       "id": "topic-1",
@@ -233,6 +251,12 @@ exports[`applyOperations > すべての操作を、名前付きの引数で 1 �
       "kind": "description",
       "summary": "要約",
       "title": "概要",
+    },
+    {
+      "blocks": [],
+      "id": "topic-5",
+      "kind": "description",
+      "title": "まとまりに足す",
     },
   ],
   "version": {

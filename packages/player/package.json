@@ -42,7 +42,7 @@
     "svelte": "^5.0.0"
   },
   "dependencies": {
-    "@shuji-bonji/experiential-manual-model": "^0.2.0"
+    "@shuji-bonji/experiential-manual-model": "^0.5.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^6.2.4",

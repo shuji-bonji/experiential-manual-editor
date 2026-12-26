@@ -38,7 +38,7 @@
     "emanual": "npm run build -w packages/cli --silent && node packages/cli/dist/emanual.js"
   },
   "dependencies": {
-    "@shuji-bonji/experiential-manual-model": "^0.2.0",
+    "@shuji-bonji/experiential-manual-model": "^0.5.0",
     "@shuji-bonji/experiential-manual-ops": "0.0.0",
     "@shuji-bonji/experiential-manual-player": "0.0.0"
   },

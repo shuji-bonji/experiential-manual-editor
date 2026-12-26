@@ -60,7 +60,15 @@ npm run emanual -- apply more.json --base kenbaiki.emanual --out kenbaiki-2.eman
 }
 ```
 
-足す操作（`addTopic`・`addAsset`・`addScreen`・`addHotspot`・`addStep`・`addBlock`・`addScope`・`insertStepAfter`）は、足したものに id を付けます。id は `topic-1`、`asset-2` のように「種類-番号」の形で、番号はそのマニュアルの中でまだ使われていない最小の数です。同じ操作の列からは、いつも同じ id ができます。後ろの操作は、この id で前の操作が足したものを指します。
+足す操作（`addTopic`・`addTopicGroup`・`addAsset`・`addScreen`・`addHotspot`・`addStep`・`addBlock`・`addScope`・`insertStepAfter`）は、足したものに id を付けます。id は `topic-1`、`asset-2` のように「種類-番号」の形で、番号はそのマニュアルの中でまだ使われていない最小の数です。同じ操作の列からは、いつも同じ id ができます。後ろの操作は、この id で前の操作が足したものを指します。
+
+目次に見出しを付けるときは、先にまとまりを足し、`addTopic` の `groupId` でそのまとまりに Topic を入れます。既にある Topic は `setTopicGroup` で入れます。
+
+```json
+{ "op": "addTopicGroup", "args": { "title": "はじめに" } },
+{ "op": "addTopic", "args": { "kind": "procedure", "title": "電源を入れる", "groupId": "group-1" } },
+{ "op": "setTopicGroup", "args": { "topicId": "topic-1", "groupId": "group-1" } }
+```
 
 ## CLI が行うこと
 

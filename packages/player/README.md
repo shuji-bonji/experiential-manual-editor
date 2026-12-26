@@ -44,7 +44,7 @@ flow.back();                   // STEP1
 | `FaultTree` | P-4. Walks questions and answers top to bottom, keeping answered questions dimmed. At a resolution it shows the text and figures; if the target is another topic it offers a button to open it. State lives in the runtime's `createTroubleshooting` |
 | `Figure` | A figure (`assetRef`). Images start small and enlarge on click; when the id points to a `Screen`, that screen opens in a `Stage` (linking procedures with screen flows). Other asset kinds show only their kind and file name |
 | `Admonitions` | Warnings, cautions and notes (shared by P-1, P-2 and P-3) |
-| `Frame` | P-0: header with title, version, scope selectors and glossary; the table of contents; the selected topic. `chrome="none"` renders only the content. The default `--em-*` color tokens (light and dark) are defined here and can be overridden from outside |
+| `Frame` | P-0: header with title, version, scope selectors and glossary; the table of contents; the selected topic. When the manual has topic groups (`topicGroups`, model 0.5.0), the table of contents shows each group's heading with its topics under it. `chrome="none"` renders only the content. The default `--em-*` color tokens (light and dark) are defined here and can be overridden from outside |
 
 Texts live in `text.ts` in Japanese and English under the same keys (`lang`).
 

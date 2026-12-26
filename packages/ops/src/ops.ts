@@ -21,6 +21,7 @@ import type {
   Screen,
   Step,
   Topic,
+  TopicGroup,
   TopicKind,
   Transition
 } from '@shuji-bonji/experiential-manual-model';
@@ -43,7 +44,7 @@ export interface Added {
 
 const clone = (m: Manual): Manual => structuredClone(m);
 
-/** Manual の中にある id（Scope・素材・Topic・手順・画面・ホットスポット・Block）をすべて集める */
+/** Manual の中にある id（Scope・素材・Topic・目次のまとまり・手順・画面・ホットスポット・Block）をすべて集める */
 export function collectIds(m: Manual): Set<string> {
   const ids = new Set<string>();
   const steps = (list?: Step[]) =>
@@ -58,6 +59,7 @@ export function collectIds(m: Manual): Set<string> {
     });
   m.scopes?.forEach((s) => ids.add(s.id));
   m.assets?.forEach((a) => ids.add(a.id));
+  m.topicGroups?.forEach((g) => ids.add(g.id));
   for (const t of m.topics) {
     ids.add(t.id);
     steps(t.steps);
@@ -174,12 +176,14 @@ function ensureBody(t: Topic): void {
   else t.blocks ??= [];
 }
 
-export function addTopic(m: Manual, kind: TopicKind, title: string): Added {
+/** groupId を渡すと、足した Topic をそのまとまりの末尾に入れる */
+export function addTopic(m: Manual, kind: TopicKind, title: string, groupId?: string): Added {
   const id = nextId(m, 'topic');
   const d = clone(m);
   const topic: Topic = { id, kind, title };
   ensureBody(topic);
   d.topics.push(topic);
+  if (groupId !== undefined) groupOf(d, groupId).topicRefs.push(id);
   return { manual: d, id };
 }
 
@@ -199,21 +203,97 @@ export function updateTopic(
   return d;
 }
 
+/**
+ * Topic を、目次の中で隣の Topic と入れ替える。
+ * まとまりに入っている Topic は、そのまとまりの中（topicRefs）で動かす。
+ * まとまりに入っていない Topic は、まとまりに入っていない Topic どうしの中（topics）で動かす。
+ * まとまりの外へは出ない（まとまりを変えるのは setTopicGroup）。
+ */
 export function moveTopic(m: Manual, topicId: string, delta: number): Manual {
   const d = clone(m);
   topicOf(d, topicId);
+  const group = d.topicGroups?.find((g) => g.topicRefs.includes(topicId));
+  if (group) {
+    moveInArray(group.topicRefs, group.topicRefs.indexOf(topicId), delta);
+    return d;
+  }
+  const grouped = new Set((d.topicGroups ?? []).flatMap((g) => g.topicRefs));
+  const loose = d.topics.filter((t) => !grouped.has(t.id)).map((t) => t.id);
+  const other = loose[loose.indexOf(topicId) + delta];
+  if (other === undefined) return d;
+  const from = d.topics.findIndex((t) => t.id === topicId);
+  const to = d.topics.findIndex((t) => t.id === other);
+  const [item] = d.topics.splice(from, 1);
+  d.topics.splice(to, 0, item);
+  return d;
+}
+
+/** Topic を消す。目次のまとまりからも外す */
+export function removeTopic(m: Manual, topicId: string): Manual {
+  const d = clone(m);
+  topicOf(d, topicId);
+  d.topics = d.topics.filter((t) => t.id !== topicId);
+  for (const g of d.topicGroups ?? []) g.topicRefs = g.topicRefs.filter((r) => r !== topicId);
+  return d;
+}
+
+// ---------------------------------------------------------------------------
+// 目次のまとまり（model 0.5.0 の Manual.topicGroups）
+// ---------------------------------------------------------------------------
+
+function groupOf(d: Manual, groupId: string): TopicGroup {
+  const g = d.topicGroups?.find((x) => x.id === groupId);
+  if (!g) throw new OpError(`まとまり "${groupId}" が見つかりません`);
+  return g;
+}
+
+/** 目次のまとまりを末尾に足す。id は group-N */
+export function addTopicGroup(m: Manual, title: string): Added {
+  const id = nextId(m, 'group');
+  const d = clone(m);
+  (d.topicGroups ??= []).push({ id, title, topicRefs: [] });
+  return { manual: d, id };
+}
+
+export function updateTopicGroup(m: Manual, groupId: string, patch: { title?: string }): Manual {
+  const d = clone(m);
+  const g = groupOf(d, groupId);
+  if (patch.title !== undefined) g.title = patch.title;
+  return d;
+}
+
+export function moveTopicGroup(m: Manual, groupId: string, delta: number): Manual {
+  const d = clone(m);
+  groupOf(d, groupId);
+  const groups = d.topicGroups!;
   moveInArray(
-    d.topics,
-    d.topics.findIndex((t) => t.id === topicId),
+    groups,
+    groups.findIndex((g) => g.id === groupId),
     delta
   );
   return d;
 }
 
-export function removeTopic(m: Manual, topicId: string): Manual {
+/** まとまりを消す。入っていた Topic は消えず、まとまりに入っていない Topic になる。最後の 1 つを消すと topicGroups ごと無くなる */
+export function removeTopicGroup(m: Manual, groupId: string): Manual {
+  const d = clone(m);
+  groupOf(d, groupId);
+  d.topicGroups = d.topicGroups!.filter((g) => g.id !== groupId);
+  if (d.topicGroups.length === 0) delete d.topicGroups;
+  return d;
+}
+
+/**
+ * Topic を入れるまとまりを決める。今のまとまりからは外し、groupId のまとまりの末尾に入れる。
+ * groupId が null のときは、どのまとまりにも入れない。既にそのまとまりに入っているときは何も変えない。
+ */
+export function setTopicGroup(m: Manual, topicId: string, groupId: string | null): Manual {
   const d = clone(m);
   topicOf(d, topicId);
-  d.topics = d.topics.filter((t) => t.id !== topicId);
+  const target = groupId === null ? undefined : groupOf(d, groupId);
+  if (target?.topicRefs.includes(topicId)) return d;
+  for (const g of d.topicGroups ?? []) g.topicRefs = g.topicRefs.filter((r) => r !== topicId);
+  target?.topicRefs.push(topicId);
   return d;
 }
 

@@ -43,6 +43,7 @@ const hotspotId = str('ホットスポットの id');
 const stepId = str('手順の id');
 const assetId = str('素材の id');
 const scopeId = str('適用範囲の id');
+const groupId = str('目次のまとまりの id');
 const delta = int('動かす数。-1 で 1 つ前（上）へ、1 で 1 つ後ろ（下）へ');
 const index = int('0 から数えた位置');
 
@@ -151,11 +152,15 @@ export const operations: readonly OperationDefinition[] = [
   // ---- Topic ----
   define(
     'addTopic',
-    'Topic を末尾に足す。kind は description（説明）・procedure（手順）・screenFlow（画面の流れ）・troubleshooting（困ったとき）。足した Topic の id（topic-N）を返す',
-    { kind: { type: 'string', enum: TOPIC_KINDS, description: 'Topic の種類' }, title: str('題名') },
+    'Topic を末尾に足す。kind は description（説明）・procedure（手順）・screenFlow（画面の流れ）・troubleshooting（困ったとき）。groupId を渡すと、目次のそのまとまりの末尾に入れる。足した Topic の id（topic-N）を返す',
+    {
+      kind: { type: 'string', enum: TOPIC_KINDS, description: 'Topic の種類' },
+      title: str('題名'),
+      groupId: str('足した Topic を入れる、目次のまとまりの id（省くと、どのまとまりにも入れない）')
+    },
     ['kind', 'title'],
     'added',
-    (m, a) => ops.addTopic(m, a.kind, a.title)
+    (m, a) => ops.addTopic(m, a.kind, a.title, a.groupId)
   ),
   define(
     'updateTopic',
@@ -165,10 +170,54 @@ export const operations: readonly OperationDefinition[] = [
     'manual',
     (m, a) => ops.updateTopic(m, a.topicId, pick(a, ['title', 'summary', 'kind']))
   ),
-  define('moveTopic', 'Topic の並び順を動かす。端にあって動かせないときは何も変えない', { topicId, delta }, ['topicId', 'delta'], 'manual', (m, a) =>
-    ops.moveTopic(m, a.topicId, a.delta)
+  define(
+    'moveTopic',
+    'Topic の、目次での並び順を動かす。まとまりに入っている Topic は、そのまとまりの中で動く。入っていない Topic は、入っていない Topic どうしの中で動く。端にあって動かせないときは何も変えない',
+    { topicId, delta },
+    ['topicId', 'delta'],
+    'manual',
+    (m, a) => ops.moveTopic(m, a.topicId, a.delta)
   ),
-  define('removeTopic', 'Topic を消す。その中の画面・手順・Block も消える', { topicId }, ['topicId'], 'manual', (m, a) => ops.removeTopic(m, a.topicId)),
+  define('removeTopic', 'Topic を消す。その中の画面・手順・Block も消え、目次のまとまりからも外れる', { topicId }, ['topicId'], 'manual', (m, a) =>
+    ops.removeTopic(m, a.topicId)
+  ),
+
+  // ---- 目次のまとまり ----
+  define(
+    'addTopicGroup',
+    '目次のまとまり（見出しと、その下に並べる Topic）を末尾に足す。足したまとまりの id（group-N）を返す。Topic は setTopicGroup か、addTopic の groupId で入れる',
+    { title: str('目次に出す見出し') },
+    ['title'],
+    'added',
+    (m, a) => ops.addTopicGroup(m, a.title)
+  ),
+  define('updateTopicGroup', '目次のまとまりの見出しを直す', { groupId, title: str('目次に出す見出し') }, ['groupId'], 'manual', (m, a) =>
+    ops.updateTopicGroup(m, a.groupId, pick(a, ['title']))
+  ),
+  define(
+    'moveTopicGroup',
+    '目次のまとまりの並び順を動かす。端にあって動かせないときは何も変えない',
+    { groupId, delta },
+    ['groupId', 'delta'],
+    'manual',
+    (m, a) => ops.moveTopicGroup(m, a.groupId, a.delta)
+  ),
+  define(
+    'removeTopicGroup',
+    '目次のまとまりを消す。入っていた Topic は消えず、どのまとまりにも入っていない Topic になる',
+    { groupId },
+    ['groupId'],
+    'manual',
+    (m, a) => ops.removeTopicGroup(m, a.groupId)
+  ),
+  define(
+    'setTopicGroup',
+    'Topic を入れる目次のまとまりを決める。今のまとまりからは外れ、groupId のまとまりの末尾に入る。groupId に null を渡すと、どのまとまりにも入れない',
+    { topicId, groupId: { type: ['string', 'null'], description: '目次のまとまりの id。null で、どのまとまりにも入れない' } },
+    ['topicId', 'groupId'],
+    'manual',
+    (m, a) => ops.setTopicGroup(m, a.topicId, a.groupId)
+  ),
 
   // ---- 素材 ----
   define(

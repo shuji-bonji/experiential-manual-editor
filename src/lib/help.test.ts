@@ -15,8 +15,8 @@ describe('ヘルプ（editor 自身の体験型マニュアル）', () => {
     expect(v.warnings).toEqual([]);
   });
 
-  it('34 個の Topic があり、4 種の Topic をすべて使っている。画面の流れはすべて開始画面から到達できる', () => {
-    expect(manual.topics).toHaveLength(34);
+  it('35 個の Topic があり、4 種の Topic をすべて使っている。画面の流れはすべて開始画面から到達できる', () => {
+    expect(manual.topics).toHaveLength(35);
     expect([...new Set(manual.topics.map((t) => t.kind))].sort()).toEqual(['description', 'procedure', 'screenFlow', 'troubleshooting']);
     for (const flow of manual.topics.filter((t) => t.kind === 'screenFlow')) {
       const map = buildFlowMap(manual, flow);
@@ -24,6 +24,21 @@ describe('ヘルプ（editor 自身の体験型マニュアル）', () => {
       expect(map.broken, flow.title).toBe(0);
       expect(map.dangling, flow.title).toBe(0);
     }
+  });
+
+  it('目次のまとまりが 8 つあり、どの Topic も 1 つのまとまりに入っている', () => {
+    expect(manual.topicGroups?.map((g) => [g.title, g.topicRefs.length])).toEqual([
+      ['はじめに', 5],
+      ['画面の流れを作る', 7],
+      ['手順を書く', 5],
+      ['説明を書く', 3],
+      ['困ったときを書く', 2],
+      ['共通の操作', 7],
+      ['ファイル', 4],
+      ['知っておくこと', 2]
+    ]);
+    // まとまりの順に並べた Topic が、topics の順と同じ（まとまりを読まないソフトでも、同じ順に並ぶ）
+    expect(manual.topicGroups!.flatMap((g) => g.topicRefs)).toEqual(manual.topics.map((t) => t.id));
   });
 
   it('Topic の題名が重なっていない。文の中で「」で指している Topic がある', () => {

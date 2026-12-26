@@ -6,7 +6,7 @@
 <script lang="ts">
   import type { Manual, TopicKind } from '@shuji-bonji/experiential-manual-model';
   import type { Target } from '../runtime/lookup.js';
-  import { applicableTopics, listScopeProperties, type ScopeSelection } from '../runtime/scope.js';
+  import { applicableContents, listScopeProperties, type ScopeSelection } from '../runtime/scope.js';
   import { t, type Lang } from './text.js';
   import TopicView from './TopicView.svelte';
 
@@ -34,7 +34,10 @@
     lang = 'ja'
   }: Props = $props();
 
-  const topics = $derived(applicableTopics(manual, scope));
+  /** 目次の区切り（まとまりの見出しと、その下の Topic）。まとまりが無ければ、見出しの無い区切り 1 つ */
+  const sections = $derived(applicableContents(manual, scope));
+  /** 目次に並ぶ順の Topic。topic を省いたときは、この先頭を開く */
+  const topics = $derived(sections.flatMap((s) => s.topics));
   const current = $derived(topics.find((x) => x.id === topic) ?? manual.topics.find((x) => x.id === topic) ?? topics[0]);
   const properties = $derived(listScopeProperties(manual));
   let glossaryOpen = $state(false);
@@ -89,16 +92,21 @@
     <div class="columns">
       <nav class="toc" aria-label={t(lang, 'nav.contents')}>
         <h2>{t(lang, 'nav.contents')}</h2>
-        <ul>
-          {#each topics as x (x.id)}
-            <li>
-              <button type="button" class:current={x.id === current?.id} onclick={() => choose(x.id)}>
-                <span class="mark" title={t(lang, `kind.${x.kind}`)}>{marks[x.kind]}</span>
-                {x.title}
-              </button>
-            </li>
-          {/each}
-        </ul>
+        {#each sections as s (s.group?.id ?? '')}
+          {#if s.group}
+            <h3 id="em-toc-{s.group.id}">{s.group.title}</h3>
+          {/if}
+          <ul aria-labelledby={s.group ? `em-toc-${s.group.id}` : undefined}>
+            {#each s.topics as x (x.id)}
+              <li>
+                <button type="button" class:current={x.id === current?.id} aria-current={x.id === current?.id ? 'true' : undefined} onclick={() => choose(x.id)}>
+                  <span class="mark" title={t(lang, `kind.${x.kind}`)}>{marks[x.kind]}</span>
+                  {x.title}
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {/each}
       </nav>
       <main class="content">
         {#if glossaryOpen}
@@ -236,6 +244,16 @@
     font-size: 0.8rem;
     color: var(--em-muted);
     font-weight: 600;
+  }
+  .toc h3 {
+    margin: 0.9rem 0 0.3rem;
+    padding: 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--em-text);
+  }
+  .toc h2 + h3 {
+    margin-top: 0;
   }
   .toc ul {
     list-style: none;

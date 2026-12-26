@@ -128,3 +128,61 @@ describe('検査の場所から画面上の場所を求める', () => {
     });
   });
 });
+
+describe('model 0.3.0〜0.5.0 の項目', () => {
+  it('入力欄の無い項目を持つ JSON を読み、編集して書き出しても、その項目が残る', () => {
+    const source: Manual = {
+      id: 'm',
+      title: 'x',
+      version: { number: '1.0' },
+      language: 'ja',
+      assets: [{ id: 'asset-1', kind: 'image', source: { path: 'assets/a.png' } }],
+      topics: [
+        {
+          id: 'topic-1',
+          kind: 'procedure',
+          title: '交換する',
+          steps: [{ id: 'step-1', text: '外す' }],
+          prerequisites: {
+            conditions: [{ text: '電源を切ってある', topicRef: 'topic-2' }],
+            personnel: [{ role: '操作員', count: 2 }],
+            references: [{ title: '取扱説明書', code: 'TM-1' }],
+            equipment: [{ name: 'ドライバー', quantity: '1' }],
+            supplies: [{ name: '洗浄液', quantity: '1', unit: 'L', natoStockNumber: '6850-00-181-7933' }],
+            spares: [{ name: 'フィルター', partNumber: 'F-100', manufacturerCode: 'K0001' }],
+            safety: [{ level: 'warning', title: '感電', text: '電源を切ってから作業する' }]
+          }
+        },
+        {
+          id: 'topic-2',
+          kind: 'screenFlow',
+          title: '画面',
+          startScreenRef: 'screen-1',
+          screens: [
+            {
+              id: 'screen-1',
+              assetRef: 'asset-1',
+              hotspots: [{ id: 'hotspot-1', label: '[Exit]', description: 'メイン画面に戻る', callout: '3', shape: 'rect', coords: [0, 0, 10, 10] }]
+            }
+          ]
+        }
+      ],
+      topicGroups: [{ id: 'group-1', title: 'はじめに', topicRefs: ['topic-2', 'topic-1'] }]
+    };
+    expect(validateManual(source)).toMatchObject({ ok: true, warnings: [] });
+
+    // 読んで、そのまま書き出すと、同じ内容になる
+    const { manual: loaded } = parseManualText(JSON.stringify(source));
+    expect(JSON.parse(serializeManual(loaded))).toEqual(source);
+
+    // 画面にある操作（手順を足す、ホットスポットのラベルを直す、Topic を足す）で編集しても残る
+    let m = addStep(loaded, 'topic-1', '付ける').manual;
+    m = updateHotspot(m, 'topic-2', 'screen-1', 'hotspot-1', { label: '[終了]' });
+    m = addTopic(m, 'description', '補足').manual;
+    const saved = JSON.parse(serializeManual(m)) as Manual;
+    expect(saved.topics[0].prerequisites).toEqual(source.topics[0].prerequisites);
+    expect(saved.topics[1].screens![0].hotspots[0]).toMatchObject({ description: 'メイン画面に戻る', callout: '3' });
+    expect(saved.topicGroups).toEqual(source.topicGroups);
+    expect(validateManual(saved).errors).toEqual([]);
+  });
+});

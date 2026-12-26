@@ -1,6 +1,6 @@
 # Editor のヘルプの作り方
 
-Experiential Manual Editor の「ヘルプ」に出るマニュアルは、このリポジトリのスクリプトで作っています。1 つの操作を 1 つの Topic にした、34 個の Topic があります。
+Experiential Manual Editor の「ヘルプ」に出るマニュアルは、このリポジトリのスクリプトで作っています。1 つの操作を 1 つの Topic にした、35 個の Topic があり、目次では 8 つの見出し（まとまり）に分けています。まとまりは、`scripts/help/topics.mjs` の末尾の `groups` に書いてあります。
 
 ## ヘルプを見る
 
@@ -64,4 +64,4 @@ flowchart LR
 | `marks` | 赤い枠を付ける要素。手順の図で、押すボタンや書く欄を示します |
 | `spots` | 位置だけを記録する要素。画面の流れの Topic で、ホットスポットの座標にします |
 
-Topic の数を変えたときは、`src/lib/help.test.ts` と `packages/cli/test/cli.test.ts` の「34」も合わせます。
+Topic の数を変えたときは、`src/lib/help.test.ts` と `packages/cli/test/cli.test.ts` の「35」も合わせます。まとまりごとの Topic の数は `src/lib/help.test.ts` にあります。

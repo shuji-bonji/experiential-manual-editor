@@ -34,7 +34,7 @@ const r = applyOperation(newManual('m-1', '券売機'), { op: 'addTopic', args: 
 
 ## 操作の一覧
 
-`operations`（`src/operations.ts`）に、操作を 50 件定義しています。1 件は、名前（編集の関数と同じ）、説明、引数の JSON Schema、戻り値の種類を持ちます。LLM のツール定義には、次の形でそのまま使えます。
+`operations`（`src/operations.ts`）に、操作を 55 件定義しています。1 件は、名前（編集の関数と同じ）、説明、引数の JSON Schema、戻り値の種類を持ちます。LLM のツール定義には、次の形でそのまま使えます。
 
 ```ts
 const tools = operations.map((o) => ({ name: o.name, description: o.description, inputSchema: o.args }));
@@ -42,7 +42,7 @@ const tools = operations.map((o) => ({ name: o.name, description: o.description,
 
 `npm run emanual -- operations` で、一覧を文か JSON で出せます。
 
-- 対象は id で指します（`topicId`・`screenId`・`hotspotId`・`stepId`・`assetId`・`scopeId`）。Block は、位置（`path`。添字の列）か `blockId` のどちらかで指します。
+- 対象は id で指します（`topicId`・`screenId`・`hotspotId`・`stepId`・`assetId`・`scopeId`・`groupId`）。Block は、位置（`path`。添字の列）か `blockId` のどちらかで指します。
 - 文字列の引数のうち、説明に「空文字で消す」とあるものは、空文字を渡すとその項目を取り除きます。渡さなかった引数は変えません。
 - 遷移先や図の素材のように、操作の時点では相手があるかどうかを確かめない引数があります（説明に書いてあります）。参照切れは `validateManual` が見つけます。
 - `Manual` を読むだけの関数（`assetUsage`・`findScreen` など）と `newManual` は、一覧に入れていません。

@@ -337,6 +337,18 @@ try {
     until: right.getByRole('button', { name: '削除', exact: true }),
     marks: { title: tid('topic-title') }
   });
+  // 目次のまとまり。撮った後に、まとまりを消して元の並びに戻す
+  await tid('add-group').click();
+  await tid('tree-group-title').fill('係員の作業');
+  await tid('topic-group').selectOption({ label: '係員の作業' });
+  await shot('group-tree', '構成ツリーの、まとまりの見出しと「まとまりを追加」', { area: tree, marks: { heading: tid('tree-group'), add: tid('add-group') } });
+  await shot('group-inspector', 'Topic を選んだときのインスペクターの「目次のまとまり」', {
+    area: right,
+    until: right.getByRole('button', { name: '削除', exact: true }),
+    marks: { group: tid('topic-group') }
+  });
+  await tid('tree-group-remove').click();
+  await page.waitForFunction(() => document.querySelectorAll('[data-testid="tree-group"]').length === 0);
   await shot('scope-refs', '手順の Topic の上の「適用範囲」', { area: center, until: page.locator('main fieldset').first(), marks: { scope: page.locator('main fieldset').first() } });
   await tid('tree-root').click();
   await page.waitForSelector('[data-testid="manual-title"]');

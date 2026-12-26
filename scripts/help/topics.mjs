@@ -19,6 +19,8 @@
  *   画面: { key, shot: 図の名前, caption, description?, hotspots: [{ at: shots.json の marks の名前, label, to?: key }] }
  *   to の無いホットスポットは、押しても移らない「読む」場所になる。
  *
+ * 目次のまとまり: 末尾の groups に、見出し（title）と、その下に並べる Topic の配列（topics）を書く。
+ *
  * 文の決まり: 「です・ます」で書く。画面に出ている語（ボタンや欄の名前）は「」で囲み、画面のとおりに書く。
  */
 
@@ -736,7 +738,7 @@ const writeTroubleshooting = [
   }
 ];
 
-/** まとまり「共通の操作」（目次の 23〜28 番） */
+/** まとまり「共通の操作」（目次の 23〜29 番） */
 const common = [
   {
     kind: 'procedure',
@@ -765,6 +767,45 @@ const common = [
       {
         text: '削除するときは、インスペクターの「削除」を押し、確かめの問いに「OK」で答えます。',
         notes: [{ level: 'caution', text: 'Topic を削除すると、その中の画面、手順、本文も消えます。間違えて削除したときは、上の帯の「元に戻す」（↶）で戻せます。' }]
+      }
+    ]
+  },
+  {
+    kind: 'procedure',
+    title: '目次に見出しを付ける',
+    summary: 'Topic を、見出しの付いたまとまりに分けて、読み手の目次に出します。Topic が多いマニュアルで、目的の Topic を探しやすくなります。',
+    steps: [
+      {
+        text: '構成ツリーの下の「まとまりを追加」を押します。',
+        expected: '構成ツリーに「新しいまとまり 1」という見出しができます。まだ Topic は入っていません。',
+        figures: ['group-tree']
+      },
+      {
+        text: '構成ツリーの見出しを押して、書き直します。',
+        expected: '書いた見出しが、読み手の目次に出ます。'
+      },
+      {
+        text: '構成ツリーで、まとまりに入れる Topic の行を押します。',
+        expected: '右のインスペクターに Topic の欄が出ます。'
+      },
+      {
+        text: 'インスペクターの「目次のまとまり」で、入れる見出しを選びます。',
+        expected: 'Topic が、構成ツリーのその見出しの下に移ります。1 つの Topic が入れるまとまりは 1 つです。',
+        figures: ['group-inspector'],
+        notes: [{ level: 'note', text: '「目次のまとまり」の欄は、まとまりが 1 つ以上あるときに出ます。「（入れない）」を選ぶと、Topic をまとまりから外せます。' }]
+      },
+      {
+        text: '順を入れ替えるときは、「↑」か「↓」を押します。',
+        expected: '見出しの右の「↑」「↓」は、まとまりの順を入れ替えます。Topic の行の「↑」「↓」は、同じまとまりの中で Topic の順を入れ替えます。'
+      },
+      {
+        text: 'まとまりをやめるときは、見出しの右の「×」を押し、確かめの問いに「OK」で答えます。',
+        notes: [
+          {
+            level: 'note',
+            text: 'まとまりを削除しても、入っていた Topic は消えません。どのまとまりにも入っていない Topic は、目次の先頭に、見出しなしで並びます。'
+          }
+        ]
       }
     ]
   },
@@ -926,7 +967,7 @@ const common = [
   }
 ];
 
-/** まとまり「ファイル」（目次の 29〜32 番） */
+/** まとまり「ファイル」（目次の 30〜33 番） */
 const files = [
   {
     kind: 'procedure',
@@ -1035,7 +1076,7 @@ const files = [
   }
 ];
 
-/** まとまり「知っておくこと」（目次の 33〜34 番） */
+/** まとまり「知っておくこと」（目次の 34〜35 番） */
 const reference = [
   {
     kind: 'description',
@@ -1147,5 +1188,17 @@ export const manual = {
   description: 'Experiential Manual Editor の使い方を、1 つの操作を 1 つの Topic にしてまとめたマニュアルです。このマニュアル自体も、Editor の形式で作っています。'
 };
 
-/** 目次の順 */
-export const topics = [...intro, ...makeFlow, ...writeProcedure, ...writeDescription, ...writeTroubleshooting, ...common, ...files, ...reference];
+/** 目次のまとまり（見出しと、その下に並べる Topic）。上から、目次に出る順 */
+export const groups = [
+  { title: 'はじめに', topics: intro },
+  { title: '画面の流れを作る', topics: makeFlow },
+  { title: '手順を書く', topics: writeProcedure },
+  { title: '説明を書く', topics: writeDescription },
+  { title: '困ったときを書く', topics: writeTroubleshooting },
+  { title: '共通の操作', topics: common },
+  { title: 'ファイル', topics: files },
+  { title: '知っておくこと', topics: reference }
+];
+
+/** 目次の順の Topic */
+export const topics = groups.flatMap((g) => g.topics);

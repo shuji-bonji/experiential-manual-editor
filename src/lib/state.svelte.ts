@@ -333,7 +333,9 @@ class EditorState {
   }
 
   createTopic(kind: TopicKind): void {
-    const id = this.apply((m) => addTopic(m, kind, t('topic.newTitle', { n: m.topics.length + 1 })));
+    // Topic を選んでいて、それがまとまりに入っているときは、足す Topic も同じまとまりに入れる
+    const groupId = this.manual.topicGroups?.find((g) => this.selection.topicId !== undefined && g.topicRefs.includes(this.selection.topicId))?.id;
+    const id = this.apply((m) => addTopic(m, kind, t('topic.newTitle', { n: m.topics.length + 1 }), groupId));
     this.selectTopic(id);
     this.mode = 'edit';
   }

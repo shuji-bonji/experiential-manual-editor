@@ -234,7 +234,8 @@ describe('ヘルプ（help/ops.json）', () => {
     // 何も変えなかった操作があれば、操作が付ける id の数え方がずれている
     expect(result.operations.filter((o: { changed: boolean }) => !o.changed)).toEqual([]);
     const opened = await openBundle(new Uint8Array(await readFile(outFile)));
-    expect(opened.manual.topics).toHaveLength(34);
+    expect(opened.manual.topics).toHaveLength(35);
+    expect(opened.manual.topicGroups).toHaveLength(8);
     expect(opened.manual.topics.map((t) => t.title)).toContain('ホットスポットを描く');
     await rm(dir, { recursive: true, force: true });
   });
