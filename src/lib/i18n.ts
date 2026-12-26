@@ -46,7 +46,7 @@ const ja = {
   'open.legacy': '2021 年の JSON を manual-model の形に変換して取り込みました。保存すると、マニュアルのファイル（.emanual）になります。',
   'open.missingImages':
     '画像が見つからない素材が {n} 件あります。下の「素材」の引き出しの「画像をまとめて割り当てる」で、画像ファイルを選んでください。',
-  'open.exampleNote': '券売機の例を開きました。画像は試作用の仮のものです。',
+  'open.exampleNote': '券売機の例を開きました。画面の画像は、架空の券売機を描いたものです。',
   'open.exampleFailed': '例を開けませんでした: {reason}',
   'open.noManual': 'フォルダーの中に manual.json が見つかりませんでした。manual.json の入ったフォルダーを選んでください。',
   'open.notEmanual': 'マニュアルのファイル（.emanual）ではないので、開けませんでした。展開したフォルダーは、「ファイル」の「展開したフォルダーから取り込む」で読み込めます。',
