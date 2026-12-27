@@ -4,10 +4,10 @@
 -->
 <script lang="ts">
   import { numberSteps, type Step, type Topic } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { addStepAsset, addStepBranch, removeStep, removeStepBranch, setStepAssets, updateStep, updateStepBranch } from '@shuji-bonji/experiential-manual-ops';
-  import { fileName } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { fileName } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
   import ScopeRefs from './ScopeRefs.svelte';
   import TargetSelect from './TargetSelect.svelte';
 

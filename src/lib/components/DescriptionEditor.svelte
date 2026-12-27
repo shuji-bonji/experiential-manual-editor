@@ -9,10 +9,10 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import type { AdmonitionLevel, Block, BlockKind, Topic } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { addBlock, moveBlock, removeBlock, updateBlock, updateTopic, type BlockPath } from '@shuji-bonji/experiential-manual-ops';
-  import { fileName } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { fileName } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
   import ScopeRefs from './ScopeRefs.svelte';
 
   let { topic }: { topic: Topic } = $props();

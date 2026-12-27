@@ -5,10 +5,10 @@
   画像の幅・高さは追加時に読んで AssetFile.width / height に書く（state.svelte.ts の addAssetFromFile / attachImage）。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { assetUsage, removeUnusedAssets } from '@shuji-bonji/experiential-manual-ops';
-  import { embeddedData, fileName } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { embeddedData, fileName } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
 
   type Filter = 'all' | 'unused' | 'missing';
   let filter = $state<Filter>('all');

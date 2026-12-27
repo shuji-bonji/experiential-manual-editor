@@ -4,8 +4,8 @@
 -->
 <script lang="ts">
   import { numberSteps } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
-  import { t } from '$lib/i18n';
+  import { editor } from '#lib/state.svelte.ts';
+  import { t } from '#lib/i18n.ts';
 
   interface Props {
     value: string;

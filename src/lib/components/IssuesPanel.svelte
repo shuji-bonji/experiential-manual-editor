@@ -4,10 +4,10 @@
   検査は editor.validation（$derived）で常に最新。保存のたびに errors があれば state.svelte.ts が通知で知らせる（保存は止めない）。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
-  import { toIssueRows, type IssueRow } from '$lib/issues';
+  import { editor } from '#lib/state.svelte.ts';
+  import { toIssueRows, type IssueRow } from '#lib/issues.ts';
   import { dropBrokenTransitions } from '@shuji-bonji/experiential-manual-ops';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
 
   type Filter = 'all' | 'errors' | 'warnings';
   let filter = $state<Filter>('all');

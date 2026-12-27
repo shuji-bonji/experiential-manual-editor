@@ -3,10 +3,10 @@
   画像の割り当て・差し替え、保存、マスク（塗りつぶし）、削除。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { assetUsage, removeAsset, updateAsset, updateAssetSource } from '@shuji-bonji/experiential-manual-ops';
-  import { embeddedData, fileName, sha256Of } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { embeddedData, fileName, sha256Of } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
   import MaskDialog from './MaskDialog.svelte';
 
   let { assetId }: { assetId: string } = $props();

@@ -4,9 +4,9 @@
   ノードを押すとその画面を選ぶ（他の Topic への遷移先は、その Topic の画面・手順を選ぶ）。位置は保存しない。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
-  import { buildFlowMap, ellipsize } from '$lib/flowmap';
-  import { t } from '$lib/i18n';
+  import { editor } from '#lib/state.svelte.ts';
+  import { buildFlowMap, ellipsize } from '#lib/flowmap.ts';
+  import { t } from '#lib/i18n.ts';
 
   const topic = $derived(editor.topic);
   const flowTopics = $derived(editor.manual.topics.filter((x) => x.kind === 'screenFlow'));

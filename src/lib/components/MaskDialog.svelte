@@ -4,9 +4,9 @@
   矩形の座標は画像の画素で持ち、表示は CSS で縮める（EditStage と同じ考え方）。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
-  import { fileName } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { editor } from '#lib/state.svelte.ts';
+  import { fileName } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
 
   let { assetId, onclose }: { assetId: string; onclose: () => void } = $props();
 

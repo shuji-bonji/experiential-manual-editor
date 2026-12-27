@@ -11,7 +11,7 @@
  */
 import { SvelteMap } from 'svelte/reactivity';
 import { validateManual, type Manual, type TopicKind } from '@shuji-bonji/experiential-manual-model';
-import { base } from '$app/paths';
+import { asset } from '$app/paths';
 import { OpError, addAsset, addScreen, addTopic, newManual, scaleHotspots, updateAssetSource, updateScreen, uniquePath, type Added } from '@shuji-bonji/experiential-manual-ops';
 import {
   canUseFilePicker,
@@ -681,7 +681,7 @@ class EditorState {
 
   /** 同梱のサンプル（券売機の例）を開く */
   async openExample(): Promise<void> {
-    await this.openFromUrl(new URL(`${base}/examples/kenbaiki.manual.json`, location.href).href, 'kenbaiki.manual.json', t('open.exampleNote'));
+    await this.openFromUrl(new URL(asset('examples/kenbaiki.manual.json'), location.href).href, 'kenbaiki.manual.json', t('open.exampleNote'));
   }
 
   /** URL の JSON を開く（同梱の例・ヘルプ）。画像は JSON の場所からの相対パスで読む */

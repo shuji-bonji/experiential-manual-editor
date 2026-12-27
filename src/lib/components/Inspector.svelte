@@ -5,10 +5,10 @@
 -->
 <script lang="ts">
   import type { HotspotAction, TopicKind } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { moveScreen, removeHotspot, removeScreen, removeTopic, setStartScreen, setTopicGroup, setTransition, updateHotspot, updateTopic } from '@shuji-bonji/experiential-manual-ops';
-  import { embeddedData } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { embeddedData } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
   import ScopeRefs from './ScopeRefs.svelte';
   import ManualPanel from './ManualPanel.svelte';
   import AssetInspector from './AssetInspector.svelte';

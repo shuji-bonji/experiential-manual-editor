@@ -1,8 +1,8 @@
 <!-- インスペクターの「マニュアル」: 題名・言語・版・説明と、適用範囲（Scope）の作成。構成ツリーの「マニュアル」を選ぶと出る -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { addScope, removeScope, updateManual, updateScope } from '@shuji-bonji/experiential-manual-ops';
-  import { t } from '$lib/i18n';
+  import { t } from '#lib/i18n.ts';
 
   const m = $derived(editor.manual);
 

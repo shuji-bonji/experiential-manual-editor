@@ -4,8 +4,8 @@
   ファイルの読み書きは lib/io.ts と state.svelte.ts にあり、ここは呼ぶだけ。
 -->
 <script lang="ts">
-  import { editor } from '$lib/state.svelte';
-  import { t } from '$lib/i18n';
+  import { editor } from '#lib/state.svelte.ts';
+  import { t } from '#lib/i18n.ts';
   import HelpDialog from './HelpDialog.svelte';
 
   let helpOpen = $state(false);

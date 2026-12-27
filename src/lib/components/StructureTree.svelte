@@ -7,10 +7,10 @@
 -->
 <script lang="ts">
   import { tableOfContents, type TopicKind } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import { addTopicGroup, flattenSteps, moveScreen, moveTopic, moveTopicGroup, removeTopicGroup, updateTopicGroup } from '@shuji-bonji/experiential-manual-ops';
-  import { locateIssue } from '$lib/issues';
-  import { t } from '$lib/i18n';
+  import { locateIssue } from '#lib/issues.ts';
+  import { t } from '#lib/i18n.ts';
 
   const kinds: TopicKind[] = ['screenFlow', 'procedure', 'description', 'troubleshooting'];
   const marks: Record<TopicKind, string> = { screenFlow: '▣', procedure: '≡', description: '¶', troubleshooting: '?' };

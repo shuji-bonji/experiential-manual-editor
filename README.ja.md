@@ -11,6 +11,8 @@
 
 ## 起動方法
 
+Node.js 22.17 以上が必要です（SvelteKit 3 の要件です）。
+
 ```sh
 npm install && npm run dev
 ```
@@ -70,7 +72,7 @@ GitHub Pages 用にビルドするときは、リポジトリ名を環境変数�
 
 ## 技術
 
-SvelteKit 2 と Svelte 5（runes）、TypeScript、`@sveltejs/adapter-static`、`@vite-pwa/sveltekit` を使います。CSS は素の CSS で、ライトとダークのトークンを `src/app.css` に置いています。画面の文言は `src/lib/i18n.ts` にまとめています。
+SvelteKit 3 と Svelte 5（runes）、TypeScript、`@sveltejs/adapter-static`、`@vite-pwa/sveltekit` を使います。CSS は素の CSS で、ライトとダークのトークンを `src/app.css` に置いています。画面の文言は `src/lib/i18n.ts` にまとめています。
 
 | 場所 | 役割 |
 |---|---|

@@ -7,13 +7,13 @@
   import { onMount } from 'svelte';
   import type { Manual } from '@shuji-bonji/experiential-manual-model';
   import { Frame } from '@shuji-bonji/experiential-manual-player/components';
-  import { base } from '$app/paths';
-  import { editor } from '$lib/state.svelte';
-  import { t } from '$lib/i18n';
+  import { asset } from '$app/paths';
+  import { editor } from '#lib/state.svelte.ts';
+  import { t } from '#lib/i18n.ts';
 
   let { onclose }: { onclose: () => void } = $props();
 
-  const url = new URL(`${base}/help/help.manual.json`, location.href).href;
+  const url = new URL(asset('help/help.manual.json'), location.href).href;
   let dialog = $state<HTMLDialogElement | undefined>();
   let manual = $state<Manual | undefined>();
   let error = $state<string | undefined>();

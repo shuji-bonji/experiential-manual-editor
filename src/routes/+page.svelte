@@ -9,15 +9,15 @@
   import { onMount } from 'svelte';
   import { ScreenFlow, TopicView } from '@shuji-bonji/experiential-manual-player/components';
   import type { Target } from '@shuji-bonji/experiential-manual-player/runtime';
-  import { editor } from '$lib/state.svelte';
-  import { t } from '$lib/i18n';
-  import TopBar from '$lib/components/TopBar.svelte';
-  import StructureTree from '$lib/components/StructureTree.svelte';
-  import EditStage from '$lib/components/EditStage.svelte';
-  import Inspector from '$lib/components/Inspector.svelte';
-  import Drawer from '$lib/components/Drawer.svelte';
-  import ProcedureEditor from '$lib/components/ProcedureEditor.svelte';
-  import DescriptionEditor from '$lib/components/DescriptionEditor.svelte';
+  import { editor } from '#lib/state.svelte.ts';
+  import { t } from '#lib/i18n.ts';
+  import TopBar from '#lib/components/TopBar.svelte';
+  import StructureTree from '#lib/components/StructureTree.svelte';
+  import EditStage from '#lib/components/EditStage.svelte';
+  import Inspector from '#lib/components/Inspector.svelte';
+  import Drawer from '#lib/components/Drawer.svelte';
+  import ProcedureEditor from '#lib/components/ProcedureEditor.svelte';
+  import DescriptionEditor from '#lib/components/DescriptionEditor.svelte';
 
   let ready = $state(false);
 

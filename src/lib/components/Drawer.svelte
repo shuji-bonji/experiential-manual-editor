@@ -3,8 +3,8 @@
   高さは右下の角をドラッグして変えられる（CSS の resize）。
 -->
 <script lang="ts">
-  import { editor, type Drawer } from '$lib/state.svelte';
-  import { t } from '$lib/i18n';
+  import { editor, type Drawer } from '#lib/state.svelte.ts';
+  import { t } from '#lib/i18n.ts';
   import AssetsPanel from './AssetsPanel.svelte';
   import FlowMap from './FlowMap.svelte';
   import IssuesPanel from './IssuesPanel.svelte';

@@ -11,6 +11,8 @@ The app reads and writes the JSON of [`@shuji-bonji/experiential-manual-model`](
 
 ## Getting started
 
+Node.js 22.17 or later is required (a requirement of SvelteKit 3).
+
 ```sh
 npm install && npm run dev
 ```
@@ -70,7 +72,7 @@ A manual file (`.emanual`) is a zip that holds `manual.json` and the image folde
 
 ## Technology
 
-SvelteKit 2 and Svelte 5 (runes), TypeScript, `@sveltejs/adapter-static`, `@vite-pwa/sveltekit`. Plain CSS with light and dark tokens in `src/app.css`. UI texts are collected in `src/lib/i18n.ts`.
+SvelteKit 3 and Svelte 5 (runes), TypeScript, `@sveltejs/adapter-static`, `@vite-pwa/sveltekit`. Plain CSS with light and dark tokens in `src/app.css`. UI texts are collected in `src/lib/i18n.ts`.
 
 | Path | Role |
 |---|---|

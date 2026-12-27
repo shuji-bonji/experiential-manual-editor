@@ -10,7 +10,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { numberSteps, type AdmonitionLevel, type Step, type Topic } from '@shuji-bonji/experiential-manual-model';
-  import { editor } from '$lib/state.svelte';
+  import { editor } from '#lib/state.svelte.ts';
   import {
     addAdmonition,
     addAnswer,
@@ -30,8 +30,8 @@
     updateStep,
     updateTopic
   } from '@shuji-bonji/experiential-manual-ops';
-  import { fileName } from '$lib/io';
-  import { t } from '$lib/i18n';
+  import { fileName } from '#lib/io.ts';
+  import { t } from '#lib/i18n.ts';
   import ScopeRefs from './ScopeRefs.svelte';
   import TargetSelect from './TargetSelect.svelte';
 
