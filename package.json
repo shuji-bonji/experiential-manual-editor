@@ -31,6 +31,7 @@
     "help:ops": "node scripts/help/make-ops.mjs",
     "help:build": "npm run help:ops && npm run emanual -- apply help/ops.json --id experiential-manual-editor-help --title \"Experiential Manual Editor の使い方\" --assets static/help/assets --out help.emanual",
     "help:install": "node scripts/help/install.mjs",
+    "help:prototype": "npm run build && node scripts/help/practice-prototype.mjs",
     "test:ops": "npm test -w packages/ops",
     "check:ops": "npm run check -w packages/ops",
     "check:cli": "npm run check -w packages/cli",

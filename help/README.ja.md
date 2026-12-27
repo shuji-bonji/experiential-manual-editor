@@ -65,3 +65,29 @@ flowchart LR
 | `spots` | 位置だけを記録する要素。画面の流れの Topic で、ホットスポットの座標にします |
 
 Topic の数を変えたときは、`src/lib/help.test.ts` と `packages/cli/test/cli.test.ts` の「35」も合わせます。まとまりごとの Topic の数は `src/lib/help.test.ts` にあります。
+
+## 「やってみる」形の試作
+
+「遷移先をつなぐ」を、Editor の画面を押して進める形にした試作があります。Editor の「ヘルプ」には入っていません。
+
+```bash
+npm run help:prototype
+```
+
+`help/prototype/practice.html` ができます。ブラウザーで開くと、同じ操作を「押して進める形」と「読む形（今のヘルプの手順）」で比べられます。
+
+| 場所 | 内容 |
+|---|---|
+| `scripts/help/practice-prototype.mjs` | Editor の画面を撮り、画面とホットスポットを組み立てて、1 つの HTML に書き出します |
+| `packages/player` の `practice` | 画面の流れを練習の表示にする指定です。`<experiential-manual practice>` と書きます |
+
+練習の表示は、次の点が通常の表示と違います。
+
+- 画面の説明（`Screen.description`）を「やること」として画像の上に出します。
+- 右の「押せる場所」の一覧と、通った画面の列を出しません。
+- ホットスポットの外を押すと、「そこは、いまは押す場所ではありません。」と返します。
+- 「読む」のホットスポットを押すと、その説明（`Hotspot.description`）を返します。
+- 先へ進むホットスポットが無い画面に着くと、「できました」を出します。
+
+> [!NOTE]
+> 「遷移先の画面」の選択肢の一覧は、ブラウザーが描く一覧がスクリーンショットに写らないので、同じ選択肢を並べた一覧を、撮るときだけ画面に重ねています。

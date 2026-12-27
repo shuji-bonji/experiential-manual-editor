@@ -18,6 +18,8 @@
     screen?: string;
     scope?: ScopeSelection;
     hints?: boolean;
+    /** screenFlow を練習の表示にする（試作） */
+    practice?: boolean;
     chrome?: 'full' | 'none';
     baseUrl?: string | URL;
     lang?: Lang;
@@ -29,6 +31,7 @@
     screen,
     scope = $bindable({}),
     hints = $bindable(false),
+    practice = false,
     chrome = 'full',
     baseUrl,
     lang = 'ja'
@@ -119,14 +122,14 @@
         {/if}
         {#if current}
           {#key current.id}
-            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {baseUrl} {lang} onleave={leave} />
+            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {baseUrl} {lang} onleave={leave} />
           {/key}
         {/if}
       </main>
     </div>
   {:else if current}
     {#key current.id}
-      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {baseUrl} {lang} onleave={leave} />
+      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {baseUrl} {lang} onleave={leave} />
     {/key}
   {/if}
 </div>
@@ -145,6 +148,8 @@
     --em-danger-soft: #fde4e2;
     --em-warn: #8a5a00;
     --em-warn-soft: #fff1d1;
+    --em-ok: #1b7f4b;
+    --em-ok-soft: #dff3e8;
     --em-hotspot-fill: rgb(31 95 191 / 0.18);
     --em-hotspot-stroke: #1f5fbf;
     --em-hotspot-selected: #e0492b;
@@ -165,6 +170,8 @@
       --em-danger-soft: #4a1f1c;
       --em-warn: #f2c15c;
       --em-warn-soft: #43360f;
+      --em-ok: #6fd39b;
+      --em-ok-soft: #173826;
       --em-hotspot-fill: rgb(110 165 255 / 0.22);
       --em-hotspot-stroke: #6ea5ff;
       --em-hotspot-selected: #ff7a5c;

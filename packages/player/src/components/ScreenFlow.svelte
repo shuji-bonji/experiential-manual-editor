@@ -19,6 +19,12 @@
     startScreen?: string;
     scope?: ScopeSelection;
     hints?: boolean;
+    /**
+     * 練習の表示（試作）。読み手が自分で押す場所を探す形にする:
+     * 画面の説明を「やること」として画像の上に出し、右の「押せる場所」の一覧（答えの一覧になる）を出さない。
+     * ホットスポットの外を押したときにも返事をし、先へ進む場所が無い画面に着いたら「できました」を出す
+     */
+    practice?: boolean;
     baseUrl?: string | URL;
     lang?: Lang;
     /** 行き先が手順のとき */
@@ -35,6 +41,7 @@
     startScreen,
     scope = {},
     hints = $bindable(false),
+    practice = false,
     baseUrl,
     lang = 'ja',
     onleave,
@@ -49,6 +56,10 @@
 
   let view = $state<FlowState | undefined>();
   let last = $state<PressResult | undefined>();
+  /** 練習の表示で、今の画面でホットスポットの外を押した回数 */
+  let misses = $state(0);
+  /** 練習の表示で、今の画面までに押した回数（外れも数える） */
+  let presses = $state(0);
 
   $effect(() => {
     last = undefined;
@@ -69,18 +80,33 @@
     if (!flow) return;
     const r = flow.press(h.id);
     last = r;
+    presses += 1;
+    if (r.type === 'moved') misses = 0;
     if (r.type === 'moved' && view) onchange?.(view);
     if (r.type === 'step') onleave?.({ kind: 'step', ...r.target });
+  }
+
+  /** 練習の表示で、ホットスポットの外を押したとき */
+  function miss(e: MouseEvent) {
+    if (!practice || done) return;
+    // ホットスポットを押したときは、Stage が伝播を止めているのでここには来ない
+    if ((e.target as Element | null)?.closest?.('[data-hotspot]')) return;
+    last = undefined;
+    misses += 1;
+    presses += 1;
   }
 
   function back() {
     flow?.back();
     last = undefined;
+    misses = 0;
     if (view) onchange?.(view);
   }
   function restart() {
     flow?.restart();
     last = undefined;
+    misses = 0;
+    presses = 0;
     if (view) onchange?.(view);
   }
 
@@ -92,7 +118,8 @@
       case 'noTransition':
         return t(lang, 'flow.noTransition');
       case 'read':
-        // 説明のためのホットスポット。ラベルが説明そのものなので、それを出す
+        // 説明のためのホットスポット。ラベルが説明そのものなので、それを出す。練習の表示では、ラベルを返事としてそのまま出す
+        if (practice) return last.hotspot.description ?? last.hotspot.label ?? last.hotspot.id;
         return t(lang, 'flow.read', { label: last.hotspot.label ?? last.hotspot.id });
       case 'notFound':
         return t(lang, 'flow.notFound', { to: last.to });
@@ -105,6 +132,10 @@
     }
   });
 
+  /** 練習の表示で、先へ進む場所（遷移のあるホットスポット）が無い画面に着いたか */
+  const done = $derived(practice && !!view?.screen && !view.pressable.some((p) => p.hotspot.action !== 'read' && p.target));
+  const missMessage = $derived(misses === 0 ? '' : t(lang, misses >= 2 && !hints ? 'practice.missHint' : 'practice.miss'));
+
   const caption = (id: string) => findScreen(manual, id)?.screen.caption ?? id;
 </script>
 
@@ -112,12 +143,27 @@
   <section class="em-flow">
     <header>
       <h2>{view.topic.title}</h2>
-      <ol class="trail" aria-label="trail">
-        {#each view.trail as id, i (i)}
-          <li class:current={i === view.trail.length - 1}>{caption(id)}</li>
-        {/each}
-      </ol>
+<!-- 練習の表示では、通った画面の列を出さない（行ったり来たりするので長くなる） -->
+      {#if !practice}
+        <ol class="trail" aria-label="trail">
+          {#each view.trail as id, i (i)}
+            <li class:current={i === view.trail.length - 1}>{caption(id)}</li>
+          {/each}
+        </ol>
+      {/if}
     </header>
+    {#if practice}
+      {#if view.topic.summary}<p class="goal">{view.topic.summary}</p>{/if}
+      <div class="task" class:done>
+        <p class="what"><span class="tag">{t(lang, done ? 'practice.done' : 'practice.task')}</span>{view.screen.description ?? ''}</p>
+        <p class="reply" role="status" aria-live="polite">{message || missMessage}</p>
+      </div>
+      <!-- 外れた場所を押したことを知るために、画像の全体で click を受ける。キーボードでは、ホットスポットを Tab で順に移れる -->
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <div class="stage wide" onclick={miss}>
+        <Stage {manual} screen={view.screen} {baseUrl} {hints} onpress={press} {resolveAsset} />
+      </div>
+    {:else}
     <div class="body">
       <div class="stage">
         <Stage {manual} screen={view.screen} {baseUrl} {hints} onpress={press} {resolveAsset} />
@@ -125,9 +171,11 @@
       </div>
       <ScreenPane screen={view.screen} pressable={view.pressable} {lang} onpress={press} />
     </div>
+    {/if}
     <footer>
       <button type="button" disabled={!view.canBack} onclick={back}>← {t(lang, 'flow.back')}</button>
       <button type="button" disabled={!view.canBack} onclick={restart}>{t(lang, 'flow.restart')}</button>
+      {#if practice}<span class="count">{t(lang, 'practice.count', { n: String(presses) })}</span>{/if}
       <label><input type="checkbox" bind:checked={hints} /> {t(lang, 'flow.hints')}</label>
     </footer>
   </section>
@@ -180,6 +228,60 @@
     .body {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+  .goal {
+    margin: 0 0 0.6rem;
+    color: var(--em-muted, #5d6878);
+  }
+  /* 画像が縦に長いので、下へ送っても「やること」と返事が見えるように、上に留める */
+  .task {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 0 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--em-accent, #1f5fbf);
+    border-left-width: 6px;
+    border-radius: var(--em-radius, 6px);
+    background: var(--em-accent-soft, #dbe8fb);
+  }
+  .task.done {
+    border-color: var(--em-ok, #1b7f4b);
+    background: var(--em-ok-soft, #dff3e8);
+  }
+  .task p {
+    margin: 0;
+  }
+  .task .what {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .task .tag {
+    display: inline-block;
+    margin-right: 0.6em;
+    padding: 0 0.6em;
+    border-radius: 999px;
+    background: var(--em-accent, #1f5fbf);
+    color: var(--em-surface, #fff);
+    font-size: 0.8rem;
+    font-weight: 600;
+    vertical-align: 0.1em;
+  }
+  .task.done .tag {
+    background: var(--em-ok, #1b7f4b);
+  }
+  /* 返事の行は、文が無いときも高さを保つ（文が出たときに画像が下へ動くと、押す場所がずれる） */
+  .task .reply {
+    min-height: 1.6em;
+    margin-top: 0.25rem;
+    color: var(--em-warn, #8a5a00);
+  }
+  .stage.wide {
+    cursor: default;
+  }
+  .count {
+    color: var(--em-muted, #5d6878);
+    font-size: 0.85rem;
   }
   .msg {
     margin: 0.5rem 0 0;

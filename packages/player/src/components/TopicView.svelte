@@ -21,20 +21,22 @@
     startStep?: string;
     scope?: ScopeSelection;
     hints?: boolean;
+    /** screenFlow を練習の表示にする（試作。ScreenFlow の practice） */
+    practice?: boolean;
     baseUrl?: string | URL;
     /** 素材の URL と大きさを外から与える（editor は画像を Manual の外に持つ）。与えたときは、その結果だけを使う */
     resolveAsset?: (assetRef: string) => { url?: string; width?: number; height?: number } | undefined;
     lang?: Lang;
     onleave?: (target: Target) => void;
   }
-  let { manual, topic, startScreen, startStep, scope = {}, hints = $bindable(false), baseUrl, lang = 'ja', onleave, resolveAsset }: Props =
+  let { manual, topic, startScreen, startStep, scope = {}, hints = $bindable(false), practice = false, baseUrl, lang = 'ja', onleave, resolveAsset }: Props =
     $props();
 
   const blocks = $derived(applicableBlocks(manual, topic.blocks ?? [], scope));
 </script>
 
 {#if topic.kind === 'screenFlow'}
-  <ScreenFlow {manual} topicId={topic.id} {startScreen} {scope} bind:hints {baseUrl} {resolveAsset} {lang} {onleave} />
+  <ScreenFlow {manual} topicId={topic.id} {startScreen} {scope} bind:hints {practice} {baseUrl} {resolveAsset} {lang} {onleave} />
 {:else if topic.kind === 'procedure'}
   <ProcedureView {manual} {topic} {startStep} {scope} {baseUrl} {resolveAsset} {lang} {onleave} />
 {:else if topic.kind === 'troubleshooting'}
