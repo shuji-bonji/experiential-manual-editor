@@ -520,14 +520,14 @@ export function addHotspot(
   m: Manual,
   topicId: string,
   screenId: string,
-  input: { shape: HotspotShape; coords: number[]; label?: string; action?: HotspotAction }
+  input: { shape: HotspotShape; coords: number[]; label?: string; description?: string; action?: HotspotAction }
 ): Added {
   const coords = normalizeCoords(input.shape, input.coords);
   const id = nextId(m, 'hotspot');
   const d = clone(m);
   const s = screenOf(d, topicId, screenId);
   const h: Hotspot = { id, shape: input.shape, coords, action: input.action ?? 'press' };
-  assign(h, { label: input.label });
+  assign(h, { label: input.label, description: input.description });
   s.hotspots.push(h);
   return { manual: d, id };
 }
@@ -537,12 +537,13 @@ export function updateHotspot(
   topicId: string,
   screenId: string,
   hotspotId: string,
-  patch: { label?: string; action?: HotspotAction | ''; coords?: number[] }
+  patch: { label?: string; description?: string; action?: HotspotAction | ''; coords?: number[] }
 ): Manual {
   const d = clone(m);
   const h = hotspotOf(d, topicId, screenId, hotspotId);
   if (patch.coords !== undefined) h.coords = normalizeCoords(h.shape, patch.coords);
   if ('label' in patch) assign(h, { label: patch.label });
+  if ('description' in patch) assign(h, { description: patch.description });
   if ('action' in patch) assign(h, { action: patch.action });
   return d;
 }

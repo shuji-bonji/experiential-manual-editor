@@ -6,6 +6,7 @@
 <script lang="ts">
   import type { Hotspot, Manual } from '@shuji-bonji/experiential-manual-model';
   import { createFlow, type FlowState, type PressResult } from '../runtime/flow.js';
+  import { assetSize } from '../runtime/assets.js';
   import { findScreen, type Target } from '../runtime/lookup.js';
   import type { ScopeSelection } from '../runtime/scope.js';
   import ScreenPane from './ScreenPane.svelte';
@@ -25,6 +26,8 @@
      * ホットスポットの外を押したときにも返事をし、先へ進む場所が無い画面に着いたら「できました」を出す
      */
     practice?: boolean;
+    /** 練習の表示で、「できました」の横に出す「次へ」の行き先（外枠が、目次の次の Topic を渡す） */
+    next?: { title: string; go: () => void };
     baseUrl?: string | URL;
     lang?: Lang;
     /** 行き先が手順のとき */
@@ -42,6 +45,7 @@
     scope = {},
     hints = $bindable(false),
     practice = false,
+    next,
     baseUrl,
     lang = 'ja',
     onleave,
@@ -76,7 +80,74 @@
     flow?.setScope(scope);
   });
 
+  /** 練習の表示で、文字を書いている途中の「入力」のホットスポット */
+  let typing = $state<Hotspot | undefined>();
+  let typed = $state('');
+  let emptyInput = $state(false);
+  let stageWidth = $state(0);
+
+  /** 入力欄を置く場所（画像に対する割合）と、文字の大きさ */
+  const typingBox = $derived.by(() => {
+    if (!typing || !view?.screen) return undefined;
+    const size = resolveAsset?.(view.screen.assetRef) ?? assetSize(manual, view.screen.assetRef);
+    const width = size?.width ?? 1280;
+    const height = size?.height ?? 1024;
+    const c = typing.coords;
+    let x1: number, y1: number, x2: number, y2: number;
+    if (typing.shape === 'circle') {
+      const [cx = 0, cy = 0, r = 0] = c;
+      [x1, y1, x2, y2] = [cx - r, cy - r, cx + r, cy + r];
+    } else {
+      const xs = c.filter((_, i) => i % 2 === 0);
+      const ys = c.filter((_, i) => i % 2 === 1);
+      [x1, y1, x2, y2] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    }
+    const scale = stageWidth > 0 ? stageWidth / width : 1;
+    return {
+      left: (x1 / width) * 100,
+      top: (y1 / height) * 100,
+      width: ((x2 - x1) / width) * 100,
+      height: ((y2 - y1) / height) * 100,
+      font: Math.max(11, Math.min(18, (y2 - y1) * scale * 0.45))
+    };
+  });
+
+  function focusNow(node: HTMLInputElement) {
+    node.focus();
+  }
+
+  function submitTyping(e: SubmitEvent) {
+    e.preventDefault();
+    if (!typing) return;
+    if (typed.trim() === '') {
+      emptyInput = true;
+      return;
+    }
+    const h = typing;
+    typing = undefined;
+    commit(h);
+  }
+
+  function cancelTyping() {
+    typing = undefined;
+    typed = '';
+    emptyInput = false;
+  }
+
   function press(h: Hotspot) {
+    // 練習の表示では、「入力」の場所を押すと、その場所に入力欄を出す。書いて Enter を押すと進む
+    if (practice && h.action === 'input' && h.transition) {
+      typing = h;
+      typed = '';
+      emptyInput = false;
+      last = undefined;
+      return;
+    }
+    typing = undefined;
+    commit(h);
+  }
+
+  function commit(h: Hotspot) {
     if (!flow) return;
     const r = flow.press(h.id);
     last = r;
@@ -90,7 +161,8 @@
   function miss(e: MouseEvent) {
     if (!practice || done) return;
     // ホットスポットを押したときは、Stage が伝播を止めているのでここには来ない
-    if ((e.target as Element | null)?.closest?.('[data-hotspot]')) return;
+    if ((e.target as Element | null)?.closest?.('[data-hotspot], .typing')) return;
+    typing = undefined;
     last = undefined;
     misses += 1;
     presses += 1;
@@ -98,12 +170,14 @@
 
   function back() {
     flow?.back();
+    typing = undefined;
     last = undefined;
     misses = 0;
     if (view) onchange?.(view);
   }
   function restart() {
     flow?.restart();
+    typing = undefined;
     last = undefined;
     misses = 0;
     presses = 0;
@@ -156,12 +230,33 @@
       {#if view.topic.summary}<p class="goal">{view.topic.summary}</p>{/if}
       <div class="task" class:done>
         <p class="what"><span class="tag">{t(lang, done ? 'practice.done' : 'practice.task')}</span>{view.screen.description ?? ''}</p>
-        <p class="reply" role="status" aria-live="polite">{message || missMessage}</p>
+        <p class="reply" role="status" aria-live="polite">
+          {#if typing}{t(lang, emptyInput ? 'practice.typeEmpty' : 'practice.type')}{:else}{message || missMessage}{/if}
+        </p>
+        {#if done && next}
+          <button type="button" class="next" onclick={next.go}>{t(lang, 'practice.next', { title: next.title })} →</button>
+        {/if}
       </div>
       <!-- 外れた場所を押したことを知るために、画像の全体で click を受ける。キーボードでは、ホットスポットを Tab で順に移れる -->
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <div class="stage wide" onclick={miss}>
+      <div class="stage wide" onclick={miss} bind:clientWidth={stageWidth}>
         <Stage {manual} screen={view.screen} {baseUrl} {hints} onpress={press} {resolveAsset} />
+        {#if typing && typingBox}
+          <form
+            class="typing"
+            style="left: {typingBox.left}%; top: {typingBox.top}%; width: {typingBox.width}%; height: {typingBox.height}%"
+            onsubmit={submitTyping}
+          >
+            <input
+              type="text"
+              bind:value={typed}
+              aria-label={typing.label ?? typing.id}
+              style="font-size: {typingBox.font}px"
+              onkeydown={(e) => e.key === 'Escape' && cancelTyping()}
+              use:focusNow
+            />
+          </form>
+        {/if}
       </div>
     {:else}
     <div class="body">
@@ -277,7 +372,37 @@
     color: var(--em-warn, #8a5a00);
   }
   .stage.wide {
+    position: relative;
     cursor: default;
+  }
+  .typing {
+    position: absolute;
+    margin: 0;
+  }
+  .typing input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 1.6em;
+    padding: 0 0.4em;
+    font-family: inherit;
+    color: var(--em-text, #1c2330);
+    background: var(--em-surface, #fff);
+    border: 2px solid var(--em-accent, #1f5fbf);
+    border-radius: 4px;
+    outline: none;
+    box-shadow: 0 0 0 3px var(--em-accent-soft, #dbe8fb);
+  }
+  .task .next {
+    margin-top: 0.4rem;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.3rem 0.9rem;
+    color: var(--em-surface, #fff);
+    background: var(--em-ok, #1b7f4b);
+    border: none;
+    border-radius: var(--em-radius, 6px);
+    cursor: pointer;
   }
   .count {
     color: var(--em-muted, #5d6878);

@@ -42,6 +42,12 @@
   /** 目次に並ぶ順の Topic。topic を省いたときは、この先頭を開く */
   const topics = $derived(sections.flatMap((s) => s.topics));
   const current = $derived(topics.find((x) => x.id === topic) ?? manual.topics.find((x) => x.id === topic) ?? topics[0]);
+  /** 練習の表示で、終わった後に出す「次へ」の行き先（目次の次の Topic） */
+  const next = $derived.by(() => {
+    if (!practice || !current) return undefined;
+    const following = topics[topics.findIndex((x) => x.id === current.id) + 1];
+    return following ? { title: following.title, go: () => choose(following.id) } : undefined;
+  });
   const properties = $derived(listScopeProperties(manual));
   let glossaryOpen = $state(false);
   /** 手順の Topic を開くときに最初に選ぶ手順（困ったときの対処や画面からの行き先） */
@@ -122,14 +128,14 @@
         {/if}
         {#if current}
           {#key current.id}
-            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {baseUrl} {lang} onleave={leave} />
+            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {next} {baseUrl} {lang} onleave={leave} />
           {/key}
         {/if}
       </main>
     </div>
   {:else if current}
     {#key current.id}
-      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {baseUrl} {lang} onleave={leave} />
+      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {next} {baseUrl} {lang} onleave={leave} />
     {/key}
   {/if}
 </div>
