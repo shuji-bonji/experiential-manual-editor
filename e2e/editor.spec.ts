@@ -753,6 +753,9 @@ test('ツールチップ: 乗せるとすぐ出て、キーボードのフォー
   // 体験の表示中に押せなくなったボタンは、理由がツールチップに出る
   await page.getByTestId('tree-topic').nth(1).click();
   await page.getByTestId('mode-play').click();
+  // スクロールするとツールチップは消えるので、先に見える位置へ寄せ、スクロールのイベントが済んでから乗せる
+  await page.getByTestId('add-topic').scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await page.getByTestId('add-topic').hover({ force: true });
   await expect(tip).toBeVisible({ timeout: 500 });
   await expect(tip).not.toHaveText('');
