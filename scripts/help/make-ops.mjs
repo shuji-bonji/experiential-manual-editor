@@ -6,16 +6,28 @@
  *   - できた help/ops.json は、npm run emanual -- apply に渡す（npm run help:build）
  *
  * 4 種類の Topic（手順・困ったとき・説明・画面の流れ）を操作の列にできる。書き方は topics.mjs の先頭にある。
+ * topics.mjs が { practice: id } と書いた Topic は、help/practice.json（scripts/help/practice.mjs が書く）の場面を画面の流れにする。
  * 操作が付ける id（asset-1、topic-1、step-1 …）は「まだ使われていない最小の番号」で決まるので、
  * 空のマニュアルに適用する前提で、足した順に数えて後ろの操作から指す。
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { groups, manual, topics } from './topics.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const { shots } = JSON.parse(readFileSync(`${ROOT}help/shots.json`, 'utf8'));
 const shotByName = new Map(shots.map((s) => [s.name, s]));
+// 「やってみる」形の場面（scripts/help/practice.mjs が書く）
+const practiceFile = `${ROOT}help/practice.json`;
+const practice = existsSync(practiceFile) ? JSON.parse(readFileSync(practiceFile, 'utf8')) : { images: [], topics: [] };
+const practiceById = new Map(practice.topics.map((t) => [t.id, t]));
+const practiceAlt = new Map(practice.images.map((i) => [i.file, i.alt]));
+/** { practice: id } と書かれた Topic の場面を返す */
+function practiceOf(topic) {
+  const found = practiceById.get(topic.practice);
+  if (!found) fail(topic, `場面「${topic.practice}」が help/practice.json にありません。先に npm run help:practice を実行してください。`);
+  return found;
+}
 
 const operations = [];
 const op = (name, args) => operations.push({ op: name, args });
@@ -40,7 +52,20 @@ function useShot(topic, name) {
   }
   return shot;
 }
+/** 「やってみる」形の場面の画像を、素材にする */
+function usePracticeImage(file) {
+  const name = `practice:${file}`;
+  if (!assetIds.has(name)) {
+    op('addAsset', { filename: `assets/${file}`, alt: practiceAlt.get(file) ?? file });
+    assetIds.set(name, next('asset'));
+  }
+  return assetIds.get(name);
+}
 for (const topic of topics) {
+  if (topic.practice) {
+    for (const screen of practiceOf(topic).screens) usePracticeImage(screen.image);
+    continue;
+  }
   eachStep(topic.steps ?? [], (step) => (step.figures ?? []).forEach((name) => useShot(topic, name)));
   eachBlock(topic.blocks ?? [], (block) => block.figure && useShot(topic, block.figure));
   for (const screen of topic.screens ?? []) useShot(topic, screen.shot);
@@ -121,11 +146,42 @@ function addScreensOf(topic, topicId) {
   }
 }
 
+// ---- 「やってみる」形の画面の流れ（help/practice.json の場面を、そのまま操作にする）--------
+function addPracticeOf(topic, topicId) {
+  const keys = new Map();
+  const later = [];
+  for (const screen of practiceOf(topic).screens) {
+    op('addScreen', { topicId, assetId: usePracticeImage(screen.image), caption: screen.caption });
+    const screenId = next('screen');
+    keys.set(screen.key, screenId);
+    op('updateScreen', { topicId, screenId, description: screen.description });
+    for (const h of screen.hotspots) {
+      // 返事だけの場所は、名前（label）とは別に、返事の文（description）を持つ
+      op('addHotspot', { topicId, screenId, shape: 'rect', coords: h.coords, label: h.label, action: h.action, ...(h.text ? { description: h.text } : {}) });
+      const hotspotId = next('hotspot');
+      if (h.to) later.push({ screenId, hotspotId, to: h.to });
+    }
+  }
+  for (const x of later) {
+    const to = keys.get(x.to);
+    if (!to) fail(topic, `遷移先「${x.to}」という key の場面がありません。`);
+    op('setTransition', { topicId, screenId: x.screenId, hotspotId: x.hotspotId, to });
+  }
+}
+
 // ---- 目次のまとまりと Topic: まとまりを足し、その中に Topic を足す ---------------------------
 for (const group of groups) {
   op('addTopicGroup', { title: group.title });
   const groupId = next('group');
   for (const topic of group.topics) {
+    if (topic.practice) {
+      const found = practiceOf(topic);
+      op('addTopic', { kind: 'screenFlow', title: found.title, groupId });
+      const topicId = next('topic');
+      op('updateTopic', { topicId, summary: found.summary });
+      addPracticeOf(topic, topicId);
+      continue;
+    }
     op('addTopic', { kind: topic.kind, title: topic.title, groupId });
     const topicId = next('topic');
     if (topic.summary) op('updateTopic', { topicId, summary: topic.summary });

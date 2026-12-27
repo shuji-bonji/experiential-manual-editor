@@ -19,7 +19,7 @@ Experiential Manual Editor と Experiential Manual Player を再開するとき�
 | Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `experiential-manual-editor`、`0.1.0`、`private` |
 | Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
 | 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 55 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
-| ヘルプ | `static/help/help.manual.json`（Topic 35 個、目次のまとまり 8 つ、図 64 枚）。2026-12-27 に作り直した。題名は「Experiential Manual Editor の使い方」 |
+| ヘルプ | `static/help/help.manual.json`（Topic 60 個、目次のまとまり 9 つ、画像 182 枚）。2026-12-27 に作り直し、同じ日に、Editor の操作の Topic 26 個を、Editor の画面を押して進める形にした（下の「ヘルプを押して進める形にする」）。題名は「Experiential Manual Editor の使い方」 |
 | model への依存 | `^0.5.0`（2026-12-27 に上げた）。0.5.0 の目次のまとまり（`Manual.topicGroups`）は、Editor・Player・操作の層・CLI が扱う。0.3.0 の `Topic.prerequisites`、`Hotspot.description`・`callout` と、0.4.0 の `natoStockNumber` は、入力欄と表示がまだ無い（JSON に書いてあれば、開いて保存しても残る） |
 | 確かめ | 2026-11-15 の記録で svelte-check 0 件、Vitest 96 件、E2E 9 本。2026-12-27 に Linux で実行し、svelte-check 0 件、Vitest 124 件（操作の一覧と CLI の 28 件を足した数）、E2E 11 本 |
 | 公開 | npm 未公開、GitHub Pages 未配備 |
@@ -157,6 +157,27 @@ Topic の一覧の案です。
 | ヘルプ | 8 つの見出しを付け、「目次に見出しを付ける」の Topic を足して 35 個にした（操作 624 個、図 64 枚） |
 
 残っていること: 順 2（model 0.3.0・0.4.0 の入力欄と、その Topic 2 つ）、順 6（#5 の整理）。
+
+### ヘルプを押して進める形にする（2026-12-27）
+
+手順を並べたヘルプは、ふつうのヘルプに見え、「体験型」がどこなのかが伝わりませんでした。Editor の操作を説明する Topic を、Editor の画面の画像を実際と同じ場所で押して進める形にしました。
+
+| 場所 | できること |
+|---|---|
+| ヘルプ | Topic 60 個、まとまり 9 つ。画面を押して進める Topic が 28 個（うち 26 個が新しい「やってみる」形）、同じ操作の手順 25 個は「手順で読む」に残した。操作 2,809 個、画面 150 枚、ホットスポット 1,665 か所、画像 182 枚（17 MB） |
+| Player | 練習の表示（`practice`）。「やること」を画像の上に出し、違う場所を押すと返事をし、「入力」のホットスポットでは入力欄を出し、終わりに着くと「できました」と次の Topic へのボタンを出す |
+| 操作の層 | `addHotspot`・`updateHotspot` が `description`（返事の文）を受け取る |
+| 作り方 | `scripts/help/practice-scenes.mjs` に場面を書き、`scripts/help/practice.mjs` が Editor を操作しながら撮る。説明は `help/README.ja.md` |
+
+model には項目を足していません。足すと作りやすくなるものは、次のとおりです。
+
+| 足りないもの | いまの扱い |
+|---|---|
+| Topic ごとに練習の表示にする指定 | ヘルプを開く側（`HelpDialog`）が、すべての画面の流れを練習の表示にしている |
+| 画面ごとの「やること」 | 画面の説明（`Screen.description`）に書いている |
+| 目的を達した画面の印 | 先へ進むホットスポットが無い画面を、終わりとみなしている |
+| 書いた文字の照合 | 何を書いても先へ進む |
+| ドラッグ | 始点と終点を順に押す形にしている |
 
 終わりの状態: Editor の主な操作がそれぞれ 1 つの Topic としてヘルプにあり、`npm run make:help` で作り直せる。
 

@@ -43,7 +43,8 @@ if (!up) {
   throw new Error(`Editor を ${BASE} で配れませんでした。先に npm run build を実行してください。`);
 }
 
-const browser = await chromium.launch();
+// Playwright が Chromium を見つけられないとき（クラウドの作業場所など）は、PLAYWRIGHT_CHROMIUM に実行ファイルの場所を渡す
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: VIEWPORT, deviceScaleFactor: SCALE });
 page.on('dialog', (d) => d.accept());
 page.setDefaultTimeout(8000);

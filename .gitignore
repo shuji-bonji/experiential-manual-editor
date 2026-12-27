@@ -15,5 +15,5 @@ playwright-report/
 /*.emanual
 /help/failed.png
 
-# 「やってみる」形の試作（npm run help:prototype）の出力
-/help/prototype/
+# 図を撮る処理が失敗したときの画面（scripts/help/practice.mjs）
+/help/failed.png
