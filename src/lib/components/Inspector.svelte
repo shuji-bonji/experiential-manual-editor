@@ -58,6 +58,10 @@
       editor.manual.topics.some((x) => x.screens?.some((s) => s.id === hotspot.transition!.to) || x.steps?.some((s) => s.id === hotspot.transition!.to))
   );
 
+  /** 「体験」の表示中は、追加・削除・並べ替えと Topic の種類の変更を押せなくする */
+  const locked = $derived(!editor.canRestructure);
+  const lockedTitle = $derived(locked ? t('mode.lockedTitle') : undefined);
+
   const NEW = '__new__';
   function onTransition(value: string) {
     if (!topic || !screen || !hotspot) return;
@@ -80,13 +84,13 @@
   function removeCurrentScreen() {
     if (!topic || !screen) return;
     if (!confirm(t('screen.confirmRemove', { name: screen.caption || screen.id }))) return;
-    editor.apply((m) => removeScreen(m, topic.id, screen.id));
+    editor.restructure((m) => removeScreen(m, topic.id, screen.id));
     editor.fixSelection();
   }
   function removeCurrentTopic() {
     if (!topic) return;
     if (!confirm(t('topic.confirmRemove', { title: topic.title }))) return;
-    editor.apply((m) => removeTopic(m, topic.id));
+    editor.restructure((m) => removeTopic(m, topic.id));
     editor.fixSelection();
   }
 </script>
@@ -120,7 +124,7 @@
         <span class="caption">{t('hotspot.transition')}</span>
         <select value={hotspot.transition?.to ?? ''} data-testid="hotspot-transition" onchange={(e) => onTransition(e.currentTarget.value)}>
           <option value="">{t('hotspot.transitionNone')}</option>
-          <option value={NEW}>{t('hotspot.transitionNew')}</option>
+          <option value={NEW} disabled={locked}>{t('hotspot.transitionNew')}</option>
           {#if !targetKnown && hotspot.transition}
             <option value={hotspot.transition.to}>{t('hotspot.transitionBroken', { to: hotspot.transition.to })}</option>
           {/if}
@@ -153,15 +157,15 @@
         <input type="text" bind:value={coordsText} onchange={commitCoords} class="mono" data-testid="hotspot-coords" />
         <span class="muted small">{t(`hotspot.coordsHelp.${hotspot.shape}`)}</span>
       </label>
-      <button class="btn small danger" type="button" onclick={() => { editor.apply((m) => removeHotspot(m, topic.id, screen.id, hotspot.id)); editor.select({ topicId: topic.id, screenId: screen.id }); }}>{t('hotspot.remove')}</button>
+      <button class="btn small danger" type="button" disabled={locked} title={lockedTitle} onclick={() => { if (!editor.canRestructure) return; editor.restructure((m) => removeHotspot(m, topic.id, screen.id, hotspot.id)); editor.select({ topicId: topic.id, screenId: screen.id }); }} data-testid="hotspot-remove">{t('hotspot.remove')}</button>
     </div>
   {:else if screen}
     <h2>{t('inspector.screen')} <span class="muted small">{t('screen.index', { n: screens.indexOf(screen) + 1 })}</span></h2>
     <div class="stack">
       <div class="row">
         <button class="btn small" type="button" disabled={topic.startScreenRef === screen.id} onclick={() => editor.apply((m) => setStartScreen(m, topic.id, screen.id))}>{t('screen.setStart')}</button>
-        <button class="btn small" type="button" disabled={screens[0]?.id === screen.id} onclick={() => editor.apply((m) => moveScreen(m, topic.id, screen.id, -1))} aria-label={t('common.up')}>↑</button>
-        <button class="btn small" type="button" disabled={screens[screens.length - 1]?.id === screen.id} onclick={() => editor.apply((m) => moveScreen(m, topic.id, screen.id, 1))} aria-label={t('common.down')}>↓</button>
+        <button class="btn small" type="button" disabled={locked || screens[0]?.id === screen.id} title={lockedTitle} onclick={() => editor.restructure((m) => moveScreen(m, topic.id, screen.id, -1))} aria-label={t('common.up')}>↑</button>
+        <button class="btn small" type="button" disabled={locked || screens[screens.length - 1]?.id === screen.id} title={lockedTitle} onclick={() => editor.restructure((m) => moveScreen(m, topic.id, screen.id, 1))} aria-label={t('common.down')}>↓</button>
       </div>
       <div class="image">
         <input bind:this={replaceInput} class="sr-only" type="file" accept="image/*" onchange={onReplace} data-testid="replace-input" />
@@ -177,7 +181,7 @@
         {/if}
       </div>
       <ScopeRefs target={{ kind: 'screen', topicId: topic.id, screenId: screen.id }} />
-      <button class="btn small danger" type="button" onclick={removeCurrentScreen}>{t('screen.remove')}</button>
+      <button class="btn small danger" type="button" disabled={locked} title={lockedTitle} onclick={removeCurrentScreen} data-testid="screen-remove">{t('screen.remove')}</button>
     </div>
   {:else}
     <h2>{t('inspector.topic')} <span class="badge">{t(`kind.${topic.kind}`)}</span></h2>
@@ -188,7 +192,7 @@
       </label>
       <label class="field">
         <span class="caption">{t('topic.kind')}</span>
-        <select value={topic.kind} onchange={(e) => editor.apply((m) => updateTopic(m, topic.id, { kind: e.currentTarget.value as TopicKind }))}>
+        <select value={topic.kind} disabled={locked} title={lockedTitle} onchange={(e) => editor.restructure((m) => updateTopic(m, topic.id, { kind: e.currentTarget.value as TopicKind }))} data-testid="topic-kind">
           {#each kinds as k (k)}
             <option value={k}>{t(`kind.${k}`)}</option>
           {/each}
@@ -199,7 +203,9 @@
           <span class="caption">{t('topic.group')}</span>
           <select
             value={editor.manual.topicGroups?.find((g) => g.topicRefs.includes(topic.id))?.id ?? ''}
-            onchange={(e) => editor.apply((m) => setTopicGroup(m, topic.id, e.currentTarget.value === '' ? null : e.currentTarget.value))}
+            disabled={locked}
+            title={lockedTitle}
+            onchange={(e) => editor.restructure((m) => setTopicGroup(m, topic.id, e.currentTarget.value === '' ? null : e.currentTarget.value))}
             data-testid="topic-group"
           >
             <option value="">{t('topic.groupNone')}</option>
@@ -214,7 +220,7 @@
         <textarea rows="3" value={topic.summary ?? ''} oninput={(e) => editor.apply((m) => updateTopic(m, topic.id, { summary: e.currentTarget.value }), `topic-summary:${topic.id}`)}></textarea>
       </label>
       <ScopeRefs target={{ kind: 'topic', topicId: topic.id }} />
-      <button class="btn small danger" type="button" onclick={removeCurrentTopic}>{t('common.remove')}</button>
+      <button class="btn small danger" type="button" disabled={locked} title={lockedTitle} onclick={removeCurrentTopic} data-testid="topic-remove">{t('common.remove')}</button>
     </div>
   {/if}
 </aside>

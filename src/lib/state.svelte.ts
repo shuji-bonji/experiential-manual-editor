@@ -276,6 +276,27 @@ class EditorState {
     }
   }
 
+  /**
+   * 構成（まとまり・Topic・画面・手順・ホットスポットの数と順、Topic の種類）を変えられるか。
+   * 「体験」の表示中は変えられない（選択と、文言・遷移先の編集はできる）。
+   */
+  get canRestructure(): boolean {
+    return this.mode === 'edit';
+  }
+
+  /** 構成を変える操作を適用する。「体験」の表示中は適用せず、理由を知らせる */
+  restructure(fn: (m: Manual) => Manual | Added): string | undefined {
+    if (!this.refuseInPlay()) return undefined;
+    return this.apply(fn);
+  }
+
+  /** 構成を変えてよければ true。「体験」の表示中は、理由を知らせて false を返す */
+  private refuseInPlay(): boolean {
+    if (this.canRestructure) return true;
+    this.notify('warn', t('mode.lockedNotice'));
+    return false;
+  }
+
   undo(): void {
     const prev = this.undoStack.pop();
     if (!prev) return;
@@ -333,6 +354,7 @@ class EditorState {
   }
 
   createTopic(kind: TopicKind): void {
+    if (!this.refuseInPlay()) return;
     // Topic を選んでいて、それがまとまりに入っているときは、足す Topic も同じまとまりに入れる
     const groupId = this.manual.topicGroups?.find((g) => this.selection.topicId !== undefined && g.topicRefs.includes(this.selection.topicId))?.id;
     const id = this.apply((m) => addTopic(m, kind, t('topic.newTitle', { n: m.topics.length + 1 }), groupId));
@@ -465,6 +487,7 @@ class EditorState {
 
   /** 画像ファイルから素材と画面を作る（screenFlow の Topic に画面を足す）。足した画面の数を返す */
   async addScreensFromFiles(topicId: string, files: File[]): Promise<number> {
+    if (!this.refuseInPlay()) return 0;
     let added = 0;
     for (const file of files) {
       if (!file.type.startsWith('image/')) {
@@ -509,6 +532,7 @@ class EditorState {
 
   /** 画像を決めずに画面を足す（遷移先を先に作るため）。素材は名前だけで、画像は後から差し替える */
   addBlankScreen(topicId: string, caption?: string): string | undefined {
+    if (!this.refuseInPlay()) return undefined;
     const n = (this.manual.topics.find((x) => x.id === topicId)?.screens?.length ?? 0) + 1;
     const assetId = this.apply((m) => addAsset(m, { filename: assetPath(`screen-${n}.png`), mediaType: 'image/png' }));
     if (!assetId) return undefined;

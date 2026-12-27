@@ -1921,7 +1921,7 @@
             }
           ],
           "caption": "体験の最初の画面",
-          "description": "読み手が見る形です。画面の流れの Topic は、開始画面から始まります。画像の上のホットスポットを押すと、遷移先へ移ります。"
+          "description": "読み手が見る形です。画面の流れの Topic は、開始画面から始まります。画像の上のホットスポットを押すと、遷移先へ移ります。「体験」の表示中は、まとまり・Topic・画面・手順・ホットスポットの追加・削除・並べ替えと、Topic の種類の変更はできません（ボタンが薄い色になります）。構成ツリーで選ぶことと、インスペクターで文言・遷移先を書き直すことはできます。「編集」に戻すと、すべての操作ができます。"
         },
         {
           "id": "screen-16",
@@ -2415,7 +2415,7 @@
       "kind": "image",
       "source": {
         "path": "assets/play-1.jpg",
-        "hash": "sha256:ce307d64aa68e6448bcd6711602c3ba8ff6bd879f7f0bd2274d4015f932660ea",
+        "hash": "sha256:3708fcbb2e4c1a1d02f304978428ec983a3112492cf020b9203b3d8c944399ec",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2511,7 +2511,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-play.jpg",
-        "hash": "sha256:555f3379958b4471c88c57dbfcd0fce141e2b77c01bac302cca6c96b481919ed",
+        "hash": "sha256:f232148c965c78fbe598c537eec0c26b742c362d61de33b1576a79da00526b20",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -2523,7 +2523,7 @@
       "kind": "image",
       "source": {
         "path": "assets/tour-play-2.jpg",
-        "hash": "sha256:9523f07330712ad9c0f24b0be1dee1d80b11f6aec83ff4d69f88be5a7c7dd2da",
+        "hash": "sha256:97c77b795e454a12a904f3ed5f5f796850365953eca3e033823890060c1e187e",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440
@@ -3087,7 +3087,7 @@
       "kind": "image",
       "source": {
         "path": "assets/play-2.jpg",
-        "hash": "sha256:ce918a92d804bafcdc16ad002ed9f0d5af863eabf5c88168e32af7c32dbcefa2",
+        "hash": "sha256:e4c5dea13c14b164a15eadcd7911c7c0d8e5dc13020c897b018c216556290da5",
         "mediaType": "image/jpeg",
         "width": 2240,
         "height": 1440

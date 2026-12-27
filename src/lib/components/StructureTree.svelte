@@ -26,9 +26,12 @@
 
   function removeGroup(id: string, title: string) {
     if (!confirm(t('group.confirmRemove', { title }))) return;
-    editor.apply((m) => removeTopicGroup(m, id));
+    editor.restructure((m) => removeTopicGroup(m, id));
   }
   /** マニュアル自体や素材を選んでいるときは、Topic・画面・手順の行に選択の印を付けない */
+  /** 「体験」の表示中は、追加・削除・並べ替えのボタンを押せなくする */
+  const locked = $derived(!editor.canRestructure);
+  const lockedTitle = $derived(locked ? t('mode.lockedTitle') : undefined);
   const plain = $derived(!sel.root && !sel.assetId);
 
   /** 問題のある Topic・画面・手順の id */
@@ -68,6 +71,9 @@
 
 <nav class="tree" aria-label={t('tree.heading')}>
   <h2>{t('tree.heading')}</h2>
+  {#if locked}
+    <p class="locked small" role="note" data-testid="tree-locked">{t('mode.lockedNote')}</p>
+  {/if}
   <div class="row-item root" class:selected={sel.root === true}>
     <button type="button" class="label" onclick={() => editor.selectRoot()} data-testid="tree-root" title={t('tree.rootHelp')}>
       <span class="mark">▤</span>
@@ -92,9 +98,9 @@
         data-testid="tree-group-title"
       />
       <span class="actions">
-        <button type="button" class="mini" disabled={g === 0} onclick={() => editor.apply((m) => moveTopicGroup(m, group.id, -1))} aria-label={t('group.up', { title: group.title })}>↑</button>
-        <button type="button" class="mini" disabled={g === groups.length - 1} onclick={() => editor.apply((m) => moveTopicGroup(m, group.id, 1))} aria-label={t('group.down', { title: group.title })}>↓</button>
-        <button type="button" class="mini" onclick={() => removeGroup(group.id, group.title)} aria-label={t('group.remove', { title: group.title })} data-testid="tree-group-remove">×</button>
+        <button type="button" class="mini" disabled={locked || g === 0} title={lockedTitle} onclick={() => editor.restructure((m) => moveTopicGroup(m, group.id, -1))} aria-label={t('group.up', { title: group.title })}>↑</button>
+        <button type="button" class="mini" disabled={locked || g === groups.length - 1} title={lockedTitle} onclick={() => editor.restructure((m) => moveTopicGroup(m, group.id, 1))} aria-label={t('group.down', { title: group.title })}>↓</button>
+        <button type="button" class="mini" disabled={locked} title={lockedTitle} onclick={() => removeGroup(group.id, group.title)} aria-label={t('group.remove', { title: group.title })} data-testid="tree-group-remove">×</button>
       </span>
     </div>
     {#if section.topics.length === 0}
@@ -115,8 +121,8 @@
           </button>
           {#if isTopic}
             <span class="actions">
-              <button type="button" class="mini" disabled={i === 0} onclick={() => editor.apply((m) => moveTopic(m, topic.id, -1))} aria-label={t('common.up')}>↑</button>
-              <button type="button" class="mini" disabled={i === section.topics.length - 1} onclick={() => editor.apply((m) => moveTopic(m, topic.id, 1))} aria-label={t('common.down')}>↓</button>
+              <button type="button" class="mini" disabled={locked || i === 0} title={lockedTitle} onclick={() => editor.restructure((m) => moveTopic(m, topic.id, -1))} aria-label={t('common.up')}>↑</button>
+              <button type="button" class="mini" disabled={locked || i === section.topics.length - 1} title={lockedTitle} onclick={() => editor.restructure((m) => moveTopic(m, topic.id, 1))} aria-label={t('common.down')}>↓</button>
             </span>
           {/if}
         </div>
@@ -135,17 +141,17 @@
                   </button>
                   {#if isScreen}
                     <span class="actions">
-                      <button type="button" class="mini" disabled={j === 0} onclick={() => editor.apply((m) => moveScreen(m, topic.id, s.id, -1))} aria-label={t('common.up')}>↑</button>
-                      <button type="button" class="mini" disabled={j === screens.length - 1} onclick={() => editor.apply((m) => moveScreen(m, topic.id, s.id, 1))} aria-label={t('common.down')}>↓</button>
+                      <button type="button" class="mini" disabled={locked || j === 0} title={lockedTitle} onclick={() => editor.restructure((m) => moveScreen(m, topic.id, s.id, -1))} aria-label={t('common.up')}>↑</button>
+                      <button type="button" class="mini" disabled={locked || j === screens.length - 1} title={lockedTitle} onclick={() => editor.restructure((m) => moveScreen(m, topic.id, s.id, 1))} aria-label={t('common.down')}>↓</button>
                     </span>
                   {/if}
                 </li>
               {/each}
               {#if isTopic}
                 <li class="add">
-                  <input bind:this={fileInput} class="sr-only" type="file" accept="image/*" multiple onchange={onFiles} data-testid="add-screen-input" />
-                  <button type="button" class="btn small" onclick={() => fileInput?.click()}>{t('screen.add')}</button>
-                  <button type="button" class="btn small" onclick={addBlank} data-testid="add-screen-blank">{t('tree.addScreenBlank')}</button>
+                  <input bind:this={fileInput} class="sr-only" type="file" accept="image/*" multiple disabled={locked} onchange={onFiles} data-testid="add-screen-input" />
+                  <button type="button" class="btn small" disabled={locked} title={lockedTitle} onclick={() => fileInput?.click()} data-testid="add-screen">{t('screen.add')}</button>
+                  <button type="button" class="btn small" disabled={locked} title={lockedTitle} onclick={addBlank} data-testid="add-screen-blank">{t('tree.addScreenBlank')}</button>
                 </li>
               {/if}
             </ul>
@@ -168,19 +174,26 @@
   {/each}
 
   <div class="row add-topic">
-    <select bind:value={newKind} aria-label={t('topic.newKind')}>
+    <select bind:value={newKind} aria-label={t('topic.newKind')} disabled={locked}>
       {#each kinds as k (k)}
         <option value={k}>{t(`kind.${k}`)}</option>
       {/each}
     </select>
-    <button class="btn small primary" type="button" onclick={() => editor.createTopic(newKind)} data-testid="add-topic">{t('topic.add')}</button>
+    <button class="btn small primary" type="button" disabled={locked} title={lockedTitle} onclick={() => editor.createTopic(newKind)} data-testid="add-topic">{t('topic.add')}</button>
   </div>
   <div class="row add-group">
-    <button class="btn small" type="button" onclick={() => editor.apply((m) => addTopicGroup(m, t('group.newTitle', { n: (m.topicGroups?.length ?? 0) + 1 })))} title={t('group.addHelp')} data-testid="add-group">{t('group.add')}</button>
+    <button class="btn small" type="button" disabled={locked} onclick={() => editor.restructure((m) => addTopicGroup(m, t('group.newTitle', { n: (m.topicGroups?.length ?? 0) + 1 })))} title={lockedTitle ?? t('group.addHelp')} data-testid="add-group">{t('group.add')}</button>
   </div>
 </nav>
 
 <style>
+  .locked {
+    margin: 0 0 0.5rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--warn);
+    border-radius: var(--radius);
+    background: var(--warn-soft);
+  }
   .tree {
     font-size: 0.9rem;
   }

@@ -656,3 +656,48 @@ test('目次のまとまり: 見出しを足して Topic を入れ、並べ替�
   await expect(topics).toHaveCount(4);
   expect((await downloadedManual(page)).topicGroups).toBeUndefined();
 });
+
+test('体験の表示中は、追加・削除・並べ替えができず、選択と文言・遷移先の編集はできる', async ({ page }) => {
+  await page.getByTestId('help').click();
+  await page.getByTestId('open-example').click();
+  const topics = page.getByTestId('tree-topic');
+  await expect(topics).toHaveCount(4);
+  // 画面の流れの Topic（乗換案内から…）を選ぶ
+  await topics.nth(1).click();
+  const screens = page.getByTestId('tree-screen');
+  const screenCount = await screens.count();
+  expect(screenCount).toBeGreaterThan(1);
+  await expect(page.getByTestId('tree-locked')).toHaveCount(0);
+  await expect(page.getByTestId('add-topic')).toBeEnabled();
+
+  await page.getByTestId('mode-play').click();
+  await expect(page.getByTestId('play')).toBeVisible();
+  // 構成ツリー: 追加と並べ替えは押せず、理由が出る
+  await expect(page.getByTestId('tree-locked')).toBeVisible();
+  await expect(page.getByTestId('add-topic')).toBeDisabled();
+  await expect(page.getByTestId('add-group')).toBeDisabled();
+  await expect(page.getByTestId('add-screen')).toBeDisabled();
+  await expect(page.getByTestId('add-screen-blank')).toBeDisabled();
+  for (const b of await page.locator('nav.tree .actions button').all()) await expect(b).toBeDisabled();
+  // 画面を選ぶことはできる。インスペクター（画面）: 削除は押せない
+  await screens.nth(1).click();
+  await expect(page.getByTestId('screen-remove')).toBeDisabled();
+  // 選ぶことはできる。Topic のインスペクター: 題名は書き直せ、種類の変更と削除はできない
+  await topics.nth(1).click();
+  await expect(page.getByTestId('topic-kind')).toBeDisabled();
+  await expect(page.getByTestId('topic-remove')).toBeDisabled();
+  await page.getByTestId('topic-title').fill('乗換案内（体験中に書き直し）');
+  await expect(topics.nth(1)).toHaveText(/体験中に書き直し/);
+  // 体験は続いていて、ホットスポットを押すと進む
+  await page.locator('[data-testid="play"] [data-hotspot]').first().click();
+  await expect(topics).toHaveCount(4);
+  await expect(screens).toHaveCount(screenCount);
+
+  // 「編集」に戻すと、すべて押せる
+  await page.getByTestId('mode-edit').click();
+  await expect(page.getByTestId('tree-locked')).toHaveCount(0);
+  await expect(page.getByTestId('add-topic')).toBeEnabled();
+  await expect(page.getByTestId('add-screen-blank')).toBeEnabled();
+  await page.getByTestId('add-screen-blank').click();
+  await expect(screens).toHaveCount(screenCount + 1);
+});

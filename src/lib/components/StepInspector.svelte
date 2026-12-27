@@ -35,7 +35,8 @@
 
   function remove() {
     if (!confirm(t('step.confirmRemove', { n: number }))) return;
-    editor.apply((m) => removeStep(m, topic.id, step.id));
+    if (!editor.canRestructure) return;
+    editor.restructure((m) => removeStep(m, topic.id, step.id));
     editor.select({ topicId: topic.id });
   }
 </script>
@@ -100,7 +101,7 @@
   {/if}
 
   <ScopeRefs target={{ kind: 'step', topicId: topic.id, stepId: step.id }} />
-  <button class="btn small danger" type="button" onclick={remove}>{t('step.remove')}</button>
+  <button class="btn small danger" type="button" disabled={!editor.canRestructure} title={editor.canRestructure ? undefined : t('mode.lockedTitle')} onclick={remove} data-testid="step-remove">{t('step.remove')}</button>
 </div>
 
 <style>
