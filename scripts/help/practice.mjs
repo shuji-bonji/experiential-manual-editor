@@ -247,7 +247,17 @@ function toolsFor(practice, screens) {
       // 返事だけの場所は、送った後に画面の外へ出ていれば載せない
       for (const [where, label, text] of say) {
         const coords = await coordsOf(where, `${what} の ${label}`).catch(() => null);
-        if (coords) hotspots.push({ coords, label, text, action: 'read' });
+        if (!coords) continue;
+        // ほかのもの（引き出しなど）の下に隠れている場所も載せない
+        if (typeof where.evaluate === 'function') {
+          const shown = await where.first().evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return !!top && (el.contains(top) || top.contains(el) || !!top.closest('label')?.contains(el));
+          });
+          if (!shown) continue;
+        }
+        hotspots.push({ coords, label, text, action: 'read' });
       }
       for (const [where, to, label] of go) hotspots.push({ coords: await coordsOf(where, `${what} の ${label}`), label, to, action: 'press' });
       for (const [where, to, label] of type) hotspots.push({ coords: await coordsOf(where, `${what} の ${label}`), label, to, action: 'input' });

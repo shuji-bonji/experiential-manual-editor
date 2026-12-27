@@ -11,6 +11,11 @@
  *   - ドラッグは再現できないので、始点と終点を順に押す形にする。
  */
 
+/** 列の中ほどまで送る（押す場所と、その結果の両方が写るようにする） */
+const mid = async (where) => {
+  await where.first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+};
+
 const HS = '[data-testid="edit-stage"] [data-hotspot]';
 const PLAY_HS = '[data-testid="play"] [data-hotspot]';
 
@@ -640,7 +645,7 @@ export const practices = [
       const row = s.page.locator('[data-step-id]').nth(2);
       const expected = row.getByPlaceholder('結果を書く（任意）');
       const addNote = row.getByRole('button', { name: '注意書きを追加' });
-      await expected.scrollIntoViewIfNeeded();
+      await mid(expected);
       await s.scene('start', '編集', '手順 1.2「取っ手を引く。」の文の下に、「→」の欄があります。その欄を押して、「扉が手前に開く。」と書きます。', {
         type: [[expected, 'expected', '「→」の欄']],
         say: [[addNote, '「注意書きを追加」', '「注意書きを追加」は、この次に押します。先に、結果を書きます。']]
@@ -656,14 +661,14 @@ export const practices = [
       const noteText = row.getByPlaceholder('注意書きの文').first();
       const kind = (await level.count()) ? level : row.locator('select').first();
       const body = (await noteText.count()) ? noteText : row.locator('.adm input[type="text"], input[aria-label]').last();
-      await s.scene('note', '注意書きを足した', '注意書きの行ができました。種類は「備考」になっています。人がけがをするおそれがあるので、種類を変えます。左のプルダウンを押します。', {
+      await s.scene('note', '注意書きを足した', '注意書きの行ができました。種類は「注意」になっています。今回は、人がけがをするおそれがあるので、種類を変えます。左のプルダウンを押します。', {
         go: [[kind, 'levels', '注意書きの種類']]
       });
       const option = await s.openList(kind);
       await s.scene('levels', '種類を選ぶ', '「警告」は人がけがをするおそれ、「注意」は物が壊れるおそれ、「備考」は補足に使います。扉に手を挟むおそれがあるので、当てはまる種類を選びます。', {
         go: [[option('warning'), 'level', '「警告」']],
         say: [
-          [option('caution'), '「注意」', '「注意」は、機械や物が壊れるおそれがあるときに使います。今回は、人がけがをするおそれです。'],
+          [option('caution'), '「注意」', '「注意」は、機械や物が壊れるおそれがあるときに使います。いまは、これが選ばれています。今回は、人がけがをするおそれです。'],
           [option('note'), '「備考」', '「備考」は、知っておくと役に立つ補足に使います。今回は、人がけがをするおそれです。']
         ]
       });
@@ -675,7 +680,7 @@ export const practices = [
       });
       await body.fill('扉と本体の間に手を入れない。');
       await s.wait();
-      await s.scene('done', '注意書きを書いた', '結果と注意書きが付きました。右上の「体験」に切り替えると、読み手にどう出るかを確かめられます。');
+      await s.scene('done', '注意書きを書いた', '結果と注意書きが付きました。上の帯の「体験」に切り替えると、読み手にどう出るかを確かめられます。');
     }
   },
   {
@@ -686,7 +691,7 @@ export const practices = [
       await s.example(2);
       await s.page.waitForSelector('[data-testid="procedure-editor"]');
       const text = s.tid('step-text').nth(2);
-      await text.scrollIntoViewIfNeeded();
+      await mid(text);
       await s.scene('start', '編集', '図を付ける手順を選びます。手順 1.2「取っ手を引く。」の行を押します。', {
         go: [[text, 'selected', '「取っ手を引く。」']]
       });
@@ -712,7 +717,8 @@ export const practices = [
       await s.closeList();
       await add.selectOption('img-door');
       await s.wait(400);
-      await s.scene('added', '図を付けた', '手順の文の下に、図が小さく出ました。1 つの手順に、図をいくつでも付けられます。外すときは、図の右上の「×」を押します。素材は残ります。');
+      await mid(text);
+      await s.scene('added', '図を付けた', '手順の文の下に、図が小さく出ました。右のインスペクターの「図」にも、素材の名前が出ています。1 つの手順に、図をいくつでも付けられます。外すときは、図の右上の「×」を押します。素材は残ります。');
     }
   },
   {
@@ -819,7 +825,7 @@ export const practices = [
       await s.wait(300);
       const table = s.tid('block-table').last();
       const cell = table.getByLabel('1,1', { exact: true });
-      await cell.scrollIntoViewIfNeeded();
+      await mid(table);
       await s.scene('table', '表を足した', '本文の最後に、表のブロックができました。先頭の行が、表の見出しになります。左上のセルを押して、「機種」と書きます。', {
         type: [[cell, 'cell', '左上のセル']]
       });
@@ -890,6 +896,7 @@ export const practices = [
       await s.tid('add-step').click();
       await s.wait(300);
       const question = s.tid('step-question').last();
+      await mid(question);
       await s.scene('added', '問いを足した', '一覧の最後に、空の行ができました。「Q.」の欄を押して、「ランプは点いていますか。」と書きます。', {
         type: [[question, 'asked', '「Q.」の欄']],
         say: [[s.tid('step-text').last(), '問いの下の欄', '問いの下の欄には、確かめ方などの補足を書きます。先に、「Q.」の欄に問いを書きます。']]
@@ -925,6 +932,7 @@ export const practices = [
       await s.tid('add-step').click();
       await s.wait(300);
       const text = s.tid('step-text').last();
+      await mid(text);
       await s.scene('added', '行を足した', '空の行ができました。「Q.」の欄は空のままにし、その下の欄を押して、「係員を呼ぶ。」と書きます。問いの無い行は「対処」になります。', {
         type: [[text, 'written', '対処の文']],
         say: [[s.tid('step-question').last(), '「Q.」の欄', '「Q.」の欄に書くと、問いになります。対処にするので、ここは空のままにします。']]
@@ -1036,7 +1044,7 @@ export const practices = [
       await s.page.waitForSelector('[data-testid="tree-group"]');
       await s.wait(300);
       const title = s.tid('tree-group-title').first();
-      await s.scene('added', 'まとまりを足した', '構成ツリーに「新しいまとまり 1」という見出しができました。まだ Topic は入っていません。見出しを押して、「係員の作業」と書き直します。', {
+      await s.scene('added', 'まとまりを足した', '構成ツリーに「新しいまとまり 1」という見出しができました。まだ Topic は入っていません。上の帯の表示が「問題 5 件」になったのは、まとまりを作ると、どのまとまりにも入っていない Topic に警告が出るためです。見出しを押して、「係員の作業」と書き直します。', {
         type: [[title, 'titled', '見出し']]
       });
       await title.fill('係員の作業');
@@ -1064,7 +1072,7 @@ export const practices = [
       await s.closeList();
       await group.selectOption({ label: '係員の作業' });
       await s.wait(400);
-      await s.scene('grouped', 'まとまりに入れた', 'Topic が、構成ツリーの「係員の作業」の下に移りました。読み手の目次にも、この見出しが出ます。どのまとまりにも入っていない Topic は、目次の先頭に、見出しなしで並びます。');
+      await s.scene('grouped', 'まとまりに入れた', 'Topic が、構成ツリーの「係員の作業」の下に移りました。読み手の目次にも、この見出しが出ます。どのまとまりにも入っていない Topic は、目次の先頭に、見出しなしで並びます。残りの警告は、ほかの Topic もまとまりに入れると消えます。');
     }
   },
   {
@@ -1163,8 +1171,8 @@ export const practices = [
       await s.page.waitForSelector('[data-testid="mask-canvas"]');
       await s.wait(500);
       const c = await s.tid('mask-canvas').boundingBox();
-      const a = [c.x + c.width * 0.69, c.y + c.height * 0.04];
-      const b = [c.x + c.width * 0.985, c.y + c.height * 0.2];
+      const a = [c.x + c.width * 0.69, c.y + c.height * 0.025];
+      const b = [c.x + c.width * 0.985, c.y + c.height * 0.115];
       const dialog = s.page.locator('dialog[open]');
       await s.scene('dialog', 'マスクの画面', 'マスクの画面が開き、画像が大きく出ました。実際の Editor では、隠したい場所をドラッグして囲みます。ここでは、角を 2 つ順に押します。まず、右上の案内の表示の、左上の角を押します。', {
         common: false,
