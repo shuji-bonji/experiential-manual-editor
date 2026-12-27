@@ -9,14 +9,14 @@ Experiential Manual Editor と Experiential Manual Player を再開するとき�
 > **2026-12-11 の改訂**: ヘルプを細かい単位（1 つの操作を 1 つの Topic）で作り直すため、その前に「LLM が画面を通さずに `manual.json` を操作する仕組み」（#4 と、適用するだけの CLI）を作る順序に変えました。#12 の「LLM が入る経路の順序」は、先に CLI、WebMCP は後、とします。
 
 > [!NOTE]
-> **2026-12-27 の更新**: 段階 A より先に、段階 B（操作の層と、適用するだけの CLI）を実装しました。下の「段階 B」に、決めたことと、できたものを書いています。段階 A（確かめ直し、model 0.4.0 への追随、製品名の表記）は、まだ行っていません。
+> **2026-12-27 の更新**: 段階 A より先に、段階 B（操作の層と、適用するだけの CLI）を実装しました。下の「段階 B」に、決めたことと、できたものを書いています。段階 A のうち、製品名の表記は 2026-12-27 に直しました。確かめ直しと、model 0.3.0・0.4.0 の項目の表示は、まだ行っていません。
 
 ## いまの状態（2026-12-11。操作の層の行だけ 2026-12-27 に更新）
 
 | 項目 | 状態 |
 |---|---|
 | 最後のコミット | `ec3282a`（2026-11-15 06:10 JST）。`main` は `origin/main` と同じ |
-| Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `manual-editor`、`0.1.0`、`private` |
+| Editor | 画面 E-0〜E-7、workspace（OPFS）、`.emanual` の保存と「開く」、単一の HTML のエクスポートまで実装済み。`package.json` の `name` は `experiential-manual-editor`、`0.1.0`、`private` |
 | Player | runtime、部品（P-0〜P-4）、`<experiential-manual>`（ES・IIFE）まで実装済み。`0.0.0`、`private`。`src` に指定できるのは `manual.json` だけ |
 | 操作の層 | `packages/ops`。編集の関数（`src/ops.ts`。画面が使う）、操作の一覧 55 件（`src/operations.ts`）、名前付きの引数で適用する入口（`applyOperation`）。画面の外から呼ぶ入口は CLI（`packages/cli`、`npm run emanual`） |
 | ヘルプ | `static/help/help.manual.json`（Topic 35 個、目次のまとまり 8 つ、図 64 枚）。2026-12-27 に作り直した。題名は「Experiential Manual Editor の使い方」 |
@@ -53,7 +53,7 @@ flowchart TB
 | 確かめ直し | Mac で `npm install`、`npm run check`、`npm test`、`npm run test:e2e` を実行し、2026-11-15 の記録と同じ件数で通ることを確かめる |
 | 手での確認 | handoff.md に残っている 2 点（Chrome での上書き保存、エクスポートした HTML をダブルクリックで開く） |
 | model 0.4.0 への追随 | 依存を `^0.4.0` に上げる。Player の `ProcedureView`・`FaultTree` の先頭に `Topic.prerequisites` を表示し、`Hotspot.description`・`callout` を P-1 の右の欄とステージに表示する。Editor の入力欄は段階 C に回す |
-| 製品名の表記 | `i18n.ts` の `app.name`・`app.title`、`vite.config.ts` の manifest、`package.json` の `name`・`description`、README（日英）と `packages/player/README`（日英）の「仮称」 |
+| 製品名の表記 | **済み（2026-12-27）**。`i18n.ts` の `app.name`・`app.title`、`vite.config.ts` の manifest、`package.json` の `name`・`description`、README（日英）と `packages/player/README`（日英）の「仮称」を、Experiential Manual Editor と Experiential Manual Player に直した。ブラウザーに保存するときの名前（`localStorage` の `experiential-manual-editor:session:v1`）は変えていない |
 
 終わりの状態: CI が通り、`prerequisites` を持つ JSON を Player で欠けなく表示できる。
 

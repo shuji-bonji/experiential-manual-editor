@@ -1,9 +1,6 @@
-# manual-editor（仮称）
+# Experiential Manual Editor
 
-> [!NOTE]
-> 「manual-editor」は仮称です。製品名は決まっていません。
-
-体験型の操作マニュアルを、画面の上で作る Web アプリの試作です。体験型のマニュアルは、スクリーンショットの上に押せる場所（ホットスポット）を置き、押すと次の画面に進む形の説明です。2021 年の作品 `experience_based_operation_explanation` を、編集画面付きで作り直しています。
+Experiential Manual Editor は、体験型の操作マニュアルを画面の上で作る Web アプリの試作です。体験型のマニュアルは、スクリーンショットの上に押せる場所（ホットスポット）を置き、押すと次の画面に進む形の説明です。2021 年の作品 `experience_based_operation_explanation` を、編集画面付きで作り直しています。
 
 [`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model) の JSON を読み書きし、その型と `validateManual` をそのまま使います。
 
@@ -29,7 +26,7 @@ npm install && npm run dev
 | `npm run preview` | `build/` を手元で配信します |
 | `npm run emanual -- <コマンド>` | 画面を使わずにマニュアルを作る CLI を実行します。`apply` は操作の列を書いた JSON を適用して `.emanual` を書き出し、`operations` は使える操作の一覧を出します。詳しくは [packages/cli/README.ja.md](./packages/cli/README.ja.md) |
 
-GitHub Pages 用にビルドするときは、リポジトリ名を環境変数で与えます。`BASE_PATH=/manual-editor npm run build` です。
+GitHub Pages 用にビルドするときは、リポジトリ名を環境変数で与えます。`BASE_PATH=/experiential-manual-editor npm run build` です。
 
 ## できること
 
@@ -91,7 +88,7 @@ SvelteKit 3 と Svelte 5（runes）、TypeScript、`@sveltejs/adapter-static`、
 | 場所 | 内容 |
 |---|---|
 | ルート（`src/`） | 作成ツール（SvelteKit）。`packages/player` の `Stage` の上に作図の層を重ね、体験は `ScreenFlow` をそのまま置いています（設計書 3 節の E-0・E-1） |
-| `packages/player` | 閲覧部品（仮称 experiential-manual-player）。runtime（Svelte 非依存。遷移・履歴・適用範囲・手順の番号・問答）、部品（Stage・P-1・P-0。Svelte 5）、Web Components `<experiential-manual>` のビルドと `demo/`。P-2〜P-4 も入っています。`npm run test:player` / `npm run check:player` で確かめます。詳しくは [packages/player/README.ja.md](./packages/player/README.ja.md) |
+| `packages/player` | 閲覧部品（Experiential Manual Player）。runtime（Svelte 非依存。遷移・履歴・適用範囲・手順の番号・問答）、部品（Stage・P-1・P-0。Svelte 5）、Web Components `<experiential-manual>` のビルドと `demo/`。P-2〜P-4 も入っています。`npm run test:player` / `npm run check:player` で確かめます。詳しくは [packages/player/README.ja.md](./packages/player/README.ja.md) |
 | `packages/ops` | 操作の層。`Manual` を受け取り、編集した新しい `Manual` を返す関数と、名前付きの引数で呼ぶための操作の一覧です。作成ツールの画面と CLI が同じ関数を使います。詳しくは [packages/ops/README.ja.md](./packages/ops/README.ja.md) |
 | `packages/cli` | CLI（`emanual`）。操作の列を書いた JSON と画像のフォルダーから `.emanual` を書き出します。LLM やスクリプトが、画面を使わずにマニュアルを作るためのものです。詳しくは [packages/cli/README.ja.md](./packages/cli/README.ja.md) |
 

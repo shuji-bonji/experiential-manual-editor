@@ -626,7 +626,7 @@ flowchart LR
 | 1 | `.emanual` を読む処理を player のパッケージへ移す | `zip.ts` と `checkBundle` を `packages/player` に置き、Editor はそこから使う。Editor と Player が同じ処理で読み、「Editor では開けるのに Player では開けない」を起こさない |
 | 2 | Player で `.emanual` を開く | `<experiential-manual src="guide.emanual">` と、閲覧用のアプリ（PWA）。提供の形（ライブラリか、アプリか、両方か）はここで決める |
 | 3 | `.emanual` の関連付け | PWA の manifest の `file_handlers` と `launchQueue`。インストールした PWA でしか確かめられないので、配備の後に作る。対応状況は実装の前に確かめる |
-| 4 | 製品名の表記 | 画面の題名、manifest、README の「仮称」、ヘルプの中の「manual-editor」を Experiential Manual Editor に直す |
+| 4 | 製品名の表記 | **済み（2026-12-27）**。画面の題名、manifest、README の「仮称」を Experiential Manual Editor に直した。ヘルプは 2026-12-27 に作り直した時点で製品名になっている |
 
 ### 13.12 知らせの出し方（2026-11-15）
 

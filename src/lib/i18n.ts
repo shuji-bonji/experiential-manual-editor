@@ -9,8 +9,8 @@
 
 const ja = {
   // アプリ
-  'app.name': 'manual-editor（仮称）',
-  'app.title': 'manual-editor（仮称）',
+  'app.name': 'Experiential Manual Editor',
+  'app.title': 'Experiential Manual Editor',
   'app.prototype': '試作',
   'manual.untitled': '無題のマニュアル',
   'tabs.label': '作業の切り替え',

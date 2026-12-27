@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-static';
 import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vitest/config';
 
-// GitHub Pages では BASE_PATH="/manual-editor" のようにリポジトリ名を与える。空ならルートに置く。
+// GitHub Pages では BASE_PATH="/experiential-manual-editor" のようにリポジトリ名を与える。空ならルートに置く。
 const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
 
 export default defineConfig({
@@ -26,8 +26,8 @@ export default defineConfig({
         // 足さないと、オフラインで開いたときに service worker の navigation 応答が失敗する。
         kit: { adapterFallback: 'index.html', trailingSlash: 'never', spa: true },
         manifest: {
-          name: 'manual-editor（仮称）',
-          short_name: 'manual-editor',
+          name: 'Experiential Manual Editor',
+          short_name: 'Manual Editor',
           description: '体験型の操作マニュアルを画面の上で作るツールの試作',
           lang: 'ja',
           start_url: `${base}/`,

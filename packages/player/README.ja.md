@@ -1,6 +1,6 @@
-# experiential-manual-player（仮称）
+# Experiential Manual Player
 
-体験型の操作マニュアル（[`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model) の JSON）を見るための部品です。製品名は決まっていないので、npm には出していません（`private: true`）。
+体験型の操作マニュアル（[`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model) の JSON）を見るための部品です。パッケージ名は `@shuji-bonji/experiential-manual-player` です。npm にはまだ出していません（`private: true`）。
 
 [English](./README.md)
 

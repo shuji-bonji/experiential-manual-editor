@@ -1,9 +1,6 @@
-# manual-editor (working name)
+# Experiential Manual Editor
 
-> [!NOTE]
-> "manual-editor" is a working name. The product name has not been decided yet.
-
-A prototype web app for building experiential operation manuals on screen. An experiential manual is a set of screenshots with clickable areas (hotspots); pressing a hotspot moves to the next screen. This is a rebuild of the 2021 work `experience_based_operation_explanation`, now with an editing UI.
+Experiential Manual Editor is a prototype web app for building experiential operation manuals on screen. An experiential manual is a set of screenshots with clickable areas (hotspots); pressing a hotspot moves to the next screen. This is a rebuild of the 2021 work `experience_based_operation_explanation`, now with an editing UI.
 
 The app reads and writes the JSON of [`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model) and uses its types and `validateManual` as they are.
 
@@ -29,7 +26,7 @@ Other commands:
 | `npm run preview` | Serves `build/` locally |
 | `npm run emanual -- <command>` | Runs the CLI that builds a manual without the UI. `apply` applies a JSON list of operations and writes an `.emanual` file; `operations` lists the available operations. See [packages/cli/README.ja.md](./packages/cli/README.ja.md) (Japanese) |
 
-To build for GitHub Pages, set the repository name: `BASE_PATH=/manual-editor npm run build`.
+To build for GitHub Pages, set the repository name: `BASE_PATH=/experiential-manual-editor npm run build`.
 
 ## What it does
 
@@ -91,7 +88,7 @@ SvelteKit 3 and Svelte 5 (runes), TypeScript, `@sveltejs/adapter-static`, `@vite
 | Path | Contents |
 |---|---|
 | root (`src/`) | The editor (SvelteKit). It draws on top of the `Stage` of `packages/player` and uses `ScreenFlow` as is for the play mode (E-0 and E-1 of section 3 of the design document) |
-| `packages/player` | The viewer components (working name experiential-manual-player). The runtime (no Svelte dependency: transitions, history, scope filtering, step numbering, troubleshooting dialogue), the components (Stage, P-1, P-0; Svelte 5), the `<experiential-manual>` Web Component build and `demo/`. P-2 to P-4 are included. Check it with `npm run test:player` / `npm run check:player`. See [packages/player/README.md](./packages/player/README.md) |
+| `packages/player` | The viewer components (Experiential Manual Player). The runtime (no Svelte dependency: transitions, history, scope filtering, step numbering, troubleshooting dialogue), the components (Stage, P-1, P-0; Svelte 5), the `<experiential-manual>` Web Component build and `demo/`. P-2 to P-4 are included. Check it with `npm run test:player` / `npm run check:player`. See [packages/player/README.md](./packages/player/README.md) |
 | `packages/ops` | The operation layer: functions that take a `Manual` and return a new edited `Manual`, plus a list of operations callable with named arguments. The editor UI and the CLI use the same functions. See [packages/ops/README.ja.md](./packages/ops/README.ja.md) (Japanese) |
 | `packages/cli` | The CLI (`emanual`). It writes an `.emanual` file from a JSON list of operations and a folder of images, so that an LLM or a script can build a manual without the UI. See [packages/cli/README.ja.md](./packages/cli/README.ja.md) (Japanese) |
 

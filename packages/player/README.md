@@ -1,6 +1,6 @@
-# experiential-manual-player (working name)
+# Experiential Manual Player
 
-Components for viewing an experiential operation manual (the JSON of [`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model)). The product name is not decided yet, so this package is not published (`private: true`).
+Components for viewing an experiential operation manual (the JSON of [`@shuji-bonji/experiential-manual-model`](https://www.npmjs.com/package/@shuji-bonji/experiential-manual-model)). The package name is `@shuji-bonji/experiential-manual-player`. It is not published to npm yet (`private: true`).
 
 [日本語](./README.ja.md)
 

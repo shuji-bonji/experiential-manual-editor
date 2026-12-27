@@ -17,7 +17,7 @@
 
 | 項目 | 状態 |
 |---|---|
-| リポジトリ | `shuji-bonji/manual-editor`（Private）。ローカルは `/Users/bonji/workspace/shuji-bonji/webapps/manual-editor`。初回コミット `23c1e88`、CI（Vitest 32 件）緑 |
+| リポジトリ | `shuji-bonji/experiential-manual-editor`（Private。2026-11-14 に `manual-editor` から改名）。ローカルは `/Users/bonji/workspace/shuji-bonji/webapps/experiential-manual-editor`。初回コミット `23c1e88`、CI（Vitest 32 件）緑 |
 | player の runtime | **済み（2026-11-08）**。`packages/player/src/runtime/`（scope・lookup・flow・procedure・troubleshooting・store）。Svelte 非依存。Vitest 22 件（券売機の例で STEP1 → STEP2 → 戻る、適用範囲、手順の番号、問答）。model 0.1.0 と 0.2.0（ローカル）の両方の型で `tsc` が通る。README は [packages/player/README.ja.md](../../packages/player/README.ja.md) |
 | player の部品と Web Components | **済み（2026-11-08）**。`packages/player/src/components/`（Stage・ScreenPane・ScreenFlow・TopicView・Frame、Svelte 5）、`src/element/ExperientialManual.svelte`（`<experiential-manual>`、Shadow DOM、属性 src / topic / screen / scope / hints / chrome / lang）。`npm run build -w packages/player` で `dist/element/experiential-manual.js`（141 KB、gzip 40 KB）。`demo/index.html` で券売機の例を 3 通りに置き、クラウド側の Playwright で押す・Tab＋Enter・戻る・狭い幅（420 px）を確認した。svelte-check 0 件。TopicView は kind で切り替える |
 | player の P-2 / P-3 / P-4 | **済み（2026-11-08）**。`ProcedureView`（一覧と「1 つずつ」、分岐の選択、別 Topic への行き先は `onleave`）、`BlockView`（section の再帰、表・図・注意）、`FaultTree`（問答の履歴と対処）、`Figure`（画像は押して拡大、Screen を指すと Stage で開く、3D などは種類と名前だけ）、`Admonitions`（共通）。券売機の例の 3 Topic を demo に足し、Playwright で一覧 → 1 つずつ → 分岐（2 → 3）→ 終端、問答「ない」→ 対処「用紙を補充する」→ 戻る、を確認。svelte-check 0 件。`dist/element` は 181 KB（gzip 47 KB） |
@@ -29,7 +29,7 @@
 | ヘルプ（実例の 1 冊目） | **済み（2026-11-14）**。editor の使い方を editor 自身で作った体験型マニュアル。`scripts/make-help.mjs`（`npm run make:help`）が Playwright で画面を撮り、`data-testid` の位置をホットスポットにして `static/help/` に書く。上の帯の「ヘルプ」で player の外枠の中に開く。「このヘルプを例として開く」で editor に読み込める。**上の帯の「券売機の例を開く」は外し、ヘルプの「例:」に移した**（2026-11-14。上の帯は開いている 1 冊の操作だけ）。ダッシュボード（新規・作ったマニュアルの一覧・設定・ヘルプ）は一通りできてから足す。Vitest 61 件・E2E 4 本。詳細は design/player-and-editor.md 12 節。**UI を変えたら `npm run make:help` で作り直す**（画面と座標が古くなる。作り直しの忘れは `help.test.ts` では検出できない） |
 | 試作 0.1.0 | SvelteKit 2 ＋ Svelte 5 ＋ `adapter-static` ＋ PWA。Topic 一覧、画面エディター（矩形・円）、手順・注意・適用範囲、検査、体験表示、Undo/Redo、下書き。見送り: 説明 Block の編集、故障探求の行き先、多角形、ホットスポットの移動・変形、英語の文言、Playwright |
 | 依存 | `@shuji-bonji/experiential-manual-model` `^0.5.0`（ルート・`packages/player`・`packages/ops`・`packages/cli`。2026-11-08 に `^0.2.0`、2026-12-27 に `^0.5.0` へ上げた）。0.2.0 で `AssetFile.path` が任意になり data URL は `source.data` に入るので、試作側は `io.ts` の `embeddedData(file)` / `fileName(file)` で読む（0.1.0 の JSON の `path` に入った data URL も読める） |
-| 名前 | **決定（2026-11-14）**: 製品の共通の語は **Experiential Manual**。作成ツールは Experiential Manual Editor、閲覧部品は Experiential Manual Player、CLI は Experiential Manual CLI（s1000d-stack の DECISIONS.md D-30）。model・player の npm 名と `<experiential-manual>` はそのまま使える。**まだ直していないもの**: README（日英）と `packages/player/README`（日英）の「仮称」、`package.json` の `description`、画面の題名と PWA の manifest の名前、設計書の「仮称」。GitHub のリポジトリ名 `manual-editor` を変えるかは未決（変えても転送される） |
+| 名前 | **決定（2026-11-14）**: 製品の共通の語は **Experiential Manual**。作成ツールは Experiential Manual Editor、閲覧部品は Experiential Manual Player、CLI は Experiential Manual CLI（s1000d-stack の DECISIONS.md D-30）。model・player の npm 名と `<experiential-manual>` はそのまま使える。**2026-12-27 に直したもの**: README（日英）と `packages/player/README`（日英）の「仮称」、`package.json` の `name`・`description`、画面の題名と PWA の manifest の名前。設計書と検討メモの「仮称」「manual-editor」は、書いた時点の記録として残している。GitHub のリポジトリ名は `experiential-manual-editor` に変えた（2026-11-14） |
 
 ## 次にやること（design/player-and-editor.md 6 節の順）
 
@@ -50,7 +50,7 @@
 > **2026-11-14 に、データの扱いを取り決めました（未実装）**。編集は常にブラウザーの中の workspace（OPFS）で行い、保存は 1 冊を 1 つの zip（`manual.json` ＋ `assets/`）にして書き出します。配布は閲覧パッケージ（先に単一の HTML、後にフォルダー）で、受け取った側は体験モードで開き、編集するときは複製します。取り決めの全文と作る順序は [design/player-and-editor.md](../design/player-and-editor.md) 13 節です。下の候補より先に、13.7 節の順で進める想定です。
 > **データの扱いの実装は一通り済み**（workspace、マニュアルのファイル `.emanual` の読み書きと構成の検査、「ファイル」のメニュー、展開したフォルダーからの取り込み、単一の HTML のエクスポート。記録は 13.8〜13.11 節。svelte-check 0 件、Vitest 96 件、E2E 9 本。知らせの出し方は 13.12 節）。2026-11-15 に、Read Only と player 付きの zip は取り下げ、Player は別に提供して `.emanual` を開く形にすると決めた。**次は 13.11 節の「これから作るもの」**（`.emanual` を読む処理を player のパッケージへ移す → Player で `.emanual` を開く）。Mac の Chrome で、上書き保存と、エクスポートした HTML をダブルクリックで開けることを一度手で確かめる。
 
-1. **公開の準備**: 製品名は Experiential Manual Editor に決まった（2026-11-14、D-30）。README・画面・manifest の「仮称」を製品名に直し、`packages/player` の npm 公開（`private: true` を外す）、GitHub Pages への配備（`deploy.yml`。リポジトリを Public にするか）
+1. **公開の準備**: 製品名は Experiential Manual Editor に決まった（2026-11-14、D-30）。README・画面・manifest の「仮称」は製品名に直した（2026-12-27）。残りは、`packages/player` の npm 公開（`private: true` を外す）、GitHub Pages への配備（`deploy.yml`。リポジトリを Public にするか）
 2. **学習サイトへの埋め込み**: s1000d-stack の `site/` に `dist/element/experiential-manual.js` と券売機の例を置く（手順 3 の残り。置き方は公開の形と合わせて決める）
 3. **後の版に回したもの**: Markdown の貼り付けから Block への分解（E-3）、構成ツリーのドラッグでの並べ替え、P-0 の検索、P-1 の `input` の入力欄の見本、英語の文言（`i18n.ts` に `en` を足す）、マスクの多角形
 4. **基盤への要望**: 手順の図（`Step.assetRefs`）で `Screen` を指せるようにすること（E-2 の「図が Screen を指すときは、その画面を P-1 のステージで開く」のため）

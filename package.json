@@ -1,8 +1,8 @@
 {
-  "name": "manual-editor",
+  "name": "experiential-manual-editor",
   "version": "0.1.0",
   "private": true,
-  "description": "体験型の操作マニュアルを画面の上で作る Web アプリの試作（仮称 manual-editor）",
+  "description": "Experiential Manual Editor。体験型の操作マニュアルを画面の上で作る Web アプリの試作",
   "license": "MIT",
   "author": "shuji-bonji",
   "type": "module",
