@@ -12,3 +12,4 @@ export { default as Figure } from './Figure.svelte';
 export { default as Admonitions } from './Admonitions.svelte';
 export { default as Frame } from './Frame.svelte';
 export { t, toLang, type Key, type Lang } from './text.js';
+export { tooltips, tooltipPosition, tooltipText, SHOW_DELAY, QUICK_WINDOW } from './tooltip.js';

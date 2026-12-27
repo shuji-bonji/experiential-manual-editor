@@ -8,6 +8,7 @@
   import type { Target } from '../runtime/lookup.js';
   import { applicableContents, listScopeProperties, type ScopeSelection } from '../runtime/scope.js';
   import { t, type Lang } from './text.js';
+  import { tooltips } from './tooltip.js';
   import TopicView from './TopicView.svelte';
 
   interface Props {
@@ -67,7 +68,7 @@
   }
 </script>
 
-<div class="em-root" class:bare={chrome === 'none'} lang={lang}>
+<div class="em-root" class:bare={chrome === 'none'} lang={lang} {@attach tooltips}>
   {#if chrome !== 'none'}
     <header class="top">
       <h1>{manual.title}</h1>

@@ -701,3 +701,81 @@ test('体験の表示中は、追加・削除・並べ替えができず、選�
   await page.getByTestId('add-screen-blank').click();
   await expect(screens).toHaveCount(screenCount + 1);
 });
+
+test('ツールチップ: 乗せるとすぐ出て、キーボードのフォーカスでも出て、画面の端やダイアログの中でも切れない', async ({ page }) => {
+  await page.getByTestId('help').click();
+  await page.getByTestId('open-example').click();
+  await expect(page.getByTestId('tree-topic')).toHaveCount(4);
+  const tip = page.locator('.em-tooltip');
+  const inViewport = async () => {
+    const box = await tip.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(1400);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(900);
+  };
+
+  // 「元に戻す」（画面の上の帯）: 乗せると 0.5 秒以内に出る。乗せている間、ブラウザー標準のツールチップは出ない（title が空）
+  const redo = page.locator('header button[title], header button[aria-description]').filter({ hasText: '↷' });
+  const redoText = await redo.getAttribute('title');
+  expect(redoText).toBeTruthy();
+  await redo.hover({ force: true });
+  await expect(tip).toBeVisible({ timeout: 500 });
+  await expect(tip).toHaveText(redoText!);
+  await expect(redo).toHaveAttribute('title', '');
+  await expect(redo).toHaveAttribute('aria-description', redoText!);
+  await inViewport();
+  // 離れると消え、title が元に戻る
+  await page.mouse.move(700, 500);
+  await expect(tip).toBeHidden();
+  await expect(redo).toHaveAttribute('title', redoText!);
+  await expect(redo).not.toHaveAttribute('aria-description');
+
+  // 画面の左端（構成ツリーの題名）でも、画面の内側に出る
+  await page.getByTestId('tree-root').hover();
+  await expect(tip).toBeVisible({ timeout: 500 });
+  await inViewport();
+  // Esc で消える
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await page.mouse.move(700, 500);
+
+  // キーボードのフォーカスでも出る
+  await page.getByTestId('tree-root').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(tip).toBeVisible({ timeout: 500 });
+  await expect(page.getByTestId('tree-root')).toHaveAttribute('title', '');
+  await page.keyboard.press('Tab');
+  await expect(page.getByTestId('tree-root')).not.toHaveAttribute('title', '');
+
+  // 体験の表示中に押せなくなったボタンは、理由がツールチップに出る
+  await page.getByTestId('tree-topic').nth(1).click();
+  await page.getByTestId('mode-play').click();
+  await page.getByTestId('add-topic').hover({ force: true });
+  await expect(tip).toBeVisible({ timeout: 500 });
+  await expect(tip).not.toHaveText('');
+  await page.mouse.move(700, 500);
+  await page.getByTestId('mode-edit').click();
+
+  // ヘルプ（ダイアログの中の Player）: ホットスポットの名前が、ダイアログより手前に出る
+  await page.getByTestId('help').click();
+  const dialog = page.getByTestId('help-dialog');
+  const hotspot = dialog.locator('[data-hotspot]').nth(3);
+  const label = await hotspot.getAttribute('aria-label');
+  await hotspot.hover();
+  await expect(tip).toBeVisible({ timeout: 500 });
+  await expect(tip).toHaveText(label!);
+  await expect(hotspot.locator('title')).toHaveCount(0);
+  await inViewport();
+  const onTop = await tip.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    // pointer-events: none なので elementFromPoint には出ない。最前面（top layer）にあることを :popover-open で確かめる
+    return el.matches(':popover-open') && r.width > 0;
+  });
+  expect(onTop).toBe(true);
+  await page.mouse.move(5, 5);
+  await expect(tip).toBeHidden();
+  await expect(hotspot.locator('title')).toHaveCount(1);
+});
