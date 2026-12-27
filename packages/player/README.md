@@ -64,6 +64,7 @@ Texts live in `text.ts` in Japanese and English under the same keys (`lang`).
 | `screen` | Screen id to open first |
 | `scope` | Initial scope, as `model=MV-50;site=outdoor` |
 | `hints` | Show hotspot outlines from the start |
+| `practice` | Shows screen flows as practice: the screen description appears above the image as the task, the list of places to press is hidden, and pressing outside a hotspot gets a reply. Pressing an `input` hotspot shows a text field at that place. The Editor's Help uses this |
 | `chrome="none"` | Hide the header and table of contents and show only the topic |
 | `lang` | `ja` (default) or `en` |
 

@@ -1,6 +1,6 @@
 <!--
   Web Components の入口 <experiential-manual>。
-  属性: src（Manual の JSON の URL）、topic、screen、scope（model=MV-50 の形）、hints、chrome="none"、lang。
+  属性: src（Manual の JSON の URL）、topic、screen、scope（model=MV-50 の形）、hints、practice（試作。画面の流れを練習の表示にする）、chrome="none"、lang。
   JavaScript から manual プロパティに Manual のオブジェクトを渡すこともできる（src より優先）。
   スタイルは Shadow DOM の中に閉じ、色は --em-* のカスタムプロパティで外から変えられる。
 -->
@@ -14,6 +14,7 @@
       screen: { attribute: 'screen', type: 'String' },
       scope: { attribute: 'scope', type: 'String' },
       hints: { attribute: 'hints', type: 'Boolean' },
+      practice: { attribute: 'practice', type: 'Boolean' },
       chrome: { attribute: 'chrome', type: 'String' },
       lang: { attribute: 'lang', type: 'String' },
       manual: { type: 'Object' }
@@ -33,11 +34,12 @@
     screen?: string;
     scope?: string;
     hints?: boolean;
+    practice?: boolean;
     chrome?: string;
     lang?: string;
     manual?: Manual;
   }
-  let { src, topic, screen, scope, hints = false, chrome, lang, manual }: Props = $props();
+  let { src, topic, screen, scope, hints = false, practice = false, chrome, lang, manual }: Props = $props();
 
   let loaded = $state<Manual | undefined>();
   let error = $state('');
@@ -96,6 +98,7 @@
     {screen}
     bind:scope={selection}
     bind:hints={showHints}
+    {practice}
     chrome={chrome === 'none' ? 'none' : 'full'}
     {baseUrl}
     lang={language}

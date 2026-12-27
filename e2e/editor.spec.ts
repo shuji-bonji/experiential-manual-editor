@@ -216,21 +216,42 @@ test('ヘルプは editor 自身の体験型マニュアルで、押して進め
   const before = await dialog.locator('.em-stage').getAttribute('data-screen');
   await dialog.locator('[data-hotspot]').nth(3).click();
   await expect(dialog.locator('.em-stage')).not.toHaveAttribute('data-screen', before ?? '');
-  // 目次から手順・説明・困ったときを開ける
-  await dialog.getByRole('button', { name: /ホットスポットを描く/ }).click();
+  // 「ホットスポットを描く」は、Editor の画面を押して進める練習。間違った場所を押すと返事が出て、正しい場所を押すと先へ進む
+  await dialog.getByRole('button', { name: /ホットスポットを描く$/ }).click();
+  await expect(dialog.locator('.task .what')).toContainText('矩形');
+  const first = await dialog.locator('.em-stage').getAttribute('data-screen');
+  // ホットスポットは重なっているので、画面の座標ではなく、その要素に click を送る
+  await dialog.locator('[data-hotspot].read').first().dispatchEvent('click');
+  await expect(dialog.locator('.task .reply')).not.toBeEmpty();
+  await expect(dialog.locator('.em-stage')).toHaveAttribute('data-screen', first ?? '');
+  await dialog.locator('[data-hotspot]:not(.read)').first().dispatchEvent('click');
+  await expect(dialog.locator('.em-stage')).not.toHaveAttribute('data-screen', first ?? '');
+  // 文字を書く欄を押すと、その場所に入力欄が出る。空のままでは進まず、何か書いて Enter を押すと進む
+  await dialog.locator('nav.toc').getByRole('button', { name: /手順を書く$/ }).click();
+  await dialog.locator('[data-hotspot]:not(.read)').first().dispatchEvent('click');
+  const writing = await dialog.locator('.em-stage').getAttribute('data-screen');
+  await dialog.locator('[data-hotspot]:not(.read)').first().dispatchEvent('click');
+  const typing = dialog.locator('form.typing input');
+  await typing.press('Enter');
+  await expect(dialog.locator('.em-stage')).toHaveAttribute('data-screen', writing ?? '');
+  await typing.fill('鍵を保管庫に戻す。');
+  await typing.press('Enter');
+  await expect(dialog.locator('.em-stage')).not.toHaveAttribute('data-screen', writing ?? '');
+  // 目次から手順・説明・困ったときを開ける。同じ操作の手順は「手順で読む」にある
+  await dialog.getByRole('button', { name: /ホットスポットを描く（手順）/ }).click();
   await expect(dialog).toContainText('作図の道具');
   await dialog.getByRole('button', { name: /保存されるもの/ }).click();
   await expect(dialog).toContainText('前回の続き');
   await dialog.getByRole('button', { name: /困ったとき$/ }).last().click();
   await expect(dialog).toContainText('画像なし');
-  // 目次には 8 つの見出しが出て、見出しの下に Topic が並ぶ
-  await expect(dialog.locator('nav.toc h3')).toHaveText(['はじめに', '画面の流れを作る', '手順を書く', '説明を書く', '困ったときを書く', '共通の操作', 'ファイル', '知っておくこと']);
+  // 目次には 9 つの見出しが出て、見出しの下に Topic が並ぶ
+  await expect(dialog.locator('nav.toc h3')).toHaveText(['はじめに', '画面の流れを作る', '手順を書く', '説明を書く', '困ったときを書く', '共通の操作', 'ファイル', '知っておくこと', '手順で読む']);
   await expect(dialog.getByRole('list', { name: '説明を書く' }).getByRole('button')).toHaveCount(3);
   // 「例として開く」で editor に読み込める
   await page.getByTestId('help-open-example').click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByTestId('tree-topic')).toHaveCount(35);
-  await expect(page.getByTestId('tree-group')).toHaveCount(8);
+  await expect(page.getByTestId('tree-topic')).toHaveCount(60);
+  await expect(page.getByTestId('tree-group')).toHaveCount(9);
   await expect(page.getByTestId('filename')).toContainText('help.emanual');
 });
 

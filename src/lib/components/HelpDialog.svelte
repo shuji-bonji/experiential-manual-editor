@@ -17,7 +17,7 @@
   let dialog = $state<HTMLDialogElement | undefined>();
   let manual = $state<Manual | undefined>();
   let error = $state<string | undefined>();
-  let hints = $state(true);
+  let hints = $state(false);
 
   onMount(async () => {
     dialog?.showModal();
@@ -62,7 +62,8 @@
     {#if error}
       <p class="muted">{t('help.loadFailed', { reason: error })}</p>
     {:else if manual}
-      <Frame {manual} baseUrl={url} bind:hints lang="ja" />
+      <!-- ヘルプの画面の流れは、Editor の画面を押して進める練習の表示にする -->
+      <Frame {manual} baseUrl={url} bind:hints practice lang="ja" />
     {:else}
       <p class="muted small">{t('help.loading')}</p>
     {/if}

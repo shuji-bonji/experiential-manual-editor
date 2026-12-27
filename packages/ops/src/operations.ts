@@ -317,26 +317,28 @@ export const operations: readonly OperationDefinition[] = [
       shape: { type: 'string', enum: SHAPES, description: '形' },
       coords,
       label: str('ラベル'),
+      description: str('説明（名前とは別に書く文）'),
       action: { type: 'string', enum: ACTIONS, description: '操作の種類' }
     },
     ['topicId', 'screenId', 'shape', 'coords'],
     'added',
-    (m, a) => ops.addHotspot(m, a.topicId, a.screenId, { shape: a.shape, coords: a.coords, ...pick(a, ['label', 'action']) })
+    (m, a) => ops.addHotspot(m, a.topicId, a.screenId, { shape: a.shape, coords: a.coords, ...pick(a, ['label', 'description', 'action']) })
   ),
   define(
     'updateHotspot',
-    'ホットスポットのラベル・操作の種類・座標を直す。label と action は空文字で消す',
+    'ホットスポットのラベル・説明・操作の種類・座標を直す。label・description・action は空文字で消す',
     {
       topicId,
       screenId,
       hotspotId,
       label: str('ラベル'),
+      description: str('説明（名前とは別に書く文）'),
       action: { type: 'string', enum: [...ACTIONS, ''], description: '操作の種類' },
       coords
     },
     ['topicId', 'screenId', 'hotspotId'],
     'manual',
-    (m, a) => ops.updateHotspot(m, a.topicId, a.screenId, a.hotspotId, pick(a, ['label', 'action', 'coords']))
+    (m, a) => ops.updateHotspot(m, a.topicId, a.screenId, a.hotspotId, pick(a, ['label', 'description', 'action', 'coords']))
   ),
   define(
     'moveHotspot',

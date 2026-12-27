@@ -18,6 +18,8 @@
     screen?: string;
     scope?: ScopeSelection;
     hints?: boolean;
+    /** screenFlow を練習の表示にする（試作） */
+    practice?: boolean;
     chrome?: 'full' | 'none';
     baseUrl?: string | URL;
     lang?: Lang;
@@ -29,6 +31,7 @@
     screen,
     scope = $bindable({}),
     hints = $bindable(false),
+    practice = false,
     chrome = 'full',
     baseUrl,
     lang = 'ja'
@@ -39,6 +42,12 @@
   /** 目次に並ぶ順の Topic。topic を省いたときは、この先頭を開く */
   const topics = $derived(sections.flatMap((s) => s.topics));
   const current = $derived(topics.find((x) => x.id === topic) ?? manual.topics.find((x) => x.id === topic) ?? topics[0]);
+  /** 練習の表示で、終わった後に出す「次へ」の行き先（目次の次の Topic） */
+  const next = $derived.by(() => {
+    if (!practice || !current) return undefined;
+    const following = topics[topics.findIndex((x) => x.id === current.id) + 1];
+    return following ? { title: following.title, go: () => choose(following.id) } : undefined;
+  });
   const properties = $derived(listScopeProperties(manual));
   let glossaryOpen = $state(false);
   /** 手順の Topic を開くときに最初に選ぶ手順（困ったときの対処や画面からの行き先） */
@@ -119,14 +128,14 @@
         {/if}
         {#if current}
           {#key current.id}
-            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {baseUrl} {lang} onleave={leave} />
+            <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {next} {baseUrl} {lang} onleave={leave} />
           {/key}
         {/if}
       </main>
     </div>
   {:else if current}
     {#key current.id}
-      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {baseUrl} {lang} onleave={leave} />
+      <TopicView {manual} topic={current} startScreen={screen} {startStep} {scope} bind:hints {practice} {next} {baseUrl} {lang} onleave={leave} />
     {/key}
   {/if}
 </div>
@@ -145,6 +154,8 @@
     --em-danger-soft: #fde4e2;
     --em-warn: #8a5a00;
     --em-warn-soft: #fff1d1;
+    --em-ok: #1b7f4b;
+    --em-ok-soft: #dff3e8;
     --em-hotspot-fill: rgb(31 95 191 / 0.18);
     --em-hotspot-stroke: #1f5fbf;
     --em-hotspot-selected: #e0492b;
@@ -165,6 +176,8 @@
       --em-danger-soft: #4a1f1c;
       --em-warn: #f2c15c;
       --em-warn-soft: #43360f;
+      --em-ok: #6fd39b;
+      --em-ok-soft: #173826;
       --em-hotspot-fill: rgb(110 165 255 / 0.22);
       --em-hotspot-stroke: #6ea5ff;
       --em-hotspot-selected: #ff7a5c;

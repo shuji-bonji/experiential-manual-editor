@@ -20,6 +20,8 @@
  *   to の無いホットスポットは、押しても移らない「読む」場所になる。
  *
  * 目次のまとまり: 末尾の groups に、見出し（title）と、その下に並べる Topic の配列（topics）を書く。
+ * 「やってみる」形の Topic: 末尾の PRACTICE に「題名 → practice-scenes.mjs の id」を書くと、その題名の Topic は
+ *   help/practice.json の場面（画面の流れ）に置き換わり、元の手順は「手順で読む」のまとまりに残る。
  *
  * 文の決まり: 「です・ます」で書く。画面に出ている語（ボタンや欄の名前）は「」で囲み、画面のとおりに書く。
  */
@@ -36,7 +38,7 @@ const intro = [
         shot: 'ui-overview',
         caption: '編集の画面',
         description:
-          '上の帯、左の構成ツリー、中央のステージ、右のインスペクター、下の引き出しの 5 つに分かれています。構成ツリーで選んだものが中央に出て、その詳しい項目が右に出ます。',
+          'Editor の画面は、上の帯、左の構成ツリー、中央のステージ、右のインスペクター、下の引き出しの 5 つに分かれています。気になる場所を押すと、その説明が出ます。「ファイル」「体験」「素材」を押すと、その先の画面も見られます。見終えたら、上の帯の「ヘルプ」を押します。',
         hotspots: [
           { at: 'tree', label: '構成ツリー。マニュアルの中の Topic と、その中の画面や手順が並びます。押すと、その中身が中央に出ます' },
           { at: 'center', label: 'ステージ。選んだ Topic の中身を編集する場所です。Topic の種類によって、出るものが変わります' },
@@ -55,7 +57,7 @@ const intro = [
         key: 'filemenu',
         shot: 'ui-filemenu',
         caption: '「ファイル」のメニュー',
-        description: '1 冊のマニュアルは、1 つのファイル（名前の末尾は .emanual）に保存します。画像も同じファイルに入ります。',
+        description: '「ファイル」のメニューが開きました。1 冊のマニュアルは、1 つのファイル（名前の末尾は .emanual）に保存し、画像も同じファイルに入ります。項目を押して説明を読み、メニューの外を押して閉じます。',
         hotspots: [
           { at: 'new', label: '「新規作成」。空のマニュアルを作ります' },
           { at: 'open', label: '「開く…」。保存したマニュアルのファイルを開きます' },
@@ -70,7 +72,7 @@ const intro = [
         key: 'drawer',
         shot: 'ui-drawer',
         caption: '下の引き出し',
-        description: '下の引き出しには、「素材」「遷移の地図」「検査」の 3 つがあります。名前を押すと開き、もう一度押すか「×」を押すと閉じます。',
+        description: '下の引き出しが開きました。「素材」「遷移の地図」「検査」の 3 つがあります。名前を押すと開き、もう一度押すか「×」を押すと閉じます。「×」を押して閉じます。',
         hotspots: [
           { at: 'assets', label: '「素材」。画像の一覧です。横の数は、素材の数です' },
           { at: 'map', label: '「遷移の地図」。画面と遷移を図で見ます' },
@@ -82,7 +84,7 @@ const intro = [
         key: 'play',
         shot: 'play-1',
         caption: '体験',
-        description: '読み手が見る形です。編集した内容を、その場で試せます。',
+        description: '読み手が見る形に切り替わりました。編集した内容を、その場で試せます。上の帯の「編集」を押して戻ります。',
         hotspots: [
           { at: 'spot', label: 'ホットスポット。押すと、遷移先の画面へ移ります' },
           { at: 'edit', label: '「編集」。編集の画面に戻ります', to: 'overview' }
@@ -92,11 +94,11 @@ const intro = [
         key: 'help',
         shot: 'ui-help',
         caption: 'ヘルプ',
-        description: 'このマニュアルです。左の目次から Topic を選びます。',
+        description: 'いま開いている、このヘルプです。左の目次から Topic を選びます。画面の見かたは、ここまでです。',
         hotspots: [
           { at: 'example', label: '「券売機の例を開く」。同梱の小さな例を Editor に読み込みます' },
           { at: 'self', label: '「このヘルプを例として開く」。このヘルプ自体を Editor に読み込み、作り方の見本として中身を見られます' },
-          { at: 'close', label: 'ヘルプを閉じます', to: 'overview' }
+          { at: 'close', label: '「×」。ヘルプを閉じます' }
         ]
       }
     ]
@@ -938,7 +940,7 @@ const common = [
         key: 'edit',
         shot: 'ui-overview',
         caption: '編集の画面',
-        description: '確かめたい Topic を構成ツリーで選び、右上の「体験」を押します。',
+        description: '券売機の例の「乗換案内からきっぷを買う」を、構成ツリーで選んであります。上の帯の「体験」を押します。',
         hotspots: [{ at: 'play', label: '「体験」を押します', to: 'p1' }]
       },
       {
@@ -959,9 +961,9 @@ const common = [
         description:
           '遷移先の画面へ移りました。画像の下に、画面の説明と、押せる場所の一覧が出ます。「ヒントを表示」にチェックを入れると、ホットスポットの場所が画像の上に出ます。ここで「編集」に戻ると、いま見ている画面が選ばれた状態になります。',
         hotspots: [
-          { at: 'back', label: '「戻る」。1 つ前の画面に戻ります', to: 'p1' },
-          { at: 'restart', label: '「最初から」。開始画面に戻ります', to: 'p1' },
-          { at: 'edit', label: '「編集」に戻ります', to: 'edit' }
+          { at: 'back', label: '「戻る」。1 つ前の画面に戻ります' },
+          { at: 'restart', label: '「最初から」。開始画面に戻ります' },
+          { at: 'edit', label: '「編集」。編集の画面に戻ります。いま見ている画面が、選ばれた状態になります' }
         ]
       }
     ]
@@ -1190,15 +1192,52 @@ export const manual = {
 };
 
 /** 目次のまとまり（見出しと、その下に並べる Topic）。上から、目次に出る順 */
+/** 「やってみる」形にした Topic。題名 → scripts/help/practice-scenes.mjs の id */
+const PRACTICE = {
+  'ひと通り作ってみる': 'tour',
+  '新しいマニュアルを作る': 'new-manual',
+  '券売機の例を開く': 'open-example',
+  '画像から画面を足す': 'add-screen',
+  'ホットスポットを描く': 'draw-hotspot',
+  'ホットスポットを動かす・変形する': 'move-hotspot',
+  '遷移先をつなぐ': 'link-transition',
+  '開始画面を決め、画面を並べ替える': 'start-screen',
+  '画像を差し替える': 'replace-image',
+  '遷移の地図で確かめる': 'flow-map',
+  '手順を書く': 'write-steps',
+  '段を下げる・上げる・並べ替える': 'indent-steps',
+  '期待される結果と注意を書く': 'expected-notes',
+  '手順に図を付ける': 'step-figure',
+  '分岐を付ける': 'step-branch',
+  '見出し・段落・箇条書きを書く': 'write-blocks',
+  '表を書く': 'write-table',
+  '図と注意を置く': 'figure-note',
+  '問いと答えを書く': 'ts-question',
+  '対処を書き、行き先をつなぐ': 'ts-resolution',
+  'Topic を足す・並べ替える・削除する': 'add-topic',
+  '目次に見出しを付ける': 'toc-groups',
+  '適用範囲を使う': 'scopes',
+  '素材を管理する': 'assets',
+  'マスクで塗りつぶす': 'mask',
+  '検査の結果を直す': 'fix-issues'
+};
+/** 「やってみる」形がある Topic は、その場面（help/practice.json）に置き換える */
+const practiced = (list) => list.map((t) => (PRACTICE[t.title] ? { practice: PRACTICE[t.title], title: t.title } : t));
+/** 同じ操作を、手順の形で読む Topic（「やってみる」形に置き換えた手順を、そのまま残す） */
+const readAsProcedure = [...intro, ...makeFlow, ...writeProcedure, ...writeDescription, ...writeTroubleshooting, ...common]
+  .filter((t) => t.kind === 'procedure' && PRACTICE[t.title])
+  .map((t) => ({ ...t, title: `${t.title}（手順）` }));
+
 export const groups = [
-  { title: 'はじめに', topics: intro },
-  { title: '画面の流れを作る', topics: makeFlow },
-  { title: '手順を書く', topics: writeProcedure },
-  { title: '説明を書く', topics: writeDescription },
-  { title: '困ったときを書く', topics: writeTroubleshooting },
-  { title: '共通の操作', topics: common },
+  { title: 'はじめに', topics: practiced(intro) },
+  { title: '画面の流れを作る', topics: practiced(makeFlow) },
+  { title: '手順を書く', topics: practiced(writeProcedure) },
+  { title: '説明を書く', topics: practiced(writeDescription) },
+  { title: '困ったときを書く', topics: practiced(writeTroubleshooting) },
+  { title: '共通の操作', topics: practiced(common) },
   { title: 'ファイル', topics: files },
-  { title: '知っておくこと', topics: reference }
+  { title: '知っておくこと', topics: reference },
+  { title: '手順で読む', topics: readAsProcedure }
 ];
 
 /** 目次の順の Topic */

@@ -234,9 +234,11 @@ describe('ヘルプ（help/ops.json）', () => {
     // 何も変えなかった操作があれば、操作が付ける id の数え方がずれている
     expect(result.operations.filter((o: { changed: boolean }) => !o.changed)).toEqual([]);
     const opened = await openBundle(new Uint8Array(await readFile(outFile)));
-    expect(opened.manual.topics).toHaveLength(35);
-    expect(opened.manual.topicGroups).toHaveLength(8);
+    expect(opened.manual.topics).toHaveLength(60);
+    expect(opened.manual.topicGroups).toHaveLength(9);
     expect(opened.manual.topics.map((t) => t.title)).toContain('ホットスポットを描く');
+    expect(opened.manual.topics.map((t) => t.title)).toContain('ホットスポットを描く（手順）');
     await rm(dir, { recursive: true, force: true });
-  });
+    // 操作が 2,800 個ほど、画像が 180 枚ほどあり、既定の 5 秒では終わらない
+  }, 60_000);
 });
